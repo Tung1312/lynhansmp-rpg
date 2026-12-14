@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.lynhansmp.rpg.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.lynhansmp.rpg.mixin.ObscureMixinPlugin",
+  "client": [
+    "HeaderComponentMixin",
+    "TooltipRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
