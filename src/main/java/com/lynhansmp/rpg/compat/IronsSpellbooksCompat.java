@@ -56,18 +56,6 @@ public final class IronsSpellbooksCompat {
                 if (isValid(data)) dataList.add(data);
             }
         }
-        if (dataList.isEmpty()) {
-            AffinityData affinity = AffinityData.getAffinityData(stack);
-            if (affinity != null && affinity != AffinityData.NONE && !affinity.affinityData().isEmpty()) {
-                for (Map.Entry<ResourceLocation, Integer> entry : affinity.affinityData().entrySet()) {
-                    AbstractSpell spell = SpellRegistry.getSpell(entry.getKey());
-                    if (spell != null && spell != SpellRegistry.none() && entry.getValue() != null) {
-                        dataList.add(new SpellData(spell, entry.getValue()));
-                    }
-                }
-            }
-        }
-
         List<SpellEntry> entries = new ArrayList<>();
         for (SpellData data : dataList) {
             AbstractSpell spell = data.getSpell();
@@ -104,6 +92,20 @@ public final class IronsSpellbooksCompat {
             }
         }
         return List.copyOf(stats);
+    }
+
+    public static List<Component> collectAbilities(ItemStack stack) {
+        AffinityData affinity = AffinityData.getAffinityData(stack);
+        if (affinity == null || affinity == AffinityData.NONE || affinity.affinityData().isEmpty()) return List.of();
+        List<? extends Component> lines = affinity.getDescriptionComponent();
+        if (lines.isEmpty()) return List.of();
+        if (lines.size() == 1) return List.of(lines.get(0).copy());
+        Component combined = Component.empty();
+        for (Component line : lines) {
+            if (!combined.getString().isEmpty()) combined = combined.copy().append(" ");
+            combined = combined.copy().append(line.copy());
+        }
+        return List.of(combined);
     }
 
     private static boolean isValid(SpellData data) {

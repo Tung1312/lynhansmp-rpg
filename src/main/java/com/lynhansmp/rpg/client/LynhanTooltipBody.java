@@ -11,11 +11,13 @@ public record LynhanTooltipBody(
         List<TooltipData.Stat> stats,
         List<Component> autoStats,
         List<SpellEntry> spells,
-        int selectedSpell) implements TooltipComponent {
+        int selectedSpell,
+        List<Component> abilityLines) implements TooltipComponent {
     public boolean isEmpty() {
         return stats.isEmpty()
                 && autoStats.isEmpty()
                 && spells.isEmpty()
+                && abilityLines.isEmpty()
                 && data.skills().isEmpty()
                 && data.passives().isEmpty();
     }

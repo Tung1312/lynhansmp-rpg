@@ -121,6 +121,9 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         for (Component line : body.autoStats()) {
             built.addWrapped(font, line, 0, maxWidth);
         }
+        for (Component note : body.abilityLines()) {
+            built.addWrapped(font, note.copy(), 0, maxWidth);
+        }
 
         for (TooltipData.Stat stat : body.stats()) {
             Component label = stat.labelComponent();

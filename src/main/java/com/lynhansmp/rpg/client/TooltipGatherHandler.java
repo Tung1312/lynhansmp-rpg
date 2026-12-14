@@ -79,10 +79,12 @@ public final class TooltipGatherHandler {
         }
 
         List<TooltipData.Stat> stats = new ArrayList<>(ItemStatsReader.read(stack));
+        List<Component> abilityLines = List.of();
         if ("spellbook".equals(data.type()) && ModList.get().isLoaded("irons_spellbooks")) {
             stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
+            abilityLines = IronsSpellbooksCompat.collectAbilities(stack);
         }
-        LynhanTooltipBody body = new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell);
+        LynhanTooltipBody body = new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, abilityLines);
         if (!body.isEmpty()) {
             event.getTooltipElements().add(Either.right(body));
         }
