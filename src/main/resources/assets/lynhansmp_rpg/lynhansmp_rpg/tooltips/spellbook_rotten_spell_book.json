@@ -5,7 +5,6 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
-  "width": 240,
   "type": "spellbook",
   "accent": "#8fbf4f",
   "style": "lynhansmp_rpg:spellbook_rotten_spell_book"

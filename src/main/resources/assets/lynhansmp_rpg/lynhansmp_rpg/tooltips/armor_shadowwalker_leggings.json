@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:shadowwalker_leggings"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 175,
+  "type": "armor",
+  "accent": "#c77dff"
+}

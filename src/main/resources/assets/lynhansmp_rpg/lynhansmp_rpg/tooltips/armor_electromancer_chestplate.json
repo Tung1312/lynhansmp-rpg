@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:electromancer_chestplate"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "armor",
+  "accent": "#ffe066"
+}

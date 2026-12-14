@@ -1,6 +1,5 @@
 package com.lynhansmp.rpg.tooltip;
 
-import com.google.gson.JsonElement;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -24,8 +23,9 @@ public record TooltipData(
         List<Ability> skills,
         List<Ability> passives,
         @Nullable String type,
-        @Nullable JsonElement style,
-        int width) {
+        int width,
+        List<Component> passive) {
+    public static final int DEFAULT_WIDTH = 160;
 
     public boolean matches(ItemStack stack) {
         for (Target target : targets) {
@@ -54,14 +54,23 @@ public record TooltipData(
 
     public record Options(boolean replace, boolean autoStats, @Nullable TextColor accent) {}
 
-    public record Stat(Component label, double value, boolean percent, @Nullable TextColor color) {
+    public record Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat) {
+        public Stat(Component label, double value, boolean percent, @Nullable TextColor color) {
+            this(label, value, percent, color, false);
+        }
+
         public Component labelComponent() {
             return label.copy().withStyle(ChatFormatting.GRAY);
         }
 
         public Component valueComponent() {
+            String text = TooltipParser.format(value) + (percent ? "%" : "");
+            if (flat) {
+                return Component.literal(text).withStyle(Style.EMPTY.withColor(
+                        color != null ? color : TextColor.fromLegacyFormat(ChatFormatting.GREEN)));
+            }
             ChatFormatting sign = value >= 0 ? ChatFormatting.GREEN : ChatFormatting.RED;
-            return Component.literal((value >= 0 ? "+" : "") + TooltipParser.format(value) + (percent ? "%" : ""))
+            return Component.literal((value >= 0 ? "+" : "") + text)
                     .withStyle(Style.EMPTY.withColor(color != null ? color : TextColor.fromLegacyFormat(sign)));
         }
     }

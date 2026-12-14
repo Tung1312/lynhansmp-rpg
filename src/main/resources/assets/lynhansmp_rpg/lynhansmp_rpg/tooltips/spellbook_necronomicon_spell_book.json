@@ -5,7 +5,6 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
-  "width": 240,
   "type": "spellbook",
   "accent": "#ff4d6d",
   "style": "lynhansmp_rpg:spellbook_necronomicon_spell_book"

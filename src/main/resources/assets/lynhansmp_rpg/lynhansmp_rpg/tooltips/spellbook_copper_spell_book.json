@@ -5,7 +5,6 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
-  "width": 240,
   "type": "spellbook",
   "accent": "#d98b5f",
   "style": "lynhansmp_rpg:spellbook_copper_spell_book"

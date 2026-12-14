@@ -1,7 +1,10 @@
 {
+  "key.categories.lynhansmp_rpg": "LynhanSMP RPG",
+  "key.lynhansmp_rpg.tooltip_debug": "Open Tooltip Debug UI",
   "tooltip.lynhansmp_rpg.skills": "Skills",
   "tooltip.lynhansmp_rpg.passives": "Passives",
   "tooltip.lynhansmp_rpg.trigger": "Trigger: %s",
   "tooltip.lynhansmp_rpg.cooldown": "Cooldown: %s",
-  "tooltip.lynhansmp_rpg.cost": "Cost: %s"
+  "tooltip.lynhansmp_rpg.cost": "Cost: %s",
+  "rarity.irons_spellbooks_rarity_cinderous.name": "Cinderous"
 }

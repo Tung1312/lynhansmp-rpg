@@ -1,4 +1,6 @@
 {
+  "key.categories.lynhansmp_rpg": "LynhanSMP RPG",
+  "key.lynhansmp_rpg.tooltip_debug": "Mở UI Debug Tooltip",
   "tooltip.lynhansmp_rpg.skills": "Kỹ năng",
   "tooltip.lynhansmp_rpg.passives": "Nội tại",
   "tooltip.lynhansmp_rpg.trigger": "Kích hoạt: %s",

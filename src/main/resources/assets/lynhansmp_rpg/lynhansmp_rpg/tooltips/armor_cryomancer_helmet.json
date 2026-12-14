@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:cryomancer_helmet"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "armor",
+  "accent": "#7dd3fc"
+}

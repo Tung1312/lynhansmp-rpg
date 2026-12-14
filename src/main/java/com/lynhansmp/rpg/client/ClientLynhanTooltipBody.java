@@ -11,6 +11,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import org.joml.Matrix4f;
 
@@ -36,8 +37,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
     @Override
     public int getWidth(Font font) {
-        int width = body.data().width();
-        return width > 0 ? width : layout(font).width;
+        return body.data().width();
     }
 
     @Override
@@ -72,6 +72,12 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         if (layout.spellGridY >= 0 && !body.spells().isEmpty()) {
             renderSpellGrid(graphics, x, y, width, layout);
         }
+        for (ImbuedIcon imbued : layout.imbuedIcons) {
+            if (imbued.icon() != null) {
+                graphics.blit(imbued.icon(), x, y + imbued.dy(), 0.0F, 0.0F,
+                        SPELL_ICON_SIZE, SPELL_ICON_SIZE, SPELL_ICON_SIZE, SPELL_ICON_SIZE);
+            }
+        }
     }
 
     private void renderSpellGrid(GuiGraphics graphics, int x, int y, int width, Layout layout) {
@@ -102,8 +108,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
     private int contentWidth(Layout layout) {
         int captured = ObscureTooltipCenter.contentWidth();
-        int width = body.data().width();
-        return captured > 0 ? captured : width > 0 ? width : layout.width;
+        return captured > 0 ? captured : body.data().width();
     }
 
     private static void drawLine(Font font, FormattedCharSequence sequence, int x, int y,
@@ -116,7 +121,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         if (layout != null && layoutFont == font) return layout;
         Layout built = new Layout();
         TooltipData data = body.data();
-        int maxWidth = data.width() > 0 ? data.width() : Integer.MAX_VALUE;
+        int maxWidth = data.width();
 
         for (Component line : body.autoStats()) {
             built.addWrapped(font, line, 0, maxWidth);
@@ -144,12 +149,25 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.y += SEPARATOR_HEIGHT;
         }
         if (hasSpells) {
-            addSpells(built, font, body.spells(), body.selectedSpell(), maxWidth);
+            if ("spellbook".equals(data.type())) {
+                addSpells(built, font, body.spells(), body.selectedSpell(), maxWidth);
+            } else {
+                addImbuedSpells(built, font, body.spells(), maxWidth);
+            }
         } else if (hasAbilities) {
             addAbilities(built, font, data, "tooltip.lynhansmp_rpg.skills", data.skills(), maxWidth);
             if (!data.passives().isEmpty()) {
                 if (!data.skills().isEmpty()) built.y += 2;
                 addAbilities(built, font, data, "tooltip.lynhansmp_rpg.passives", data.passives(), maxWidth);
+            }
+        }
+        if (!data.passive().isEmpty()) {
+            built.separator(built.y + 2);
+            built.y += SEPARATOR_HEIGHT;
+            for (Component line : data.passive()) {
+                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(data.accent()))
+                        .append(line.copy());
+                built.addWrapped(font, bullet, 0, maxWidth);
             }
         }
         layout = built;
@@ -178,6 +196,25 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         if (spell.description() != null) {
             layout.addWrapped(font, spell.description().copy(), ABILITY_INDENT,
                     maxWidth - ABILITY_INDENT);
+        }
+    }
+
+    private static void addImbuedSpells(Layout layout, Font font, List<SpellEntry> spells, int maxWidth) {
+        int textX = SPELL_ICON_SIZE + 6;
+        for (int i = 0; i < spells.size(); i++) {
+            if (i > 0) layout.y += 4;
+            SpellEntry spell = spells.get(i);
+            int iconY = layout.y;
+            layout.imbuedIcons.add(new ImbuedIcon(spell.icon(), iconY));
+            layout.addWrapped(font, spell.title().copy(), textX, maxWidth - textX);
+            if (spell.description() != null) {
+                layout.addWrapped(font, spell.description().copy(), textX, maxWidth - textX);
+            }
+            int minBottom = iconY + SPELL_ICON_SIZE;
+            if (layout.y < minBottom) {
+                layout.y = minBottom;
+                layout.height = Math.max(layout.height, layout.y);
+            }
         }
     }
 
@@ -225,6 +262,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         final List<TextLine> lines = new ArrayList<>();
         final List<StatLine> stats = new ArrayList<>();
         final List<Integer> separators = new ArrayList<>();
+        final List<ImbuedIcon> imbuedIcons = new ArrayList<>();
         int width;
         int height;
         int y;
@@ -265,4 +303,5 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
     private record TextLine(FormattedCharSequence sequence, int dx, int dy) {}
     private record StatLine(List<FormattedCharSequence> labels, FormattedCharSequence value, int dy) {}
+    private record ImbuedIcon(@org.jetbrains.annotations.Nullable ResourceLocation icon, int dy) {}
 }

@@ -5,7 +5,6 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
-  "width": 240,
   "type": "spellbook",
   "accent": "#ffd166",
   "style": "lynhansmp_rpg:spellbook_gold_spell_book"

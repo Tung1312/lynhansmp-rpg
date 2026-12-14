@@ -32,3 +32,10 @@ type = "optional"
 versionRange = "[4.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "owo"
+type = "optional"
+versionRange = "[0.12.0,)"
+ordering = "AFTER"
+side = "BOTH"

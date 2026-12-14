@@ -1,0 +1,12 @@
+{
+  "items": [
+    "irons_spellbooks:infernal_sorcerer_chestplate"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 215,
+  "type": "armor",
+  "accent": "#ff7a2f",
+  "passive": "Fire Spell Damage add 1 Immolation stack to the target. At 3 Immolation stacks, cause an explosion, dealing damage and speading Immolation."
+}

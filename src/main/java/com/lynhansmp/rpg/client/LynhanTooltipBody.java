@@ -19,6 +19,7 @@ public record LynhanTooltipBody(
                 && spells.isEmpty()
                 && abilityLines.isEmpty()
                 && data.skills().isEmpty()
-                && data.passives().isEmpty();
+                && data.passives().isEmpty()
+                && data.passive().isEmpty();
     }
 }

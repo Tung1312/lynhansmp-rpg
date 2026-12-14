@@ -6,25 +6,24 @@ import com.lynhansmp.rpg.client.TooltipDebug;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.lynhansmp.rpg.tooltip.TooltipManager;
 import dev.obscuria.tooltips.client.TooltipState;
-import dev.obscuria.tooltips.client.component.BlankComponent;
 import dev.obscuria.tooltips.client.component.HeaderComponent;
-import dev.obscuria.tooltips.config.ClientConfig;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.MultiBufferSource;
-import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(targets = "dev.obscuria.tooltips.client.component.HeaderComponent", remap = false)
 public abstract class HeaderComponentMixin {
+    private static final int TEXT_X_OFFSET = 4;
+
     @Shadow @Final private TooltipState state;
     @Shadow @Final private ClientTooltipComponent title;
     @Shadow @Final private ClientTooltipComponent label;
@@ -33,13 +32,21 @@ public abstract class HeaderComponentMixin {
     @Inject(method = "getWidth", at = @At("RETURN"), cancellable = true, remap = false)
     private void lynhansmp$minWidth(Font font, CallbackInfoReturnable<Integer> cir) {
         if (TooltipDebug.showVanilla()) return;
+        int width = cir.getReturnValue() + TEXT_X_OFFSET;
         TooltipData data = TooltipManager.find(state.stack);
-        if (data == null) return;
-        int width = data.width();
-        if (TagBadgeRenderer.hasTags(data, state.stack)) {
-            width = Math.max(width, TagBadgeRenderer.totalWidth(data, state.stack) + 8);
+        if (data != null) {
+            width = Math.max(width, data.width());
+            if (TagBadgeRenderer.hasTags(data, state.stack)) {
+                width = Math.max(width, TagBadgeRenderer.totalWidth(data, state.stack) + 8);
+            }
         }
-        if (width > 0) cir.setReturnValue(Math.max(cir.getReturnValue(), width));
+        cir.setReturnValue(width);
+    }
+
+    @ModifyVariable(method = "renderText", at = @At("HEAD"), argsOnly = true, index = 2, remap = false)
+    private int lynhansmp$shiftTextX(int x) {
+        if (TooltipDebug.showVanilla()) return x;
+        return x + TEXT_X_OFFSET;
     }
 
     @Inject(method = "getHeight", at = @At("RETURN"), cancellable = true, remap = false)
@@ -49,27 +56,6 @@ public abstract class HeaderComponentMixin {
         if (data != null && TagBadgeRenderer.hasTags(data, state.stack)) {
             cir.setReturnValue(cir.getReturnValue() + 12);
         }
-    }
-
-    @Inject(method = "renderText", at = @At("HEAD"), cancellable = true, remap = false)
-    private void lynhansmp$renderCenteredText(
-            Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource buffer, CallbackInfo ci) {
-        if (TooltipDebug.showVanilla()) return;
-        TooltipData data = TooltipManager.find(state.stack);
-        if (data == null) return;
-        int width = ObscureTooltipCenter.contentWidth();
-        if (width <= 0) return;
-        boolean showLabel = ClientConfig.LABELS_ENABLED.get()
-                && !(label instanceof BlankComponent)
-                && !TagBadgeRenderer.hasTags(data, state.stack);
-        int titleX = x + Math.max(0, (width - title.getWidth(font)) / 2);
-        int titleY = showLabel ? y + 1 : y + 6;
-        title.renderText(font, titleX, titleY, matrix, buffer);
-        if (showLabel) {
-            int labelX = x + Math.max(0, (width - label.getWidth(font)) / 2);
-            label.renderText(font, labelX, titleY + title.getHeight(), matrix, buffer);
-        }
-        ci.cancel();
     }
 
     @Inject(method = "renderImage", at = @At("HEAD"), remap = false)

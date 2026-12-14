@@ -5,7 +5,6 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
-  "width": 240,
   "type": "spellbook",
   "accent": "#ffe08a",
   "style": "lynhansmp_rpg:spellbook_villager_spell_book"

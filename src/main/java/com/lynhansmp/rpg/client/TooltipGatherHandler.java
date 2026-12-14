@@ -40,7 +40,7 @@ public final class TooltipGatherHandler {
             return;
         }
 
-        event.setMaxWidth(data.width() > 0 ? data.width() : -1);
+        event.setMaxWidth(data.width());
         ObscureTooltipCenter.setContentWidth(0);
 
         if (data.options().replace()) {
@@ -57,6 +57,28 @@ public final class TooltipGatherHandler {
             }
         }
 
+        List<SpellEntry> spells = collectSpells(stack, data);
+        int selectedSpell = -1;
+        if (!"spellbook".equals(data.type()) || spells.isEmpty()) {
+            SpellTooltipState.clear();
+        } else {
+            selectedSpell = SpellTooltipState.update(stack, spells.size());
+        }
+
+        LynhanTooltipBody body = buildBody(stack, data, spells, selectedSpell);
+        if (!body.isEmpty()) {
+            event.getTooltipElements().add(Either.right(body));
+        }
+    }
+
+    static List<SpellEntry> collectSpells(ItemStack stack, TooltipData data) {
+        if (ModList.get().isLoaded("irons_spellbooks")) {
+            return IronsSpellbooksCompat.collectSpells(stack, Minecraft.getInstance().player);
+        }
+        return List.of();
+    }
+
+    static LynhanTooltipBody buildBody(ItemStack stack, TooltipData data, List<SpellEntry> spells, int selectedSpell) {
         List<Component> autoStats = List.of();
         if (data.options().autoStats()) {
             List<Component> lines = new ArrayList<>();
@@ -67,26 +89,15 @@ public final class TooltipGatherHandler {
             autoStats = List.copyOf(lines);
         }
 
-        List<SpellEntry> spells = List.of();
-        if ("spellbook".equals(data.type()) && ModList.get().isLoaded("irons_spellbooks")) {
-            spells = IronsSpellbooksCompat.collectSpells(stack, Minecraft.getInstance().player);
-        }
-        int selectedSpell = -1;
-        if (spells.isEmpty()) {
-            SpellTooltipState.clear();
-        } else {
-            selectedSpell = SpellTooltipState.update(stack, spells.size());
-        }
-
         List<TooltipData.Stat> stats = new ArrayList<>(ItemStatsReader.read(stack));
-        List<Component> abilityLines = List.of();
-        if ("spellbook".equals(data.type()) && ModList.get().isLoaded("irons_spellbooks")) {
-            stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
-            abilityLines = IronsSpellbooksCompat.collectAbilities(stack);
+        List<Component> abilityLines = new ArrayList<>();
+        if (ModList.get().isLoaded("irons_spellbooks")) {
+            abilityLines.addAll(IronsSpellbooksCompat.collectImbueLine(stack));
+            if ("spellbook".equals(data.type())) {
+                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
+                abilityLines.addAll(IronsSpellbooksCompat.collectAbilities(stack));
+            }
         }
-        LynhanTooltipBody body = new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, abilityLines);
-        if (!body.isEmpty()) {
-            event.getTooltipElements().add(Either.right(body));
-        }
+        return new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, List.copyOf(abilityLines));
     }
 }

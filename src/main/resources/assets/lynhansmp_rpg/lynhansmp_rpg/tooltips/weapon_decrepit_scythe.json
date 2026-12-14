@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:decrepit_scythe"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "weapon",
+  "accent": "#8fbf4f"
+}

@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:wizard_hat"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "armor",
+  "accent": "#a8b8ff"
+}

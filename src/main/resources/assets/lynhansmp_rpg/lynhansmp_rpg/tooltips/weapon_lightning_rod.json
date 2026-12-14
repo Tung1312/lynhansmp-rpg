@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:lightning_rod"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "weapon",
+  "accent": "#ffe066"
+}

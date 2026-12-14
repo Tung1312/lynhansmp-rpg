@@ -5,7 +5,6 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
-  "width": 240,
   "type": "spellbook",
   "accent": "#c77dff",
   "style": "lynhansmp_rpg:spellbook_dragonskin_spell_book"

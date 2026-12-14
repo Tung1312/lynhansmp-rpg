@@ -34,11 +34,10 @@ public final class TooltipParser {
                 GsonHelper.getAsBoolean(json, "replace", true),
                 GsonHelper.getAsBoolean(json, "auto_stats", false),
                 color(json, "accent"));
-        int width = GsonHelper.getAsInt(json, "width", 0);
-        if (width < 0) {
-            throw new JsonParseException("'width' must be >= 0");
+        int width = GsonHelper.getAsInt(json, "width", TooltipData.DEFAULT_WIDTH);
+        if (width <= 0) {
+            throw new JsonParseException("'width' must be > 0");
         }
-
         return new TooltipData(
                 GsonHelper.getAsInt(json, "priority", 0),
                 List.copyOf(targets),
@@ -47,18 +46,8 @@ public final class TooltipParser {
                 abilities(json, "skills"),
                 abilities(json, "passives"),
                 GsonHelper.getAsString(json, "type", null),
-                style(json),
-                width);
-    }
-
-    @Nullable
-    private static JsonElement style(JsonObject json) {
-        JsonElement element = json.get("style");
-        if (element == null || element.isJsonNull()) return null;
-        if (!element.isJsonPrimitive() && !element.isJsonObject()) {
-            throw new JsonParseException("'style' must be a style id or object");
-        }
-        return element;
+                width,
+                passive(json));
     }
 
     static String format(double value) {
@@ -77,6 +66,32 @@ public final class TooltipParser {
             out.add(line.isJsonPrimitive()
                     ? Component.literal(line.getAsString()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)
                     : component(line));
+        }
+        return List.copyOf(out);
+    }
+
+    private static List<Component> passive(JsonObject json) {
+        JsonElement element = json.get("passive");
+        if (element == null) return List.of();
+        List<Component> out = new ArrayList<>();
+        for (JsonElement line : element.isJsonArray() ? element.getAsJsonArray() : List.of(element)) {
+            if (line.isJsonObject()) {
+                JsonObject obj = line.getAsJsonObject();
+                if (obj.has("name") && obj.has("description")) {
+                    MutableComponent text = Component.empty().append(component(obj.get("name")));
+                    List<Component> desc = components(obj, "description");
+                    if (!desc.isEmpty()) {
+                        text.append(Component.literal(": ").withStyle(ChatFormatting.GRAY));
+                        for (int i = 0; i < desc.size(); i++) {
+                            if (i > 0) text.append(" ");
+                            text.append(desc.get(i));
+                        }
+                    }
+                    out.add(text);
+                    continue;
+                }
+            }
+            out.add(component(line));
         }
         return List.copyOf(out);
     }

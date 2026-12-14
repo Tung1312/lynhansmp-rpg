@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:netherite_mage_chestplate"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 180,
+  "type": "armor",
+  "accent": "#b07cff"
+}

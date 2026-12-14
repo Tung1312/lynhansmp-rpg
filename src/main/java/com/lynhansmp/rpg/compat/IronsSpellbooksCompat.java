@@ -12,6 +12,7 @@ import io.redspace.ironsspellbooks.api.spells.SpellData;
 import io.redspace.ironsspellbooks.api.spells.SpellSlot;
 import io.redspace.ironsspellbooks.item.SpellBook;
 import io.redspace.ironsspellbooks.item.UniqueSpellBook;
+import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -92,6 +93,20 @@ public final class IronsSpellbooksCompat {
             }
         }
         return List.copyOf(stats);
+    }
+
+    public static List<Component> collectImbueLine(ItemStack stack) {
+        if (!ISpellContainer.isSpellContainer(stack) || !Utils.canImbue(stack)) return List.of();
+        ISpellContainer container = ISpellContainer.get(stack);
+        if (container == null) return List.of();
+        return List.of(Component.translatable(
+                        "tooltip.irons_spellbooks.can_be_imbued_frame",
+                        Component.translatable(
+                                        "tooltip.irons_spellbooks.can_be_imbued_number",
+                                        container.getActiveSpellCount(),
+                                        container.getMaxSpellCount())
+                                .withStyle(ChatFormatting.YELLOW))
+                .withStyle(ChatFormatting.GOLD));
     }
 
     public static List<Component> collectAbilities(ItemStack stack) {
