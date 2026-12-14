@@ -40,7 +40,6 @@ public final class TooltipGatherHandler {
             return;
         }
 
-        event.setMaxWidth(data.width());
         ObscureTooltipCenter.setContentWidth(0);
 
         if (data.options().replace()) {

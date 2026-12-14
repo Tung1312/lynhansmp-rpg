@@ -35,7 +35,6 @@ public abstract class HeaderComponentMixin {
         int width = cir.getReturnValue() + TEXT_X_OFFSET;
         TooltipData data = TooltipManager.find(state.stack);
         if (data != null) {
-            width = Math.max(width, data.width());
             if (TagBadgeRenderer.hasTags(data, state.stack)) {
                 width = Math.max(width, TagBadgeRenderer.totalWidth(data, state.stack) + 8);
             }

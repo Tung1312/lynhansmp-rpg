@@ -23,10 +23,7 @@ public record TooltipData(
         List<Ability> skills,
         List<Ability> passives,
         @Nullable String type,
-        int width,
         List<Component> passive) {
-    public static final int DEFAULT_WIDTH = 160;
-
     public boolean matches(ItemStack stack) {
         for (Target target : targets) {
             if (target.matches(stack)) return true;
