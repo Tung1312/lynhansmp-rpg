@@ -22,3 +22,10 @@ type = "required"
 versionRange = "[1.21.1,1.22)"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "obscure_tooltips"
+type = "optional"
+versionRange = "[4.0.0,)"
+ordering = "AFTER"
+side = "BOTH"

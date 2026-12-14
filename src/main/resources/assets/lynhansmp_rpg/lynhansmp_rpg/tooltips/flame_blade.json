@@ -1,0 +1,31 @@
+{
+  "items": ["minecraft:diamond_sword", "#minecraft:swords"],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "style": "lynhansmp_rpg:flame_blade",
+  "accent": "#ff9a4d",
+  "lore": [
+    "Forged in the ashes of the First Flame.",
+    { "text": "Only the worthy may wield it.", "color": "dark_gray", "italic": true }
+  ],
+  "stats": [
+    { "label": "Attack Power", "value": 12 },
+    { "attribute": "minecraft:generic.attack_speed", "value": 8, "percent": true }
+  ],
+  "skills": [
+    {
+      "name": "Flame Slash",
+      "description": ["Hurl a crescent of fire that burns everything in its path."],
+      "trigger": "Right Click",
+      "cooldown": 8,
+      "cost": "20 Mana"
+    }
+  ],
+  "passives": [
+    {
+      "name": "Ember Heart",
+      "description": "Regenerate 1 mana per second while on fire."
+    }
+  ]
+}

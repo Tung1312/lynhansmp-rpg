@@ -1,0 +1,8 @@
+{
+  "type": "obscure_tooltips:inward_particle",
+  "particle": {
+    "type": "obscure_tooltips:line",
+    "center_color": "#A0FFD27A",
+    "edge_color": "#00FF6A00"
+  }
+}
