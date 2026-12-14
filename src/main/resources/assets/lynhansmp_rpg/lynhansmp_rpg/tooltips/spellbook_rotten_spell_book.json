@@ -7,24 +7,5 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "rarity": "uncommon",
-  "accent": "#8fbf4f",
-  "lore": [
-    "A decaying spell book steeped in necrotic energy."
-  ],
-  "stats": [
-    {
-      "label": "Spell Slots",
-      "value": 8
-    },
-    {
-      "label": "Spell Resistance",
-      "value": -15,
-      "percent": true
-    },
-    {
-      "label": "Max Mana",
-      "value": 100
-    }
-  ]
+  "accent": "#8fbf4f"
 }

@@ -1,9 +1,12 @@
 package com.lynhansmp.rpg.compat;
 
+import com.lynhansmp.rpg.client.ItemStatsReader;
 import com.lynhansmp.rpg.client.SpellEntry;
+import com.lynhansmp.rpg.tooltip.TooltipData;
+import com.google.common.collect.Multimap;
+import io.redspace.ironsspellbooks.api.item.curios.AffinityData;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.api.spells.SpellData;
 import io.redspace.ironsspellbooks.api.spells.SpellSlot;
@@ -12,33 +15,36 @@ import io.redspace.ironsspellbooks.item.UniqueSpellBook;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-/** Reads active spells from an Iron's Spellbooks spellbook stack. Caller guards with ModList. */
+/** Reads spells from any Iron's Spellbooks spellbook (including addons). Caller guards with ModList. */
 public final class IronsSpellbooksCompat {
     private IronsSpellbooksCompat() {}
 
     public static List<SpellEntry> collectSpells(ItemStack stack, LocalPlayer player) {
-        if (player == null || !(stack.getItem() instanceof SpellBook)) return List.of();
+        if (player == null) return List.of();
 
         List<SpellData> dataList = new ArrayList<>();
         if (ISpellContainer.isSpellContainer(stack)) {
             ISpellContainer container = ISpellContainer.get(stack);
             if (container != null) {
-                List<SpellSlot> slots = container.getActiveSpells();
-                if (slots != null) {
-                    for (SpellSlot slot : slots) {
-                        if (slot != null && isValid(slot.spellData())) dataList.add(slot.spellData());
-                    }
+                for (SpellSlot slot : container.getActiveSpells()) {
+                    if (slot != null && isValid(slot.spellData())) dataList.add(slot.spellData());
                 }
                 if (dataList.isEmpty()) {
-                    SpellSlot[] all = container.getAllSpells();
-                    if (all != null) {
-                        for (SpellSlot slot : all) {
+                    SpellSlot[] slots = container.getAllSpells();
+                    if (slots != null) {
+                        for (SpellSlot slot : slots) {
                             if (slot != null && isValid(slot.spellData())) dataList.add(slot.spellData());
                         }
                     }
@@ -50,6 +56,17 @@ public final class IronsSpellbooksCompat {
                 if (isValid(data)) dataList.add(data);
             }
         }
+        if (dataList.isEmpty()) {
+            AffinityData affinity = AffinityData.getAffinityData(stack);
+            if (affinity != null && affinity != AffinityData.NONE && !affinity.affinityData().isEmpty()) {
+                for (Map.Entry<ResourceLocation, Integer> entry : affinity.affinityData().entrySet()) {
+                    AbstractSpell spell = SpellRegistry.getSpell(entry.getKey());
+                    if (spell != null && spell != SpellRegistry.none() && entry.getValue() != null) {
+                        dataList.add(new SpellData(spell, entry.getValue()));
+                    }
+                }
+            }
+        }
 
         List<SpellEntry> entries = new ArrayList<>();
         for (SpellData data : dataList) {
@@ -58,15 +75,35 @@ public final class IronsSpellbooksCompat {
             Component description = spell.obfuscateStats(player)
                     ? null
                     : Component.translatable(spell.getComponentId() + ".guide").withStyle(ChatFormatting.GRAY);
-            List<Component> stats = new ArrayList<>();
-            List<MutableComponent> tooltip = TooltipsUtils.formatActiveSpellTooltip(stack, data, CastSource.SPELLBOOK, player);
-            for (int i = 2; i < tooltip.size(); i++) {
-                Component line = tooltip.get(i);
-                if (!line.getString().isBlank()) stats.add(line);
-            }
-            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description, List.copyOf(stats)));
+            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description));
         }
         return List.copyOf(entries);
+    }
+
+    public static List<TooltipData.Stat> collectStats(ItemStack stack, LocalPlayer player) {
+        List<TooltipData.Stat> stats = new ArrayList<>();
+        int slots = -1;
+        if (ISpellContainer.isSpellContainer(stack)) {
+            ISpellContainer container = ISpellContainer.get(stack);
+            if (container != null) slots = container.getMaxSpellCount();
+        }
+        if (slots < 0 && stack.getItem() instanceof SpellBook book) {
+            slots = book.getMaxSpellSlots();
+        }
+        if (slots > 0) {
+            stats.add(new TooltipData.Stat(Component.literal("Spell Slots"), slots, false, null));
+        }
+        if (stack.getItem() instanceof ICurioItem curio) {
+            SlotContext context = new SlotContext("spellbook", player, 0, false, true);
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "stats");
+            Multimap<Holder<Attribute>, AttributeModifier> modifiers = curio.getAttributeModifiers(context, id, stack);
+            for (Map.Entry<Holder<Attribute>, AttributeModifier> entry : modifiers.entries()) {
+                if (entry.getValue().amount() != 0) {
+                    stats.add(ItemStatsReader.stat(entry.getKey(), entry.getValue()));
+                }
+            }
+        }
+        return List.copyOf(stats);
     }
 
     private static boolean isValid(SpellData data) {

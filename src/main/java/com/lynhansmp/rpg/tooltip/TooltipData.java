@@ -21,11 +21,9 @@ public record TooltipData(
         List<Target> targets,
         Options options,
         List<Component> lore,
-        List<Stat> stats,
         List<Ability> skills,
         List<Ability> passives,
         @Nullable String type,
-        @Nullable String rarity,
         @Nullable JsonElement style,
         int width) {
 

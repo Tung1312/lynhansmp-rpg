@@ -9,15 +9,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import org.jetbrains.annotations.Nullable;
 
 /** Parses one tooltip JSON file. A malformed entry is skipped, never fatal. */
@@ -47,11 +44,9 @@ public final class TooltipParser {
                 List.copyOf(targets),
                 options,
                 lore(json),
-                stats(json),
                 abilities(json, "skills"),
                 abilities(json, "passives"),
                 GsonHelper.getAsString(json, "type", null),
-                GsonHelper.getAsString(json, "rarity", null),
                 style(json),
                 width);
     }
@@ -82,27 +77,6 @@ public final class TooltipParser {
             out.add(line.isJsonPrimitive()
                     ? Component.literal(line.getAsString()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)
                     : component(line));
-        }
-        return List.copyOf(out);
-    }
-
-    private static List<TooltipData.Stat> stats(JsonObject json) {
-        JsonElement element = json.get("stats");
-        if (element == null) return List.of();
-        List<TooltipData.Stat> out = new ArrayList<>();
-        for (JsonElement line : asArray(element, "stats")) {
-            JsonObject obj = GsonHelper.convertToJsonObject(line, "stats");
-            String attributeId = GsonHelper.getAsString(obj, "attribute", null);
-            Component label;
-            if (attributeId != null) {
-                Holder<Attribute> attribute = BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse(attributeId))
-                        .orElseThrow(() -> new JsonParseException("Unknown attribute '" + attributeId + "'"));
-                label = Component.translatable(attribute.value().getDescriptionId());
-            } else {
-                label = component(GsonHelper.getNonNull(obj, "label"));
-            }
-            out.add(new TooltipData.Stat(label, GsonHelper.getAsDouble(obj, "value"),
-                    GsonHelper.getAsBoolean(obj, "percent", false), color(obj, "color")));
         }
         return List.copyOf(out);
     }

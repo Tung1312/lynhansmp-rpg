@@ -7,24 +7,5 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "rarity": "legendary",
-  "accent": "#b07cff",
-  "lore": [
-    "An ancient codex forged for master spellcasters."
-  ],
-  "stats": [
-    {
-      "label": "Spell Slots",
-      "value": 12
-    },
-    {
-      "label": "Cooldown Reduction",
-      "value": 20,
-      "percent": true
-    },
-    {
-      "label": "Max Mana",
-      "value": 200
-    }
-  ]
+  "accent": "#b07cff"
 }

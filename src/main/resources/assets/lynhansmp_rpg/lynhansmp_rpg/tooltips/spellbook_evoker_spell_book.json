@@ -7,38 +7,5 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "rarity": "unique",
-  "accent": "#b388ff",
-  "lore": [
-    "A grimoire steeped in illager magic."
-  ],
-  "stats": [
-    {
-      "label": "Spell Slots",
-      "value": 7
-    },
-    {
-      "label": "Evocation Spell Power",
-      "value": 10,
-      "percent": true
-    },
-    {
-      "label": "Max Mana",
-      "value": 200
-    }
-  ],
-  "skills": [
-    {
-      "name": "Fang Strike",
-      "description": "Conjure a line of evoker fangs in front of you, in classic illager fashion."
-    },
-    {
-      "name": "Fang Ward",
-      "description": "Conjure protective rings of evoker fangs around you, in classic illager fashion."
-    },
-    {
-      "name": "Summon Vex",
-      "description": "Cast to conjure vexes that will follow, protect, and fight for you."
-    }
-  ]
+  "accent": "#b388ff"
 }

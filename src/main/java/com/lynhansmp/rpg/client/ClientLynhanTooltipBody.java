@@ -1,7 +1,6 @@
 package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.tooltip.TooltipData;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -10,7 +9,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
@@ -69,7 +67,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         int width = contentWidth(layout);
         if (width <= 0) return;
         for (int dy : layout.separators) {
-            drawSeparator(graphics, x, y + dy, width);
+            TooltipSeparator.draw(graphics, x, y + dy, width);
         }
         if (layout.spellGridY >= 0 && !body.spells().isEmpty()) {
             renderSpellGrid(graphics, x, y, width, layout);
@@ -79,7 +77,8 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     private void renderSpellGrid(GuiGraphics graphics, int x, int y, int width, Layout layout) {
         List<SpellEntry> spells = body.spells();
         int count = spells.size();
-        int selected = Math.floorMod(body.selectedSpell(), count);
+        int selected = body.selectedSpell();
+        if (selected < 0 || selected >= count) selected = -1;
         for (int i = 0; i < count; i++) {
             int row = i / SPELL_COLUMNS;
             int col = i % SPELL_COLUMNS;
@@ -113,25 +112,6 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
                 Font.DisplayMode.NORMAL, 0, 0xF000F0);
     }
 
-    private static void drawSeparator(GuiGraphics graphics, int x, int y, int width) {
-        Matrix4f matrix = graphics.pose().last().pose();
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.gui());
-        int mid = width / 2;
-        if (mid > 0) {
-            horizontalQuad(consumer, matrix, x, y, x + mid, y + 1, 0x00FFFFFF, 0x60FFFFFF);
-        }
-        horizontalQuad(consumer, matrix, x + mid, y, x + width, y + 1, 0x60FFFFFF, 0x00FFFFFF);
-        graphics.flush();
-    }
-
-    private static void horizontalQuad(VertexConsumer consumer, Matrix4f matrix,
-                                       int x1, int y1, int x2, int y2, int leftColor, int rightColor) {
-        consumer.addVertex(matrix, x1, y2, 0).setColor(leftColor);
-        consumer.addVertex(matrix, x1, y1, 0).setColor(leftColor);
-        consumer.addVertex(matrix, x2, y1, 0).setColor(rightColor);
-        consumer.addVertex(matrix, x2, y2, 0).setColor(rightColor);
-    }
-
     private Layout layout(Font font) {
         if (layout != null && layoutFont == font) return layout;
         Layout built = new Layout();
@@ -142,7 +122,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.addWrapped(font, line, 0, maxWidth);
         }
 
-        for (TooltipData.Stat stat : data.stats()) {
+        for (TooltipData.Stat stat : body.stats()) {
             Component label = stat.labelComponent();
             Component value = stat.valueComponent();
             int valueWidth = width(font, value);
@@ -154,24 +134,19 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.addStat(labels, valueSequence, statRowWidth(font, labels, valueWidth, maxWidth));
         }
 
-        if (!body.spells().isEmpty()) {
+        boolean hasSpells = !body.spells().isEmpty();
+        boolean hasAbilities = !hasSpells && (!data.skills().isEmpty() || !data.passives().isEmpty());
+        if (hasSpells || hasAbilities) {
             built.separator(built.y + 2);
             built.y += SEPARATOR_HEIGHT;
-            Component title = Component.translatable("tooltip.lynhansmp_rpg.inscribed_spell")
-                    .withStyle(ChatFormatting.BOLD)
-                    .withStyle(Style.EMPTY.withColor(data.accent()));
-            built.addWrapped(font, title, 0, maxWidth);
+        }
+        if (hasSpells) {
             addSpells(built, font, body.spells(), body.selectedSpell(), maxWidth);
-        } else {
-            boolean hasAbilities = !data.skills().isEmpty() || !data.passives().isEmpty();
-            if (hasAbilities) {
-                built.separator(built.y + 2);
-                built.y += SEPARATOR_HEIGHT;
-                addAbilities(built, font, data, "tooltip.lynhansmp_rpg.skills", data.skills(), maxWidth);
-                if (!data.passives().isEmpty()) {
-                    if (!data.skills().isEmpty()) built.y += 2;
-                    addAbilities(built, font, data, "tooltip.lynhansmp_rpg.passives", data.passives(), maxWidth);
-                }
+        } else if (hasAbilities) {
+            addAbilities(built, font, data, "tooltip.lynhansmp_rpg.skills", data.skills(), maxWidth);
+            if (!data.passives().isEmpty()) {
+                if (!data.skills().isEmpty()) built.y += 2;
+                addAbilities(built, font, data, "tooltip.lynhansmp_rpg.passives", data.passives(), maxWidth);
             }
         }
         layout = built;
@@ -192,16 +167,13 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         layout.y = gridTop + gridHeight + SPELL_DETAIL_GAP;
         layout.height = Math.max(layout.height, layout.y);
 
-        SpellEntry spell = spells.get(Math.floorMod(selected, count));
+        if (selected < 0 || selected >= count) return;
+        SpellEntry spell = spells.get(selected);
         Component name = Component.literal("» ").withStyle(ChatFormatting.DARK_GRAY)
                 .append(spell.title().copy());
         layout.addWrapped(font, name, 0, maxWidth);
         if (spell.description() != null) {
             layout.addWrapped(font, spell.description().copy(), ABILITY_INDENT,
-                    maxWidth - ABILITY_INDENT);
-        }
-        for (Component stat : spell.stats()) {
-            layout.addWrapped(font, stat.copy(), ABILITY_INDENT,
                     maxWidth - ABILITY_INDENT);
         }
     }

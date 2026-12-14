@@ -7,39 +7,5 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "rarity": "unique",
-  "accent": "#dc2743",
-  "lore": [
-    "A cursed vessel that trades safety for vampiric power."
-  ],
-  "stats": [
-    {
-      "label": "Spell Slots",
-      "value": 10
-    },
-    {
-      "label": "Blood Spell Power",
-      "value": 10,
-      "percent": true
-    },
-    {
-      "label": "Spell Resistance",
-      "value": 10,
-      "percent": true
-    },
-    {
-      "label": "Max Mana",
-      "value": 200
-    }
-  ],
-  "skills": [
-    {
-      "name": "Blood Slash",
-      "description": "Slash forward to send out a concentrated blade of blood, slicing through creatures and healing for 15% of damage done."
-    },
-    {
-      "name": "Blood Step",
-      "description": "Instantaneously teleport to where you are looking, or directly behind any targeted creature. Gain a short duration of true invisibility upon reaching your destination."
-    }
-  ]
+  "accent": "#dc2743"
 }

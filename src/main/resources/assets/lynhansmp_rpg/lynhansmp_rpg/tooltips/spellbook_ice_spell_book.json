@@ -7,24 +7,5 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "rarity": "epic",
-  "accent": "#7dd3fc",
-  "lore": [
-    "A frostbranded book radiating an endless winter chill."
-  ],
-  "stats": [
-    {
-      "label": "Spell Slots",
-      "value": 12
-    },
-    {
-      "label": "Ice Spell Power",
-      "value": 10,
-      "percent": true
-    },
-    {
-      "label": "Max Mana",
-      "value": 200
-    }
-  ]
+  "accent": "#7dd3fc"
 }

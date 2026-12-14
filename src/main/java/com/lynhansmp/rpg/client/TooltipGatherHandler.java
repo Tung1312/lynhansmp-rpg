@@ -68,13 +68,21 @@ public final class TooltipGatherHandler {
         }
 
         List<SpellEntry> spells = List.of();
-        if (ModList.get().isLoaded("irons_spellbooks")) {
+        if ("spellbook".equals(data.type()) && ModList.get().isLoaded("irons_spellbooks")) {
             spells = IronsSpellbooksCompat.collectSpells(stack, Minecraft.getInstance().player);
         }
-        int selectedSpell = spells.isEmpty() ? 0 : SpellTooltipState.update(stack, spells.size());
-        if (spells.isEmpty()) SpellTooltipState.clear();
+        int selectedSpell = -1;
+        if (spells.isEmpty()) {
+            SpellTooltipState.clear();
+        } else {
+            selectedSpell = SpellTooltipState.update(stack, spells.size());
+        }
 
-        LynhanTooltipBody body = new LynhanTooltipBody(data, autoStats, spells, selectedSpell);
+        List<TooltipData.Stat> stats = new ArrayList<>(ItemStatsReader.read(stack));
+        if ("spellbook".equals(data.type()) && ModList.get().isLoaded("irons_spellbooks")) {
+            stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
+        }
+        LynhanTooltipBody body = new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell);
         if (!body.isEmpty()) {
             event.getTooltipElements().add(Either.right(body));
         }

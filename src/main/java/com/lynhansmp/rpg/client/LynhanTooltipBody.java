@@ -8,12 +8,13 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 /** Client-side body payload: stats plus spells/skills/passives, rendered with our layout. */
 public record LynhanTooltipBody(
         TooltipData data,
+        List<TooltipData.Stat> stats,
         List<Component> autoStats,
         List<SpellEntry> spells,
         int selectedSpell) implements TooltipComponent {
     public boolean isEmpty() {
-        return autoStats.isEmpty()
-                && data.stats().isEmpty()
+        return stats.isEmpty()
+                && autoStats.isEmpty()
                 && spells.isEmpty()
                 && data.skills().isEmpty()
                 && data.passives().isEmpty();

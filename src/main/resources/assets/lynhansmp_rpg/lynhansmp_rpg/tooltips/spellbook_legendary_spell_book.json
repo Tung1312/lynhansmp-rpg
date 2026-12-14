@@ -7,15 +7,5 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "rarity": "legendary",
-  "accent": "#ffb347",
-  "lore": [
-    "A relic spell book from a forgotten age."
-  ],
-  "stats": [
-    {
-      "label": "Spell Slots",
-      "value": 12
-    }
-  ]
+  "accent": "#ffb347"
 }

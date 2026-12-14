@@ -7,9 +7,5 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "rarity": "common",
-  "accent": "#9e9e9e",
-  "lore": [
-    "A worn practice book that holds no spells."
-  ]
+  "accent": "#9e9e9e"
 }

@@ -1,6 +1,7 @@
 package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.data.ModDataComponents;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -10,32 +11,33 @@ import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 /** Draws type then rarity badge textures as the tooltip header for items with custom data. */
 public final class TagBadgeRenderer {
     private static final int GAP = 2;
-    private static final int HEIGHT = 9;
+    public static final int HEIGHT = 9;
     private static final Map<ResourceLocation, Integer> WIDTHS = new ConcurrentHashMap<>();
 
     private TagBadgeRenderer() {}
 
-    public static boolean hasTags(TooltipData data) {
-        return data.type() != null || data.rarity() != null;
+    public static boolean hasTags(TooltipData data, ItemStack stack) {
+        return data.type() != null || rarity(stack) != null;
     }
 
-    public static int totalWidth(TooltipData data) {
+    public static int totalWidth(TooltipData data, ItemStack stack) {
         int typeWidth = width(badge(data.type(), "type"));
-        int rarityWidth = width(badge(data.rarity(), "rarity"));
+        int rarityWidth = width(badge(rarity(stack), "rarity"));
         return typeWidth + rarityWidth + (typeWidth > 0 && rarityWidth > 0 ? GAP : 0);
     }
 
-    public static void render(TooltipData data, GuiGraphics graphics, int x, int y, int contentWidth) {
+    public static void render(TooltipData data, ItemStack stack, GuiGraphics graphics, int x, int y, int contentWidth) {
         ResourceLocation type = badge(data.type(), "type");
-        ResourceLocation rarity = badge(data.rarity(), "rarity");
+        ResourceLocation rarity = badge(rarity(stack), "rarity");
         int typeWidth = width(type);
         int rarityWidth = width(rarity);
-        int total = totalWidth(data);
+        int total = totalWidth(data, stack);
         int cursor = x + Math.max(0, (contentWidth - total) / 2);
         if (typeWidth > 0) {
             blit(graphics, type, cursor, y, typeWidth);
@@ -44,6 +46,12 @@ public final class TagBadgeRenderer {
         if (rarityWidth > 0) {
             blit(graphics, rarity, cursor, y, rarityWidth);
         }
+    }
+
+    @Nullable
+    private static String rarity(ItemStack stack) {
+        String rarity = stack.get(ModDataComponents.RARITY.get());
+        return rarity == null || rarity.isBlank() ? null : rarity;
     }
 
     @Nullable
