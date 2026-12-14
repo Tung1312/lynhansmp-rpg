@@ -4,6 +4,8 @@
   "replace": true,
   "auto_stats": false,
   "style": "lynhansmp_rpg:flame_blade",
+  "type": "weapon",
+  "rarity": "mythic",
   "accent": "#ff9a4d",
   "lore": [
     "Forged in the ashes of the First Flame.",

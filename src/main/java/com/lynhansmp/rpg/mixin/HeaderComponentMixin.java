@@ -1,12 +1,15 @@
 package com.lynhansmp.rpg.mixin;
 
 import com.lynhansmp.rpg.client.ObscureTooltipCenter;
+import com.lynhansmp.rpg.client.TagBadgeRenderer;
+import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.lynhansmp.rpg.tooltip.TooltipManager;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.component.BlankComponent;
 import dev.obscuria.tooltips.client.component.HeaderComponent;
 import dev.obscuria.tooltips.config.ClientConfig;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
 import org.joml.Matrix4f;
@@ -17,21 +20,36 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(targets = "dev.obscuria.tooltips.client.component.HeaderComponent", remap = false)
 public abstract class HeaderComponentMixin {
     @Shadow @Final private TooltipState state;
     @Shadow @Final private ClientTooltipComponent title;
     @Shadow @Final private ClientTooltipComponent label;
+    @Shadow public abstract boolean drawDelimiter();
+
+    @Inject(method = "getHeight", at = @At("RETURN"), cancellable = true, remap = false)
+    private void lynhansmp$addTagHeight(CallbackInfoReturnable<Integer> cir) {
+        TooltipData data = TooltipManager.find(state.stack);
+        if (data != null && TagBadgeRenderer.hasTags(data)) {
+            cir.setReturnValue(cir.getReturnValue() + 12);
+        }
+    }
 
     @Inject(method = "renderText", at = @At("HEAD"), cancellable = true, remap = false)
     private void lynhansmp$renderCenteredText(
             Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource buffer, CallbackInfo ci) {
+        TooltipData data = TooltipManager.find(state.stack);
+        if (data == null) return;
         int width = ObscureTooltipCenter.contentWidth();
-        if (width <= 0 || TooltipManager.find(state.stack) == null) return;
+        if (width <= 0) return;
 
+        boolean showLabel = ClientConfig.LABELS_ENABLED.get()
+                && !(label instanceof BlankComponent)
+                && !TagBadgeRenderer.hasTags(data);
         int titleX = x + Math.max(0, (width - title.getWidth(font)) / 2);
-        if (ClientConfig.LABELS_ENABLED.get() && !(label instanceof BlankComponent)) {
+        if (showLabel) {
             title.renderText(font, titleX, y + 1, matrix, buffer);
             int labelX = x + Math.max(0, (width - label.getWidth(font)) / 2);
             label.renderText(font, labelX, y + 1 + title.getHeight(), matrix, buffer);
@@ -39,6 +57,17 @@ public abstract class HeaderComponentMixin {
             title.renderText(font, titleX, y + 6, matrix, buffer);
         }
         ci.cancel();
+    }
+
+    @Inject(method = "renderImage", at = @At("HEAD"), remap = false)
+    private void lynhansmp$renderTags(
+            Font font, int x, int y, GuiGraphics graphics, CallbackInfo ci) {
+        TooltipData data = TooltipManager.find(state.stack);
+        if (data == null || !TagBadgeRenderer.hasTags(data)) return;
+        int width = ObscureTooltipCenter.contentWidth();
+        if (width <= 0) return;
+        int tagY = y + (drawDelimiter() ? 26 : 24);
+        TagBadgeRenderer.render(data, graphics, x, tagY, width);
     }
 
     @Redirect(

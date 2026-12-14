@@ -30,6 +30,8 @@ public record TooltipData(
         List<Stat> stats,
         List<Ability> skills,
         List<Ability> passives,
+        @Nullable String type,
+        @Nullable String rarity,
         @Nullable JsonElement style) {
 
     public boolean matches(ItemStack stack) {

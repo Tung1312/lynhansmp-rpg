@@ -46,6 +46,8 @@ public final class TooltipParser {
                 stats(json),
                 abilities(json, "skills"),
                 abilities(json, "passives"),
+                GsonHelper.getAsString(json, "type", null),
+                GsonHelper.getAsString(json, "rarity", null),
                 style(json));
     }
 

@@ -7,6 +7,11 @@ và lỗi ở một module không làm sập cả pack.
 - NeoForge `21.1.268`, Minecraft `1.21.1`, Java 21
 - ModDevGradle `2.0.150`, Gradle 9.8.2 (wrapper có sẵn)
 
+## Tài liệu
+
+Mục tiêu, kiến trúc, roadmap và worklog nằm trong [`docs/`](docs/README.md).
+Đọc `docs/ARCHITECTURE.md` trước khi triển khai server-authoritative item data.
+
 ## Lệnh
 
 ```bash
