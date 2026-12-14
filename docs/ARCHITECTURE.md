@@ -13,15 +13,21 @@ TooltipDataReloadListener
         ▼
 TooltipManager (client, static)
         │
-        ├── ItemTooltipEvent: tìm TooltipData khớp item/tag
-        ├── TooltipData.build(): tạo lore/stats/skills/passives
-        ├── ObscureTooltipsCompat: đăng ký style/effect động
-        └── thay hoặc nối nội dung tooltip
+        ├── ItemTooltipEvent: tìm TooltipData khớp item/tag, override dòng gốc, gắn style Obscure
+        ├── TooltipGatherHandler (RenderTooltipEvent.GatherComponents):
+        │     chèn LynhanTooltipBody (stats 2 cột + skills/passives), giới hạn max width 220, min width 120
+        └── TooltipDebug: giữ SHIFT để bỏ qua override và hiển thị tooltip gốc
+
+ClientLynhanTooltipBody:
+        ├── stats: label căn trái, value căn phải theo toàn bộ content width
+        ├── separator trước skills/passives
+        └── wrap trong MAX_CONTENT_WIDTH; lore tạm ẩn
 
 HeaderComponentMixin + TagBadgeRenderer (client, chỉ khi có Obscure):
         ├── căn giữa item name và separator cho item có TooltipData
         ├── item có type/rarity: thay label phụ bằng badge ảnh
-        └── vẽ badge type trước, rarity sau, bên dưới separator
+        ├── vẽ badge type trước, rarity sau, bên dưới separator
+        └── getWidth luôn đủ rộng cho title/tổng badge (+8px đệm) và MIN_CONTENT_WIDTH
 ```
 
 Điểm mạnh:

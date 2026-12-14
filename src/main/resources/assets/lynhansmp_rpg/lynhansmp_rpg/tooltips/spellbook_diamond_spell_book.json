@@ -1,0 +1,25 @@
+{
+  "items": [
+    "irons_spellbooks:diamond_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "epic",
+  "accent": "#5ce1e6",
+  "lore": [
+    "An enchanted spell book humming with stored mana."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 10
+    },
+    {
+      "label": "Max Mana",
+      "value": 100
+    }
+  ]
+}

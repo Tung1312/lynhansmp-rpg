@@ -1,0 +1,21 @@
+{
+  "items": [
+    "irons_spellbooks:copper_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "common",
+  "accent": "#d98b5f",
+  "lore": [
+    "A flimsy journal bound in soft copper, made for novice mages."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 5
+    }
+  ]
+}

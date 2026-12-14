@@ -1,0 +1,21 @@
+{
+  "items": [
+    "irons_spellbooks:iron_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "uncommon",
+  "accent": "#c2cbd3",
+  "lore": [
+    "A sturdy ironbound tome for practicing spellcasters."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 6
+    }
+  ]
+}

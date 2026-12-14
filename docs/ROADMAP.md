@@ -35,6 +35,13 @@ Cập nhật lần cuối: 2026-12-15
 - [x] Đổi màu rarity Mythic ↔ Unique; thêm badge type Spellbook, Firearm, Scroll.
 - [x] Item bình thường giữ layout Obscure mặc định.
 - [x] Xóa file example không còn dùng.
+- [x] Tạm disable data `flame_blade` (chuyển vào `tooltips_disabled/`).
+- [x] Thêm data tooltip riêng cho 16 spellbook của Iron's Spellbooks (type `spellbook`, rarity/accent/lore/stats/spells riêng).
+- [x] Bố cục mới: icon + tên / separator / tag badges / stats / separator / skills-passives.
+- [x] Stats 2 cột: label trái, value phải; tạm ẩn lore.
+- [x] Giới hạn chiều ngang: max 220px, min 120px và min theo tổng tag badges (+8px) để tên/badge không bị chèn.
+- [x] Giữ `SHIFT` để xem tooltip gốc.
+- [x] Spellbook: mục `Inscribed Spell:` có separator, grid icon spell Iron's Spellbooks, `Ctrl` + cuộn chuột đổi spell để xem mô tả/stats.
 - [ ] Test tự động cho parser (hiện chưa có test).
 
 ## M2 — Tài liệu

@@ -1,0 +1,21 @@
+{
+  "items": [
+    "irons_spellbooks:legendary_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "legendary",
+  "accent": "#ffb347",
+  "lore": [
+    "A relic spell book from a forgotten age."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 12
+    }
+  ]
+}

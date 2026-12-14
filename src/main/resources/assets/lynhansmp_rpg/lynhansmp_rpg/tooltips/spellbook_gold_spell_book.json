@@ -1,0 +1,30 @@
+{
+  "items": [
+    "irons_spellbooks:gold_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "rare",
+  "accent": "#ffd166",
+  "lore": [
+    "An apprentice's spell book enchanted for quicker casting."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 8
+    },
+    {
+      "label": "Cast Time Reduction",
+      "value": 15,
+      "percent": true
+    },
+    {
+      "label": "Max Mana",
+      "value": 50
+    }
+  ]
+}

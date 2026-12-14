@@ -2,6 +2,7 @@ package com.lynhansmp.rpg.mixin;
 
 import com.lynhansmp.rpg.client.ObscureTooltipCenter;
 import com.lynhansmp.rpg.client.TagBadgeRenderer;
+import com.lynhansmp.rpg.client.TooltipDebug;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.lynhansmp.rpg.tooltip.TooltipManager;
 import dev.obscuria.tooltips.client.TooltipState;
@@ -29,8 +30,23 @@ public abstract class HeaderComponentMixin {
     @Shadow @Final private ClientTooltipComponent label;
     @Shadow public abstract boolean drawDelimiter();
 
+    @Inject(method = "getWidth", at = @At("RETURN"), cancellable = true, remap = false)
+    private void lynhansmp$minWidth(Font font, CallbackInfoReturnable<Integer> cir) {
+        if (TooltipDebug.showVanilla()) return;
+        TooltipData data = TooltipManager.find(state.stack);
+        if (data == null) return;
+        int width = data.width();
+        if (TagBadgeRenderer.hasTags(data)) {
+            width = Math.max(width, TagBadgeRenderer.totalWidth(data) + 8);
+        }
+        if (width > 0) {
+            cir.setReturnValue(Math.max(cir.getReturnValue(), width));
+        }
+    }
+
     @Inject(method = "getHeight", at = @At("RETURN"), cancellable = true, remap = false)
     private void lynhansmp$addTagHeight(CallbackInfoReturnable<Integer> cir) {
+        if (TooltipDebug.showVanilla()) return;
         TooltipData data = TooltipManager.find(state.stack);
         if (data != null && TagBadgeRenderer.hasTags(data)) {
             cir.setReturnValue(cir.getReturnValue() + 12);
@@ -40,6 +56,7 @@ public abstract class HeaderComponentMixin {
     @Inject(method = "renderText", at = @At("HEAD"), cancellable = true, remap = false)
     private void lynhansmp$renderCenteredText(
             Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource buffer, CallbackInfo ci) {
+        if (TooltipDebug.showVanilla()) return;
         TooltipData data = TooltipManager.find(state.stack);
         if (data == null) return;
         int width = ObscureTooltipCenter.contentWidth();
@@ -62,6 +79,7 @@ public abstract class HeaderComponentMixin {
     @Inject(method = "renderImage", at = @At("HEAD"), remap = false)
     private void lynhansmp$renderTags(
             Font font, int x, int y, GuiGraphics graphics, CallbackInfo ci) {
+        if (TooltipDebug.showVanilla()) return;
         TooltipData data = TooltipManager.find(state.stack);
         if (data == null || !TagBadgeRenderer.hasTags(data)) return;
         int width = ObscureTooltipCenter.contentWidth();
@@ -78,7 +96,7 @@ public abstract class HeaderComponentMixin {
             remap = false)
     private int lynhansmp$useContentWidthForDelimiter(HeaderComponent self, Font font) {
         int width = ObscureTooltipCenter.contentWidth();
-        if (width <= 0 || TooltipManager.find(state.stack) == null) return self.getWidth(font);
+        if (TooltipDebug.showVanilla() || width <= 0 || TooltipManager.find(state.stack) == null) return self.getWidth(font);
         return width;
     }
 }

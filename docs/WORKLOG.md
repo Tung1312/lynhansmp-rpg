@@ -1,5 +1,39 @@
 # Worklog
 
+## 2026-12-15 — Spellbook tooltip: Inscribed Spell grid + Ctrl scroll
+
+### Đã làm
+
+- Thêm `SpellEntry` + `IronsSpellbooksCompat`: đọc active spells từ `ISpellContainer` (fallback `UniqueSpellBook.getSpells()`), lấy icon `AbstractSpell.getSpellIconResource()`, tên, guide description và stat lines từ `TooltipsUtils`.
+- `ClientLynhanTooltipBody`: thêm separator + tiêu đề `Inscribed Spell:`, grid icon 16x16 (8 cột, căn giữa, outline accent cho spell đang chọn), bên dưới là tên + mô tả + stats của spell đang chọn. Spellbook không có live spell sẽ fallback sang `skills`/`passives` trong JSON.
+- `SpellTooltipState` + `MouseHandlerMixin`: giữ `Ctrl` và cuộn chuột để đổi spell đang chọn khi tooltip spellbook đang hiển thị.
+- Giữ nguyên `MAX_CONTENT_WIDTH = 240`, `MIN_CONTENT_WIDTH = 190`; `SHIFT` vẫn hiển thị tooltip gốc.
+- `./gradlew build` thành công; `runClient` khởi động sạch lỗi mixin, load 16 tooltip override. Chưa kiểm tra trực quan grid/Ctrl scroll.
+
+## 2026-12-15 — Bố cục tooltip mới, min/max width, debug SHIFT
+
+### Đã làm
+
+- Chuyển phần thân tooltip sang custom `TooltipComponent`:
+  - `LynhanTooltipBody` + `ClientLynhanTooltipBody` render stats 2 cột (label trái, value phải) và skills/passives có wrap.
+  - `TooltipGatherHandler` chèn body trong `RenderTooltipEvent.GatherComponents`, xóa text gốc sau dòng title khi `replace`.
+  - `ClientSetup` đăng ký factory cho `LynhanTooltipBody`.
+- Bố cục: header icon + tên căn giữa → separator → tag badges → auto stats/stats → separator → skills/passives.
+- Tạm ẩn lore khỏi render (parser vẫn đọc để giữ schema).
+- Giới hạn chiều ngang: `MAX_CONTENT_WIDTH = 220`; thêm `MIN_CONTENT_WIDTH = 120`; header nới rộng tối thiểu theo tổng kích thước tag badges (+8px đệm) để tên/badge không bị chèn/cắt.
+- Debug: giữ `SHIFT` để bỏ qua override, style tùy chỉnh, badge và căn giữa header → hiển thị tooltip gốc.
+- `HEADER` dùng `TooltipDebug.showVanilla()` để trả layout Obscure mặc định khi giữ SHIFT.
+- `./gradlew build` thành công; `runClient` load 16 tooltip override sạch lỗi. Đã quan sát bố cục stats 2 cột trước khi sửa nốt dòng text gốc bị sót và thêm min width; chưa có ảnh kiểm tra lại sau thay đổi cuối.
+
+## 2026-12-15 — Tooltip data riêng cho Iron's Spellbooks
+
+### Đã làm
+
+- Tạm disable `flame_blade.json`: chuyển sang `assets/lynhansmp_rpg/lynhansmp_rpg/tooltips_disabled/` để không bị reload listener quét.
+- Thêm 16 file tooltip riêng cho từng spellbook đã đăng ký của `irons_spellbooks` (copper, iron, gold, diamond, netherite, rotten, blaze, dragonskin, druidic, villager, ice, evoker, necronomicon, cursed_doll, wimpy, legendary).
+- Mỗi file có `type: "spellbook"`, rarity theo cấp, accent theo trường phái, lore riêng, stats (spell slots, mana, spell power, cooldown/cast time, spell resistance) và danh sách spell đặc trưng cho Evoker/Necronomicon/Cursed Doll.
+- `./gradlew build` thành công; `runClient` log `Loaded 16 tooltip override(s)`, không có lỗi parse.
+
 ## 2026-12-15 — Tag badge cho tooltip, hoàn thiện title item
 
 ### Đã làm

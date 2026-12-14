@@ -37,6 +37,10 @@ public final class TooltipParser {
                 GsonHelper.getAsBoolean(json, "replace", true),
                 GsonHelper.getAsBoolean(json, "auto_stats", false),
                 color(json, "accent"));
+        int width = GsonHelper.getAsInt(json, "width", 0);
+        if (width < 0) {
+            throw new JsonParseException("'width' must be >= 0");
+        }
 
         return new TooltipData(
                 GsonHelper.getAsInt(json, "priority", 0),
@@ -48,7 +52,8 @@ public final class TooltipParser {
                 abilities(json, "passives"),
                 GsonHelper.getAsString(json, "type", null),
                 GsonHelper.getAsString(json, "rarity", null),
-                style(json));
+                style(json),
+                width);
     }
 
     @Nullable

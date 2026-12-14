@@ -3,6 +3,7 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
+  "width": 240,
   "style": "lynhansmp_rpg:flame_blade",
   "type": "weapon",
   "rarity": "mythic",

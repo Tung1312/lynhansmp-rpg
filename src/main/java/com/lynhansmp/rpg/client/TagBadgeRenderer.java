@@ -24,12 +24,18 @@ public final class TagBadgeRenderer {
         return data.type() != null || data.rarity() != null;
     }
 
+    public static int totalWidth(TooltipData data) {
+        int typeWidth = width(badge(data.type(), "type"));
+        int rarityWidth = width(badge(data.rarity(), "rarity"));
+        return typeWidth + rarityWidth + (typeWidth > 0 && rarityWidth > 0 ? GAP : 0);
+    }
+
     public static void render(TooltipData data, GuiGraphics graphics, int x, int y, int contentWidth) {
         ResourceLocation type = badge(data.type(), "type");
         ResourceLocation rarity = badge(data.rarity(), "rarity");
         int typeWidth = width(type);
         int rarityWidth = width(rarity);
-        int total = typeWidth + rarityWidth + (typeWidth > 0 && rarityWidth > 0 ? GAP : 0);
+        int total = totalWidth(data);
         int cursor = x + Math.max(0, (contentWidth - total) / 2);
         if (typeWidth > 0) {
             blit(graphics, type, cursor, y, typeWidth);

@@ -22,7 +22,7 @@ public final class TooltipOverrideHandler {
     public static void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         TooltipData data = TooltipManager.find(stack);
-        if (data == null) return;
+        if (data == null || TooltipDebug.showVanilla()) return;
 
         List<Component> lines = event.getToolTip();
         if (lines.isEmpty()) return;
@@ -31,10 +31,8 @@ public final class TooltipOverrideHandler {
             ObscureTooltipsCompat.applyStyle(data);
         }
 
-        List<Component> extra = data.build(stack, event.getEntity(), event.getContext(), event.getFlags());
         if (data.options().replace()) {
             lines.subList(1, lines.size()).clear();
         }
-        lines.addAll(extra);
     }
 }

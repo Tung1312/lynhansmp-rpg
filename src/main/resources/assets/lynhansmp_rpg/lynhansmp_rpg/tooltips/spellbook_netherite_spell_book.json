@@ -1,0 +1,30 @@
+{
+  "items": [
+    "irons_spellbooks:netherite_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "legendary",
+  "accent": "#b07cff",
+  "lore": [
+    "An ancient codex forged for master spellcasters."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 12
+    },
+    {
+      "label": "Cooldown Reduction",
+      "value": 20,
+      "percent": true
+    },
+    {
+      "label": "Max Mana",
+      "value": 200
+    }
+  ]
+}

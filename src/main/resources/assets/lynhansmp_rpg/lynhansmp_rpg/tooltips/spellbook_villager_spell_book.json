@@ -1,0 +1,35 @@
+{
+  "items": [
+    "irons_spellbooks:villager_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "rare",
+  "accent": "#ffe08a",
+  "lore": [
+    "A gilded bible humming with radiant incantations."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 10
+    },
+    {
+      "label": "Holy Spell Power",
+      "value": 10,
+      "percent": true
+    },
+    {
+      "label": "Cast Time Reduction",
+      "value": 10,
+      "percent": true
+    },
+    {
+      "label": "Max Mana",
+      "value": 200
+    }
+  ]
+}

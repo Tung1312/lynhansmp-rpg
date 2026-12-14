@@ -1,0 +1,30 @@
+{
+  "items": [
+    "irons_spellbooks:dragonskin_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "width": 240,
+  "type": "spellbook",
+  "rarity": "epic",
+  "accent": "#c77dff",
+  "lore": [
+    "A spell book covered in scales that crackle with void magic."
+  ],
+  "stats": [
+    {
+      "label": "Spell Slots",
+      "value": 12
+    },
+    {
+      "label": "Ender Spell Power",
+      "value": 10,
+      "percent": true
+    },
+    {
+      "label": "Max Mana",
+      "value": 200
+    }
+  ]
+}
