@@ -7,5 +7,6 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "accent": "#c2cbd3"
+  "accent": "#c2cbd3",
+  "style": "lynhansmp_rpg:spellbook_iron_spell_book"
 }

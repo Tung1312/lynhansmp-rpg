@@ -7,5 +7,6 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "accent": "#b388ff"
+  "accent": "#b388ff",
+  "style": "lynhansmp_rpg:spellbook_evoker_spell_book"
 }

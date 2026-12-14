@@ -1,0 +1,8 @@
+{
+  "panel": "lynhansmp_rpg:diamond_panel",
+  "effects": [
+    "lynhansmp_rpg:diamond_shimmer",
+    "lynhansmp_rpg:diamond_ray_glow",
+    "lynhansmp_rpg:diamond_particles"
+  ]
+}

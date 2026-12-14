@@ -7,5 +7,6 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "accent": "#7ed957"
+  "accent": "#7ed957",
+  "style": "lynhansmp_rpg:spellbook_druidic_spell_book"
 }

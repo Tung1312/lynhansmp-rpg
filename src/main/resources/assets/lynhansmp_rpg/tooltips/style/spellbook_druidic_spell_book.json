@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:nature_panel",
+  "effects": [
+    "lynhansmp_rpg:nature_shimmer",
+    "lynhansmp_rpg:nature_ray_glow"
+  ]
+}

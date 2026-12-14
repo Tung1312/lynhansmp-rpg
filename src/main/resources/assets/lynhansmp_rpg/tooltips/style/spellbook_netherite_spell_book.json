@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:netherite_panel",
+  "effects": [
+    "lynhansmp_rpg:netherite_shimmer",
+    "lynhansmp_rpg:netherite_shimmer_secondary",
+    "lynhansmp_rpg:netherite_ray_glow",
+    "lynhansmp_rpg:netherite_particles"
+  ]
+}

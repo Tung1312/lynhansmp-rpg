@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:legendary_panel",
+  "effects": [
+    "lynhansmp_rpg:legendary_shimmer",
+    "lynhansmp_rpg:legendary_shimmer_secondary",
+    "lynhansmp_rpg:legendary_ray_glow",
+    "lynhansmp_rpg:legendary_particles"
+  ]
+}

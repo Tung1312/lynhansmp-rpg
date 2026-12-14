@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:gold_panel",
+  "effects": [
+    "lynhansmp_rpg:gold_shimmer",
+    "lynhansmp_rpg:gold_ray_glow"
+  ]
+}

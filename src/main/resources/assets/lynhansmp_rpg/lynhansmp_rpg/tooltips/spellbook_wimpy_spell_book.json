@@ -7,5 +7,6 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "accent": "#9e9e9e"
+  "accent": "#9e9e9e",
+  "style": "lynhansmp_rpg:spellbook_wimpy_spell_book"
 }

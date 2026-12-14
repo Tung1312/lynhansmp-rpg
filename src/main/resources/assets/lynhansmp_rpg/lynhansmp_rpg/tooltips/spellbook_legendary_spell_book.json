@@ -7,5 +7,6 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "accent": "#ffb347"
+  "accent": "#ffb347",
+  "style": "lynhansmp_rpg:spellbook_legendary_spell_book"
 }

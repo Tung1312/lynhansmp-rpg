@@ -7,5 +7,6 @@
   "auto_stats": false,
   "width": 240,
   "type": "spellbook",
-  "accent": "#b07cff"
+  "accent": "#b07cff",
+  "style": "lynhansmp_rpg:spellbook_netherite_spell_book"
 }

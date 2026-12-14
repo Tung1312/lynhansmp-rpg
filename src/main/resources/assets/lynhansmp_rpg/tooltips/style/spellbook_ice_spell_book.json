@@ -1,0 +1,8 @@
+{
+  "panel": "lynhansmp_rpg:frost_panel",
+  "effects": [
+    "lynhansmp_rpg:frost_shimmer",
+    "lynhansmp_rpg:frost_ray_glow",
+    "lynhansmp_rpg:frost_particles"
+  ]
+}

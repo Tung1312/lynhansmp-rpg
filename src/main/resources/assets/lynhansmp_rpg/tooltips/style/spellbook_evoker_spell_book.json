@@ -1,0 +1,10 @@
+{
+  "panel": "lynhansmp_rpg:arcane_panel",
+  "effects": [
+    "lynhansmp_rpg:arcane_shimmer",
+    "lynhansmp_rpg:arcane_shimmer_secondary",
+    "lynhansmp_rpg:arcane_ray_glow",
+    "lynhansmp_rpg:arcane_particles",
+    "lynhansmp_rpg:arcane_particles_secondary"
+  ]
+}
