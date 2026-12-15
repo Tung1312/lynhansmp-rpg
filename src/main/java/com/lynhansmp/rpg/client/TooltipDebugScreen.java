@@ -1,7 +1,9 @@
 package com.lynhansmp.rpg.client;
 
+import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.lynhansmp.rpg.data.ModDataComponents;
 import io.wispforest.owo.ui.base.BaseOwoScreen;
 import io.wispforest.owo.ui.component.ButtonComponent;
@@ -15,6 +17,9 @@ import io.wispforest.owo.ui.core.Insets;
 import io.wispforest.owo.ui.core.OwoUIAdapter;
 import io.wispforest.owo.ui.core.Sizing;
 import io.wispforest.owo.ui.core.VerticalAlignment;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -93,7 +98,8 @@ public final class TooltipDebugScreen extends BaseOwoScreen<FlowLayout> {
                 .child(rarityLabel)
                 .child(asComponent(button(">", () -> cycleRarity(1))))
                 .child(asComponent(button("Apply to Held", this::applyRarityToHeld)))
-                .child(asComponent(button("Copy Rarity Entry", this::copyRarityEntry)));
+                .child(asComponent(button("Copy Rarity Entry", this::copyRarityEntry)))
+                .child(asComponent(button("Write to File", this::writeRarityEntry)));
         root.child(rarityRow);
 
         statusLabel = Components.label(Component.literal("Assign rarity to the preview item or copy its rarities.json entry."));
@@ -169,11 +175,37 @@ public final class TooltipDebugScreen extends BaseOwoScreen<FlowLayout> {
     }
 
     private void copyRarityEntry() {
-        JsonObject obj = new JsonObject();
-        obj.addProperty(itemId, rarity);
-        String json = new GsonBuilder().setPrettyPrinting().create().toJson(obj);
-        Minecraft.getInstance().keyboardHandler.setClipboard(json);
+        Gson gson = new Gson();
+        String entry = gson.toJson(itemId) + ": " + gson.toJson(rarity);
+        Minecraft.getInstance().keyboardHandler.setClipboard(entry);
         setStatus("Copied rarity entry for " + itemId);
+    }
+
+    private void writeRarityEntry() {
+        Path path = raritiesPath();
+        if (path == null) {
+            setStatus("rarities.json not found (source resources only)");
+            return;
+        }
+        try {
+            JsonObject root = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+            root.addProperty(itemId, rarity);
+            String json = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(root) + "\n";
+            Files.writeString(path, json);
+            setStatus("Wrote " + itemId + " = " + rarity + " to rarities.json");
+        } catch (IOException | RuntimeException e) {
+            setStatus("Failed to write rarities.json: " + e.getMessage());
+        }
+    }
+
+    private static Path raritiesPath() {
+        Path relative = Path.of("src/main/resources/assets/lynhansmp_rpg/lynhansmp_rpg/rarities.json");
+        Path dir = Path.of("").toAbsolutePath();
+        for (int i = 0; i < 4 && dir != null; i++, dir = dir.getParent()) {
+            Path candidate = dir.resolve(relative);
+            if (Files.isRegularFile(candidate)) return candidate;
+        }
+        return null;
     }
 
     private void refreshFields() {

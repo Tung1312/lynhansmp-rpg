@@ -5,8 +5,10 @@ import com.lynhansmp.rpg.client.SpellEntry;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.google.common.collect.Multimap;
 import io.redspace.ironsspellbooks.api.item.curios.AffinityData;
+import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.api.spells.SpellData;
 import io.redspace.ironsspellbooks.api.spells.SpellSlot;
@@ -61,12 +63,63 @@ public final class IronsSpellbooksCompat {
         for (SpellData data : dataList) {
             AbstractSpell spell = data.getSpell();
             Component title = TooltipsUtils.getTitleComponent(data, player).copy();
-            Component description = spell.obfuscateStats(player)
+            boolean obfuscated = spell.obfuscateStats(player);
+            Component description = obfuscated
                     ? null
                     : Component.translatable(spell.getComponentId() + ".guide").withStyle(ChatFormatting.GRAY);
-            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description));
+            List<SpellEntry.Stat> stats = new ArrayList<>();
+            if (!obfuscated) {
+                int level = spell.getLevelFor(data.getLevel(), player);
+                for (Component line : spell.getUniqueInfo(level, player)) {
+                    addSpellStat(stats, line.getString().trim(), null);
+                }
+                CastType castType = spell.getCastType();
+                if (castType != CastType.INSTANT) {
+                    String time = Utils.timeFromTicks(spell.getEffectiveCastTime(level, player), 2);
+                    addSpellStat(stats, TooltipsUtils.getCastTimeComponent(castType, time).getString().trim(),
+                            ChatFormatting.BLUE);
+                }
+                int manaCost = spell.getManaCost(level);
+                if (manaCost > 0) {
+                    addSpellStat(stats, TooltipsUtils.getManaCostComponent(castType, manaCost).getString().trim(),
+                            ChatFormatting.BLUE);
+                }
+                if (spell.getSpellCooldown() > 0) {
+                    String cooldown = Utils.timeFromTicks(effectiveCooldownTicks(spell, player), 2);
+                    addSpellStat(stats, Component.translatable("ui.irons_spellbooks.cooldown", cooldown)
+                            .getString().trim(), ChatFormatting.BLUE);
+                }
+            }
+            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description, List.copyOf(stats)));
         }
         return List.copyOf(entries);
+    }
+
+    private static int effectiveCooldownTicks(AbstractSpell spell, LocalPlayer player) {
+        double reduction = player.getAttributeValue(AttributeRegistry.COOLDOWN_REDUCTION);
+        if (reduction <= 0.0) reduction = 1.0;
+        return (int) (spell.getSpellCooldown() * (2.0 - Utils.softCapFormula(reduction)));
+    }
+
+    private static void addSpellStat(List<SpellEntry.Stat> stats, String text, ChatFormatting valueColor) {
+        if (text.isEmpty()) return;
+        stats.add(splitSpellStat(text, valueColor));
+    }
+
+    private static SpellEntry.Stat splitSpellStat(String text, ChatFormatting valueColor) {
+        int separator = text.indexOf(' ');
+        if (separator > 0) {
+            String value = text.substring(0, separator);
+            String label = text.substring(separator + 1).trim();
+            if (!label.isEmpty() && value.matches("^[+-]?\\d.*")) {
+                Component labelComponent = Component.literal(label).withStyle(ChatFormatting.GRAY);
+                ChatFormatting color = valueColor != null
+                        ? valueColor
+                        : (value.startsWith("-") ? ChatFormatting.RED : ChatFormatting.GREEN);
+                return new SpellEntry.Stat(labelComponent, Component.literal(value).withStyle(color));
+            }
+        }
+        return new SpellEntry.Stat(Component.literal(text).withStyle(ChatFormatting.GRAY), null);
     }
 
     public static List<TooltipData.Stat> collectStats(ItemStack stack, LocalPlayer player) {

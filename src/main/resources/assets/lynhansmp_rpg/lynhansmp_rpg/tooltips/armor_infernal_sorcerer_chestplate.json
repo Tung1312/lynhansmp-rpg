@@ -7,5 +7,5 @@
   "auto_stats": false,
   "type": "armor",
   "accent": "#ff7a2f",
-  "passive": "Fire Spell Damage add 1 Immolation stack to the target. At 3 Immolation stacks, cause an explosion, dealing damage and speading Immolation."
+  "passive": "&7Stacks &6Immolation &7to target when dealing &6Fire Spell Damage&7. At&6 3 &7stacks will cause an explosion that deals damage and spreads &6Immolation&7."
 }

@@ -12,6 +12,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -134,13 +135,40 @@ public final class TooltipParser {
         return List.copyOf(out);
     }
 
-    /** A JSON string is literal text; a JSON object is a vanilla text component. */
+    /** A JSON string is literal text (supporting § color codes); a JSON object is a vanilla text component. */
     private static Component component(JsonElement element) {
         if (element.isJsonPrimitive()) {
-            return Component.literal(element.getAsString());
+            return legacy(element.getAsString());
         }
         return ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, element).result()
                 .orElseThrow(() -> new JsonParseException("Invalid text component: " + element));
+    }
+
+    private static Component legacy(String text) {
+        if (text.indexOf(ChatFormatting.PREFIX_CODE) < 0 && text.indexOf('&') < 0) return Component.literal(text);
+        MutableComponent out = Component.empty();
+        Style style = Style.EMPTY;
+        StringBuilder buffer = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if ((c == ChatFormatting.PREFIX_CODE || c == '&') && i + 1 < text.length()) {
+                ChatFormatting formatting = ChatFormatting.getByCode(text.charAt(i + 1));
+                if (formatting != null) {
+                    if (!buffer.isEmpty()) {
+                        out.append(Component.literal(buffer.toString()).setStyle(style));
+                        buffer.setLength(0);
+                    }
+                    style = style.applyLegacyFormat(formatting);
+                    i++;
+                    continue;
+                }
+            }
+            buffer.append(c);
+        }
+        if (!buffer.isEmpty()) {
+            out.append(Component.literal(buffer.toString()).setStyle(style));
+        }
+        return out;
     }
 
     @Nullable
