@@ -141,6 +141,24 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
     private Layout layout(Font font) {
         if (layout != null && layoutFont == font) return layout;
+        TooltipData data = body.data();
+        Layout built;
+        if (data.passive().isEmpty()) {
+            built = buildLayout(font, 0);
+        } else {
+            Layout measured = buildLayout(font, 0);
+            int passiveWidth = measured.width;
+            if (data.width() > 0) passiveWidth = Math.max(passiveWidth, data.width());
+            if (passiveWidth <= 0) passiveWidth = maxContentWidth(data);
+            built = buildLayout(font, Math.max(1, passiveWidth));
+            built.width = Math.max(built.width, passiveWidth);
+        }
+        layout = built;
+        layoutFont = font;
+        return built;
+    }
+
+    private Layout buildLayout(Font font, int passiveWidth) {
         Layout built = new Layout();
         TooltipData data = body.data();
         int maxWidth = maxContentWidth(data);
@@ -167,11 +185,11 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.y += SECTION_PADDING;
         }
 
-        if (!data.passive().isEmpty()) {
+        if (passiveWidth > 0 && !data.passive().isEmpty()) {
             for (Component line : data.passive()) {
                 Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent))
                         .append(line.copy());
-                built.addText(font, bullet, 0, maxWidth);
+                built.addFixedWidthText(font, bullet, passiveWidth);
             }
             built.y += SECTION_PADDING;
         }
@@ -206,8 +224,6 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             }
         }
 
-        layout = built;
-        layoutFont = font;
         return built;
     }
 
@@ -388,6 +404,11 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             height = Math.max(height, y);
         }
 
+        void addFixedWidthText(Font font, Component component, int maxWidth) {
+            y = addTextAt(font, component, 0, y, maxWidth, false);
+            height = Math.max(height, y);
+        }
+
         void addCentered(Font font, Component component, int maxWidth) {
             int available = Math.max(1, maxWidth);
             int textWidth = font.width(sequence(component));
@@ -403,6 +424,10 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         }
 
         int addTextAt(Font font, Component component, int dx, int startY, int maxWidth) {
+            return addTextAt(font, component, dx, startY, maxWidth, true);
+        }
+
+        int addTextAt(Font font, Component component, int dx, int startY, int maxWidth, boolean trackWidth) {
             if (component.getString().isEmpty()) {
                 height = Math.max(height, startY + LINE_HEIGHT);
                 return startY + LINE_HEIGHT;
@@ -415,7 +440,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             int lineY = startY;
             for (FormattedCharSequence row : rows) {
                 lines.add(new TextLine(row, dx, lineY));
-                width = Math.max(width, dx + font.width(row));
+                if (trackWidth) width = Math.max(width, dx + font.width(row));
                 lineY += LINE_HEIGHT;
             }
             height = Math.max(height, lineY);

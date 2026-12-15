@@ -4,6 +4,10 @@
   "package": "com.lynhansmp.rpg.mixin",
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.lynhansmp.rpg.mixin.ObscureMixinPlugin",
+  "mixins": [
+    "ImbuedSpellMixin",
+    "UnravelingSpellsMixin"
+  ],
   "client": [
     "HeaderComponentMixin",
     "TooltipDefinitionMixin",

@@ -104,7 +104,17 @@ public final class IronsSpellbooksCompat {
 
     public static List<SpellEntry> collectSpells(ItemStack stack, LocalPlayer player) {
         if (player == null) return List.of();
+        boolean imbued = !(stack.getItem() instanceof SpellBook) && !(stack.getItem() instanceof IScroll);
+        if (!imbued) return collectSpellEntries(stack, player);
+        ImbuedSpellContext.begin(true);
+        try {
+            return collectSpellEntries(stack, player);
+        } finally {
+            ImbuedSpellContext.end();
+        }
+    }
 
+    private static List<SpellEntry> collectSpellEntries(ItemStack stack, LocalPlayer player) {
         List<SpellData> dataList = readSpellData(stack);
         List<SpellEntry> entries = new ArrayList<>();
         for (SpellData data : dataList) {
