@@ -29,6 +29,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     private static final int SPELL_GRID_GAP = 3;
     private static final int SPELL_DETAIL_GAP = 4;
     private static final int SPELL_ROW_PADDING = 3;
+    private static final int SPELL_ICON_LEFT_PADDING = 2;
     private static final int SECTION_PADDING = 4;
 
     private final LynhanTooltipBody body;
@@ -145,15 +146,6 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         int maxWidth = maxContentWidth(data);
         TextColor accent = body.accent();
 
-        if (!data.passive().isEmpty()) {
-            for (Component line : data.passive()) {
-                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent))
-                        .append(line.copy());
-                built.addText(font, bullet, 0, maxWidth);
-            }
-            built.y += SECTION_PADDING;
-        }
-
         for (Component line : body.autoStats()) {
             built.addText(font, line, 0, maxWidth);
         }
@@ -172,6 +164,15 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.addStat(labels, value, statRowWidth(font, labels, valueWidth, maxWidth));
         }
         if (!body.stats().isEmpty()) {
+            built.y += SECTION_PADDING;
+        }
+
+        if (!data.passive().isEmpty()) {
+            for (Component line : data.passive()) {
+                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent))
+                        .append(line.copy());
+                built.addText(font, bullet, 0, maxWidth);
+            }
             built.y += SECTION_PADDING;
         }
 
@@ -204,6 +205,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
                 addAbilities(built, font, accent, "tooltip.lynhansmp_rpg.passives", data.passives(), maxWidth);
             }
         }
+
         layout = built;
         layoutFont = font;
         return built;
@@ -252,7 +254,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
     private static void addImbuedSpells(Layout layout, Font font, TextColor accent,
                                         List<SpellEntry> spells, int maxWidth) {
-        int iconX = 0;
+        int iconX = SPELL_ICON_LEFT_PADDING;
         int nameX = iconX + SPELL_ICON_SIZE + 4;
         for (int i = 0; i < spells.size(); i++) {
             if (i > 0) layout.y += 4;

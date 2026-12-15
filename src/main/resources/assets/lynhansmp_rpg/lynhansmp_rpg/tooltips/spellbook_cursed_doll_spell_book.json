@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "spellbook",
   "accent": "#dc2743",
-  "style": "lynhansmp_rpg:spellbook_cursed_doll_spell_book"
+  "style": "lynhansmp_rpg:spellbook_cursed_doll_spell_book",
+  "passive": "&7Increase &4Blood Slash &7and &4Blood Step &7level by 1."
 }

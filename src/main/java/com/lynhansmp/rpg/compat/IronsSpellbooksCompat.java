@@ -5,7 +5,6 @@ import com.lynhansmp.rpg.client.SpellEntry;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.google.common.collect.Multimap;
 import io.redspace.ironsspellbooks.api.item.IScroll;
-import io.redspace.ironsspellbooks.api.item.curios.AffinityData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -193,7 +192,8 @@ public final class IronsSpellbooksCompat {
             slots = book.getMaxSpellSlots();
         }
         if (slots > 0) {
-            stats.add(new TooltipData.Stat(Component.literal("Spell Slots"), slots, false, null));
+            stats.add(new TooltipData.Stat(Component.literal("Spell Slots"), slots, false,
+                    TextColor.fromLegacyFormat(ChatFormatting.YELLOW), true));
         }
         if (stack.getItem() instanceof ICurioItem curio) {
             SlotContext context = new SlotContext(slot, player, 0, false, true);
@@ -220,20 +220,6 @@ public final class IronsSpellbooksCompat {
                                         container.getMaxSpellCount())
                                 .withStyle(ChatFormatting.YELLOW))
                 .withStyle(ChatFormatting.GOLD));
-    }
-
-    public static List<Component> collectAbilities(ItemStack stack) {
-        AffinityData affinity = AffinityData.getAffinityData(stack);
-        if (affinity == null || affinity == AffinityData.NONE || affinity.affinityData().isEmpty()) return List.of();
-        List<? extends Component> lines = affinity.getDescriptionComponent();
-        if (lines.isEmpty()) return List.of();
-        if (lines.size() == 1) return List.of(lines.get(0).copy());
-        Component combined = Component.empty();
-        for (Component line : lines) {
-            if (!combined.getString().isEmpty()) combined = combined.copy().append(" ");
-            combined = combined.copy().append(line.copy());
-        }
-        return List.of(combined);
     }
 
     private static boolean isValid(SpellData data) {

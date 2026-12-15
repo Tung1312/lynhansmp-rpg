@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "spellbook",
   "accent": "#ff4d6d",
-  "style": "lynhansmp_rpg:spellbook_necronomicon_spell_book"
+  "style": "lynhansmp_rpg:spellbook_necronomicon_spell_book",
+  "passive": "&7Increase &4Raise Dead &7level by 2."
 }

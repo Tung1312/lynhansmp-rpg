@@ -7,5 +7,5 @@
   "auto_stats": false,
   "type": "weapon",
   "accent": "#d98b5f",
-  "passive": "Automatically loads next available projectile while in inventory."
+  "passive": "&7Automatically loads next available projectile while in inventory."
 }

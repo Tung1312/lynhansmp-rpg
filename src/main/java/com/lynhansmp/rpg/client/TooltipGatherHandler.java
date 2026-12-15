@@ -101,7 +101,6 @@ public final class TooltipGatherHandler {
             String type = data.type();
             if ("spellbook".equals(type)) {
                 stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, "spellbook"));
-                abilityLines.addAll(IronsSpellbooksCompat.collectAbilities(stack));
             } else if ("ring".equals(type) || "necklace".equals(type)) {
                 stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, type));
             }
