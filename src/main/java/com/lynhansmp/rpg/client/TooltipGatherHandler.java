@@ -98,9 +98,12 @@ public final class TooltipGatherHandler {
         TextColor accentOverride = null;
         if (ModList.get().isLoaded("irons_spellbooks")) {
             imbueLines = IronsSpellbooksCompat.collectImbueLine(stack);
-            if ("spellbook".equals(data.type())) {
-                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
+            String type = data.type();
+            if ("spellbook".equals(type)) {
+                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, "spellbook"));
                 abilityLines.addAll(IronsSpellbooksCompat.collectAbilities(stack));
+            } else if ("ring".equals(type) || "necklace".equals(type)) {
+                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, type));
             }
             accentOverride = IronsSpellbooksCompat.scrollAccent(stack);
         }

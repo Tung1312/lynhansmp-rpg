@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:concentration_amulet"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "necklace",
+  "accent": "#ffe08a",
+  "passive": "&7Long casts become uninterruptable."
+}

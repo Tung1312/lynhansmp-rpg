@@ -23,7 +23,8 @@ public record TooltipData(
         List<Ability> skills,
         List<Ability> passives,
         @Nullable String type,
-        List<Component> passive) {
+        List<Component> passive,
+        int width) {
     public boolean matches(ItemStack stack) {
         for (Target target : targets) {
             if (target.matches(stack)) return true;

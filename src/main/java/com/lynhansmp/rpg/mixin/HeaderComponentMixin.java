@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "dev.obscuria.tooltips.client.component.HeaderComponent", remap = false)
 public abstract class HeaderComponentMixin {
     private static final int TEXT_X_OFFSET = 4;
+    private static final int TAG_BOTTOM_PADDING = 4;
 
     @Shadow @Final private TooltipState state;
     @Shadow @Final private ClientTooltipComponent title;
@@ -53,7 +54,8 @@ public abstract class HeaderComponentMixin {
         if (TooltipDebug.showVanilla()) return;
         TooltipData data = TooltipManager.find(state.stack);
         if (data != null && TagBadgeRenderer.hasTags(data, state.stack)) {
-            cir.setReturnValue(cir.getReturnValue() + 12);
+            int tagBottom = (drawDelimiter() ? 26 : 24) + TagBadgeRenderer.HEIGHT + TAG_BOTTOM_PADDING;
+            cir.setReturnValue(Math.max(cir.getReturnValue(), tagBottom));
         }
     }
 

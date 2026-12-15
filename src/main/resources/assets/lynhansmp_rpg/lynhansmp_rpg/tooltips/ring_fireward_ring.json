@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:fireward_ring"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "ring",
+  "accent": "#ff7a2f",
+  "passive": "&7Grants fire immunity."
+}

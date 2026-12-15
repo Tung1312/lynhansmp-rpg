@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:emerald_stoneplate_ring"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "ring",
+  "accent": "#38c74a",
+  "passive": "&7Killing mobs will drop &a+25% &7experience."
+}

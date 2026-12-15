@@ -179,6 +179,10 @@ public final class IronsSpellbooksCompat {
     }
 
     public static List<TooltipData.Stat> collectStats(ItemStack stack, LocalPlayer player) {
+        return collectStats(stack, player, "spellbook");
+    }
+
+    public static List<TooltipData.Stat> collectStats(ItemStack stack, LocalPlayer player, String slot) {
         List<TooltipData.Stat> stats = new ArrayList<>();
         int slots = -1;
         if (ISpellContainer.isSpellContainer(stack)) {
@@ -192,7 +196,7 @@ public final class IronsSpellbooksCompat {
             stats.add(new TooltipData.Stat(Component.literal("Spell Slots"), slots, false, null));
         }
         if (stack.getItem() instanceof ICurioItem curio) {
-            SlotContext context = new SlotContext("spellbook", player, 0, false, true);
+            SlotContext context = new SlotContext(slot, player, 0, false, true);
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "stats");
             Multimap<Holder<Attribute>, AttributeModifier> modifiers = curio.getAttributeModifiers(context, id, stack);
             for (Map.Entry<Holder<Attribute>, AttributeModifier> entry : modifiers.entries()) {

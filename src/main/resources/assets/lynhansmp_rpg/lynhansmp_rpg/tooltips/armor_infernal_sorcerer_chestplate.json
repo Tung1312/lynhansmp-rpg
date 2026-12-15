@@ -5,6 +5,7 @@
   "priority": 10,
   "replace": true,
   "auto_stats": false,
+  "width": 190,
   "type": "armor",
   "accent": "#ff7a2f",
   "passive": "&7Stacks &6Immolation &7to target when dealing &6Fire Spell Damage&7. At&6 3 &7stacks will cause an explosion that deals damage and spreads &6Immolation&7."
