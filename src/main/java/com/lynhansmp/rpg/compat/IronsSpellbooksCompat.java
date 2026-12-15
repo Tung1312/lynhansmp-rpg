@@ -4,12 +4,14 @@ import com.lynhansmp.rpg.client.ItemStatsReader;
 import com.lynhansmp.rpg.client.SpellEntry;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.google.common.collect.Multimap;
+import io.redspace.ironsspellbooks.api.item.IScroll;
 import io.redspace.ironsspellbooks.api.item.curios.AffinityData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.api.spells.SchoolType;
 import io.redspace.ironsspellbooks.api.spells.SpellData;
 import io.redspace.ironsspellbooks.api.spells.SpellSlot;
 import io.redspace.ironsspellbooks.item.SpellBook;
@@ -23,20 +25,31 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /** Reads spells from any Iron's Spellbooks spellbook (including addons). Caller guards with ModList. */
 public final class IronsSpellbooksCompat {
+    private static final Map<String, Integer> SCHOOL_ACCENTS = Map.of(
+            "fire", 0xff7a2f,
+            "ice", 0xdcebff,
+            "lightning", 0xa3d4ff,
+            "holy", 0xffe08a,
+            "ender", 0x7a3fd6,
+            "blood", 0xdc2743,
+            "evocation", 0xf3e9c6,
+            "nature", 0x38c74a,
+            "eldritch", 0x0f839c);
+
     private IronsSpellbooksCompat() {}
 
-    public static List<SpellEntry> collectSpells(ItemStack stack, LocalPlayer player) {
-        if (player == null) return List.of();
-
+    private static List<SpellData> readSpellData(ItemStack stack) {
         List<SpellData> dataList = new ArrayList<>();
         if (ISpellContainer.isSpellContainer(stack)) {
             ISpellContainer container = ISpellContainer.get(stack);
@@ -59,6 +72,32 @@ public final class IronsSpellbooksCompat {
                 if (isValid(data)) dataList.add(data);
             }
         }
+        return dataList;
+    }
+
+    @Nullable
+    public static String scrollRarity(ItemStack stack) {
+        if (!(stack.getItem() instanceof IScroll)) return null;
+        List<SpellData> spells = readSpellData(stack);
+        return spells.isEmpty() ? null : spells.get(0).getRarity().getSerializedName();
+    }
+
+    @Nullable
+    public static TextColor scrollAccent(ItemStack stack) {
+        if (!(stack.getItem() instanceof IScroll)) return null;
+        List<SpellData> spells = readSpellData(stack);
+        if (spells.isEmpty()) return null;
+        SchoolType school = spells.get(0).getSpell().getSchoolType();
+        if (school == null) return null;
+        Integer rgb = SCHOOL_ACCENTS.get(school.getId().getPath());
+        if (rgb != null) return TextColor.fromRgb(rgb);
+        return school.getDisplayName().getStyle().getColor();
+    }
+
+    public static List<SpellEntry> collectSpells(ItemStack stack, LocalPlayer player) {
+        if (player == null) return List.of();
+
+        List<SpellData> dataList = readSpellData(stack);
         List<SpellEntry> entries = new ArrayList<>();
         for (SpellData data : dataList) {
             AbstractSpell spell = data.getSpell();
@@ -70,8 +109,23 @@ public final class IronsSpellbooksCompat {
             List<SpellEntry.Stat> stats = new ArrayList<>();
             if (!obfuscated) {
                 int level = spell.getLevelFor(data.getLevel(), player);
-                for (Component line : spell.getUniqueInfo(level, player)) {
-                    addSpellStat(stats, line.getString().trim(), null);
+                var uniqueInfo = spell.getUniqueInfo(level, player);
+                boolean raiseHell = spell.getSpellResource()
+                        .equals(ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "raise_hell"));
+                for (int i = 0; i < uniqueInfo.size(); i++) {
+                    if (raiseHell && i == 0) {
+                        float bonus = Utils.getWeaponDamage(player);
+                        float base = spell.getSpellPower(level, player);
+                        Component value = Component.literal(Utils.stringTruncation(base, 1))
+                                .withStyle(ChatFormatting.GREEN);
+                        if (bonus > 0.0f) {
+                            value = value.copy().append(Component.literal(" (+" + Utils.stringTruncation(bonus, 1) + ")")
+                                    .withStyle(ChatFormatting.GOLD));
+                        }
+                        stats.add(new SpellEntry.Stat(Component.literal("Damage").withStyle(ChatFormatting.GRAY), value));
+                        continue;
+                    }
+                    addSpellStat(stats, uniqueInfo.get(i).getString().trim(), null);
                 }
                 CastType castType = spell.getCastType();
                 if (castType != CastType.INSTANT) {
@@ -90,7 +144,9 @@ public final class IronsSpellbooksCompat {
                             .getString().trim(), ChatFormatting.BLUE);
                 }
             }
-            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description, List.copyOf(stats)));
+            SchoolType schoolType = spell.getSchoolType();
+            String school = schoolType == null ? null : schoolType.getId().getPath();
+            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description, List.copyOf(stats), school));
         }
         return List.copyOf(entries);
     }

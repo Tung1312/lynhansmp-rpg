@@ -51,9 +51,14 @@ public record TooltipData(
 
     public record Options(boolean replace, boolean autoStats, @Nullable TextColor accent) {}
 
-    public record Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat) {
+    public record Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat,
+                       @Nullable Component bonus) {
         public Stat(Component label, double value, boolean percent, @Nullable TextColor color) {
-            this(label, value, percent, color, false);
+            this(label, value, percent, color, false, null);
+        }
+
+        public Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat) {
+            this(label, value, percent, color, flat, null);
         }
 
         public Component labelComponent() {
@@ -62,13 +67,16 @@ public record TooltipData(
 
         public Component valueComponent() {
             String text = TooltipParser.format(value) + (percent ? "%" : "");
+            Component base;
             if (flat) {
-                return Component.literal(text).withStyle(Style.EMPTY.withColor(
+                base = Component.literal(text).withStyle(Style.EMPTY.withColor(
                         color != null ? color : TextColor.fromLegacyFormat(ChatFormatting.GREEN)));
+            } else {
+                ChatFormatting sign = value >= 0 ? ChatFormatting.GREEN : ChatFormatting.RED;
+                base = Component.literal((value >= 0 ? "+" : "") + text)
+                        .withStyle(Style.EMPTY.withColor(color != null ? color : TextColor.fromLegacyFormat(sign)));
             }
-            ChatFormatting sign = value >= 0 ? ChatFormatting.GREEN : ChatFormatting.RED;
-            return Component.literal((value >= 0 ? "+" : "") + text)
-                    .withStyle(Style.EMPTY.withColor(color != null ? color : TextColor.fromLegacyFormat(sign)));
+            return bonus == null ? base : base.copy().append(bonus);
         }
     }
 

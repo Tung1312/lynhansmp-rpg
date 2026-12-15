@@ -7,8 +7,11 @@ import com.lynhansmp.rpg.tooltip.TooltipManager;
 import com.mojang.datafixers.util.Either;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,6 +23,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.util.AttributeTooltipContext;
 import net.neoforged.neoforge.common.util.AttributeUtil;
+import org.jetbrains.annotations.Nullable;
 
 /** Injects the structured body component into the tooltip component list before rendering. */
 @EventBusSubscriber(modid = LynhanSmpRpg.MOD_ID, value = Dist.CLIENT)
@@ -90,13 +94,31 @@ public final class TooltipGatherHandler {
 
         List<TooltipData.Stat> stats = new ArrayList<>(ItemStatsReader.read(stack));
         List<Component> abilityLines = new ArrayList<>();
+        List<Component> imbueLines = List.of();
+        TextColor accentOverride = null;
         if (ModList.get().isLoaded("irons_spellbooks")) {
-            abilityLines.addAll(IronsSpellbooksCompat.collectImbueLine(stack));
+            imbueLines = IronsSpellbooksCompat.collectImbueLine(stack);
             if ("spellbook".equals(data.type())) {
                 stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
                 abilityLines.addAll(IronsSpellbooksCompat.collectAbilities(stack));
             }
+            accentOverride = IronsSpellbooksCompat.scrollAccent(stack);
         }
-        return new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, List.copyOf(abilityLines));
+        return new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, List.copyOf(abilityLines),
+                imbueLines, accentOverride, enchantmentLine(stack));
+    }
+
+    @Nullable
+    private static Component enchantmentLine(ItemStack stack) {
+        List<Component> enchantments = new ArrayList<>();
+        stack.getEnchantments().addToTooltip(Item.TooltipContext.of(Minecraft.getInstance().level),
+                enchantments::add, TooltipFlag.Default.NORMAL);
+        if (enchantments.isEmpty()) return null;
+        MutableComponent line = Component.empty();
+        for (int i = 0; i < enchantments.size(); i++) {
+            if (i > 0) line.append(Component.literal(", ").withStyle(ChatFormatting.BLUE));
+            line.append(Component.literal(enchantments.get(i).getString()).withStyle(ChatFormatting.BLUE));
+        }
+        return line;
     }
 }

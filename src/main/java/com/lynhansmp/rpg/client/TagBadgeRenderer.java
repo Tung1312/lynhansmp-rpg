@@ -1,6 +1,7 @@
 package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.compat.IronsSpellbooksCompat;
 import com.lynhansmp.rpg.data.ModDataComponents;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import java.awt.image.BufferedImage;
@@ -12,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 
 /** Draws type then rarity badge textures as the tooltip header for items with custom data. */
@@ -48,8 +50,23 @@ public final class TagBadgeRenderer {
         }
     }
 
+    public static int badgeWidth(String kind, @Nullable String name) {
+        return width(badge(name, kind));
+    }
+
+    public static void renderAt(GuiGraphics graphics, String kind, @Nullable String name, int x, int y) {
+        ResourceLocation badge = badge(name, kind);
+        int width = width(badge);
+        if (width <= 0) return;
+        blit(graphics, badge, x, y, width);
+    }
+
     @Nullable
     private static String rarity(ItemStack stack) {
+        if (ModList.get().isLoaded("irons_spellbooks")) {
+            String scrollRarity = IronsSpellbooksCompat.scrollRarity(stack);
+            if (scrollRarity != null) return scrollRarity;
+        }
         String rarity = stack.get(ModDataComponents.RARITY.get());
         return rarity == null || rarity.isBlank() ? null : rarity;
     }

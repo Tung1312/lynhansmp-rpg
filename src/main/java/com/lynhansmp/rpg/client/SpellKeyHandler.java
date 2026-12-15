@@ -16,6 +16,10 @@ public final class SpellKeyHandler {
     public static void onKey(InputEvent.Key event) {
         if (event.getAction() != GLFW.GLFW_PRESS) return;
         int key = event.getKey();
+        if (key == GLFW.GLFW_KEY_F9) {
+            SpellDescriptionToggle.toggle();
+            return;
+        }
         if (key != GLFW.GLFW_KEY_LEFT_CONTROL && key != GLFW.GLFW_KEY_RIGHT_CONTROL) return;
         SpellTooltipState.next();
     }

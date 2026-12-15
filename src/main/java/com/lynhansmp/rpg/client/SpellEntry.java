@@ -10,6 +10,7 @@ public record SpellEntry(
         ResourceLocation icon,
         Component title,
         @Nullable Component description,
-        List<Stat> stats) {
+        List<Stat> stats,
+        @Nullable String school) {
     public record Stat(Component label, @Nullable Component value) {}
 }

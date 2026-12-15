@@ -46,7 +46,7 @@ public final class TooltipParser {
                 passive(json));
     }
 
-    static String format(double value) {
+    public static String format(double value) {
         if (value == Math.rint(value) && Math.abs(value) < 1.0E15) {
             return Long.toString((long) value);
         }

@@ -11,8 +11,10 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
 /** Auto-sized two-column stats, spell icon grid, and legacy skills/passives. */
@@ -26,6 +28,8 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     private static final int SPELL_COLUMNS = 8;
     private static final int SPELL_GRID_GAP = 3;
     private static final int SPELL_DETAIL_GAP = 4;
+    private static final int SPELL_ROW_PADDING = 3;
+    private static final int ENCHANTMENT_PADDING = 4;
 
     private final LynhanTooltipBody body;
     private Layout layout;
@@ -52,6 +56,10 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             drawLine(font, line.sequence, x + line.dx, y + line.dy, matrix, buffer);
         }
         int width = contentWidth(layout);
+        for (CenteredLine line : layout.centeredLines) {
+            int lineX = x + Math.max(0, (width - font.width(line.sequence)) / 2);
+            drawLine(font, line.sequence, lineX, y + line.dy, matrix, buffer);
+        }
         for (StatLine row : layout.stats) {
             for (int i = 0; i < row.labels.size(); i++) {
                 drawLine(font, row.labels.get(i), x, y + row.dy + i * LINE_HEIGHT, matrix, buffer);
@@ -77,6 +85,12 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
                 graphics.blit(imbued.icon(), x + imbued.dx(), y + imbued.dy(), 0.0F, 0.0F,
                         SPELL_ICON_SIZE, SPELL_ICON_SIZE, SPELL_ICON_SIZE, SPELL_ICON_SIZE);
             }
+        }
+        for (RowBadge badge : layout.rowBadges) {
+            int dx = badge.alignRight()
+                    ? Math.max(0, width - TagBadgeRenderer.badgeWidth(badge.kind(), badge.name()))
+                    : badge.dx();
+            TagBadgeRenderer.renderAt(graphics, badge.kind(), badge.name(), x + dx, y + badge.dy());
         }
     }
 
@@ -142,32 +156,44 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.addStat(labels, value, statRowWidth(font, labels, valueWidth, maxWidth));
         }
 
-        boolean hasSpells = !body.spells().isEmpty();
-        boolean hasAbilities = !hasSpells && (!data.skills().isEmpty() || !data.passives().isEmpty());
-        if (hasSpells || hasAbilities) {
-            built.separator(built.y + 2);
-            built.y += SEPARATOR_HEIGHT;
+        if (body.enchantmentLine() != null) {
+            built.y += ENCHANTMENT_PADDING;
+            built.addText(font, body.enchantmentLine().copy(), 0, maxWidth);
+            built.y += ENCHANTMENT_PADDING;
         }
-        if (hasSpells) {
-            if ("spellbook".equals(data.type())) {
-                addSpells(built, font, body.spells(), body.selectedSpell(), maxWidth);
-            } else {
-                addImbuedSpells(built, font, data, body.spells(), maxWidth);
-            }
-        } else if (hasAbilities) {
-            addAbilities(built, font, data, "tooltip.lynhansmp_rpg.skills", data.skills(), maxWidth);
-            if (!data.passives().isEmpty()) {
-                if (!data.skills().isEmpty()) built.y += 2;
-                addAbilities(built, font, data, "tooltip.lynhansmp_rpg.passives", data.passives(), maxWidth);
-            }
-        }
+
+        TextColor accent = body.accent();
         if (!data.passive().isEmpty()) {
             built.separator(built.y + 2);
             built.y += SEPARATOR_HEIGHT;
             for (Component line : data.passive()) {
-                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(data.accent()))
+                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent))
                         .append(line.copy());
                 built.addText(font, bullet, 0, maxWidth);
+            }
+        }
+        boolean hasSpells = !body.spells().isEmpty();
+        boolean hasImbue = !body.imbueLines().isEmpty();
+        boolean hasAbilities = !hasSpells && !hasImbue && (!data.skills().isEmpty() || !data.passives().isEmpty());
+        boolean spellbookGrid = hasSpells && "spellbook".equals(data.type());
+        boolean hasImbuedSection = !spellbookGrid && (hasSpells || hasImbue);
+        if (spellbookGrid || hasImbuedSection || hasAbilities) {
+            built.separator(built.y + 2);
+            built.y += SEPARATOR_HEIGHT;
+        }
+        if (spellbookGrid) {
+            addSpells(built, font, body.spells(), body.selectedSpell(), maxWidth);
+        } else if (hasImbuedSection) {
+            for (Component line : body.imbueLines()) {
+                built.addCentered(font, line.copy(), maxWidth);
+            }
+            if (hasImbue && hasSpells) built.y += 2;
+            if (hasSpells) addImbuedSpells(built, font, accent, body.spells(), maxWidth);
+        } else if (hasAbilities) {
+            addAbilities(built, font, accent, "tooltip.lynhansmp_rpg.skills", data.skills(), maxWidth);
+            if (!data.passives().isEmpty()) {
+                if (!data.skills().isEmpty()) built.y += 2;
+                addAbilities(built, font, accent, "tooltip.lynhansmp_rpg.passives", data.passives(), maxWidth);
             }
         }
         layout = built;
@@ -195,27 +221,37 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         Component name = Component.literal("» ").withStyle(ChatFormatting.DARK_GRAY)
                 .append(spell.title().copy());
         layout.addText(font, name, 0, maxWidth);
-        if (spell.description() != null) {
+        if (SpellDescriptionToggle.isEnabled() && spell.description() != null) {
             layout.addText(font, spell.description().copy(), ABILITY_INDENT, maxWidth);
         }
     }
 
-    private static void addImbuedSpells(Layout layout, Font font, TooltipData data,
+    private static void addImbuedSpells(Layout layout, Font font, TextColor accent,
                                         List<SpellEntry> spells, int maxWidth) {
-        Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(data.accent()));
+        Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent));
         int bulletWidth = font.width(sequence(bullet));
         int iconX = bulletWidth;
         int nameX = iconX + SPELL_ICON_SIZE + 4;
+        int badgeGap = 4;
         for (int i = 0; i < spells.size(); i++) {
             if (i > 0) layout.y += 4;
             SpellEntry spell = spells.get(i);
             int rowTop = layout.y;
             int textY = rowTop + (SPELL_ICON_SIZE - LINE_HEIGHT) / 2;
+            int schoolWidth = spell.school() == null ? 0 : TagBadgeRenderer.badgeWidth("school", spell.school());
+            int titleMaxWidth = schoolWidth > 0 ? Math.max(1, maxWidth - schoolWidth - badgeGap) : maxWidth;
             layout.imbuedIcons.add(new ImbuedIcon(spell.icon(), iconX, rowTop));
             layout.addRawLine(font, sequence(bullet), 0, textY);
-            int bottom = layout.addTextAt(font, spell.title().copy(), nameX, textY, maxWidth);
-            bottom = Math.max(bottom, rowTop + SPELL_ICON_SIZE);
-            if (spell.description() != null) {
+            int bottom = layout.addTextAt(font, spell.title().copy(), nameX, textY, titleMaxWidth);
+            if (schoolWidth > 0) {
+                int titleWidth = Math.min(font.width(sequence(spell.title())),
+                        Math.max(1, titleMaxWidth - nameX));
+                layout.width = Math.max(layout.width, nameX + titleWidth + badgeGap + schoolWidth);
+                layout.rowBadges.add(new RowBadge("school", spell.school(), 0,
+                        rowTop + (SPELL_ICON_SIZE - TagBadgeRenderer.HEIGHT) / 2, true));
+            }
+            bottom = Math.max(bottom, rowTop + SPELL_ICON_SIZE) + SPELL_ROW_PADDING;
+            if (SpellDescriptionToggle.isEnabled() && spell.description() != null) {
                 Component description = spell.description().copy().withStyle(ChatFormatting.DARK_GRAY);
                 bottom = layout.addTextAt(font, description, 0, bottom, maxWidth);
             }
@@ -242,18 +278,18 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         return startY + LINE_HEIGHT * labels.size();
     }
 
-    private static void addAbilities(Layout layout, Font font, TooltipData data,
+    private static void addAbilities(Layout layout, Font font, TextColor accent,
                                      String titleKey, List<TooltipData.Ability> abilities, int maxWidth) {
         if (abilities.isEmpty()) return;
         Component title = Component.translatable(titleKey)
                 .withStyle(ChatFormatting.BOLD)
-                .withStyle(Style.EMPTY.withColor(data.accent()));
+                .withStyle(Style.EMPTY.withColor(accent));
         layout.addText(font, title, 0, maxWidth);
         for (int i = 0; i < abilities.size(); i++) {
             TooltipData.Ability ability = abilities.get(i);
             if (i > 0) layout.y += 2;
             Component name = Component.literal("» ").withStyle(ChatFormatting.DARK_GRAY)
-                    .append(ability.name().copy().withStyle(Style.EMPTY.withColor(data.accent())));
+                    .append(ability.name().copy().withStyle(Style.EMPTY.withColor(accent)));
             layout.addText(font, name, 0, maxWidth);
             for (Component line : ability.description()) {
                 Component styled = line.getStyle().getColor() == null ? line.copy().withStyle(ChatFormatting.GRAY) : line.copy();
@@ -286,9 +322,11 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
     private static final class Layout {
         final List<TextLine> lines = new ArrayList<>();
+        final List<CenteredLine> centeredLines = new ArrayList<>();
         final List<StatLine> stats = new ArrayList<>();
         final List<Integer> separators = new ArrayList<>();
         final List<ImbuedIcon> imbuedIcons = new ArrayList<>();
+        final List<RowBadge> rowBadges = new ArrayList<>();
         int width;
         int height;
         int y;
@@ -298,6 +336,20 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
         void addText(Font font, Component component, int dx, int maxWidth) {
             y = addTextAt(font, component, dx, y, maxWidth);
+            height = Math.max(height, y);
+        }
+
+        void addCentered(Font font, Component component, int maxWidth) {
+            int available = Math.max(1, maxWidth);
+            int textWidth = font.width(sequence(component));
+            List<FormattedCharSequence> rows = textWidth <= available
+                    ? List.of(sequence(component))
+                    : font.split(component, available);
+            for (FormattedCharSequence row : rows) {
+                centeredLines.add(new CenteredLine(row, y));
+                width = Math.max(width, font.width(row));
+                y += LINE_HEIGHT;
+            }
             height = Math.max(height, y);
         }
 
@@ -346,6 +398,8 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     }
 
     private record TextLine(FormattedCharSequence sequence, int dx, int dy) {}
+    private record CenteredLine(FormattedCharSequence sequence, int dy) {}
     private record StatLine(List<FormattedCharSequence> labels, FormattedCharSequence value, int dy) {}
     private record ImbuedIcon(@org.jetbrains.annotations.Nullable ResourceLocation icon, int dx, int dy) {}
+    private record RowBadge(String kind, String name, int dx, int dy, boolean alignRight) {}
 }
