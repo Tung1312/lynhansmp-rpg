@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:netherite_unique_panel",
+  "effects": [
+    "lynhansmp_rpg:netherite_shimmer",
+    "lynhansmp_rpg:netherite_motes",
+    "lynhansmp_rpg:netherite_orbit",
+    "lynhansmp_rpg:netherite_ray_glow",
+    "lynhansmp_rpg:netherite_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

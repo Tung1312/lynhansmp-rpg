@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:legendary_mythic_panel",
+  "effects": [
+    "lynhansmp_rpg:legendary_shimmer",
+    "lynhansmp_rpg:legendary_motes",
+    "lynhansmp_rpg:legendary_orbit",
+    "lynhansmp_rpg:legendary_ray_glow",
+    "lynhansmp_rpg:legendary_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

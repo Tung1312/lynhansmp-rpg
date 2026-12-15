@@ -6,6 +6,7 @@
   "plugin": "com.lynhansmp.rpg.mixin.ObscureMixinPlugin",
   "client": [
     "HeaderComponentMixin",
+    "TooltipDefinitionMixin",
     "TooltipRendererMixin"
   ],
   "injectors": {

@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:wimpy_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:wimpy_shimmer",
+    "lynhansmp_rpg:wimpy_motes",
+    "lynhansmp_rpg:wimpy_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

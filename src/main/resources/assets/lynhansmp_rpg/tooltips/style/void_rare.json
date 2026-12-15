@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:void_rare_panel",
+  "effects": [
+    "lynhansmp_rpg:void_shimmer",
+    "lynhansmp_rpg:void_motes"
+  ]
+}

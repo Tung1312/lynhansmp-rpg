@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "armor",
-  "accent": "#7dd3fc"
+  "accent": "#7dd3fc",
+  "style": "lynhansmp_rpg:frost_rare"
 }

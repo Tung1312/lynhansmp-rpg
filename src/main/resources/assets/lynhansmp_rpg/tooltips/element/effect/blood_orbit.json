@@ -1,0 +1,8 @@
+{
+  "type": "lynhansmp_rpg:orbit",
+  "color": "#E8E6687B",
+  "accent_color": "#D8EF9EAA",
+  "count": 3,
+  "radius": 10.0,
+  "speed": 1.6
+}

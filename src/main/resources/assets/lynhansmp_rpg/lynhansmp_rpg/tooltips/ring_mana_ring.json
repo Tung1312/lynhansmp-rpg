@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "ring",
-  "accent": "#5ce1e6"
+  "accent": "#5ce1e6",
+  "style": "lynhansmp_rpg:arcane_rare"
 }

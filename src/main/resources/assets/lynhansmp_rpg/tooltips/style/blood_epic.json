@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:blood_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:blood_shimmer",
+    "lynhansmp_rpg:blood_motes",
+    "lynhansmp_rpg:blood_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

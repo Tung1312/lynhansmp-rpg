@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "ring",
   "accent": "#38c74a",
-  "passive": "&7Killing mobs will drop &a+25% &7experience."
+  "passive": "&7Killing mobs will drop &a+25% &7experience.",
+  "style": "lynhansmp_rpg:nature_rare"
 }

@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:frost_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:frost_shimmer",
+    "lynhansmp_rpg:frost_motes",
+    "lynhansmp_rpg:frost_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

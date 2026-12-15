@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:copper_unique_panel",
+  "effects": [
+    "lynhansmp_rpg:copper_shimmer",
+    "lynhansmp_rpg:copper_motes",
+    "lynhansmp_rpg:copper_orbit",
+    "lynhansmp_rpg:copper_ray_glow",
+    "lynhansmp_rpg:copper_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

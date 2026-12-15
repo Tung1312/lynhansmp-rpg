@@ -1,5 +1,6 @@
 package com.lynhansmp.rpg.tooltip;
 
+import com.google.gson.JsonElement;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -24,7 +25,8 @@ public record TooltipData(
         List<Ability> passives,
         @Nullable String type,
         List<Component> passive,
-        int width) {
+        int width,
+        @Nullable JsonElement style) {
     public boolean matches(ItemStack stack) {
         for (Target target : targets) {
             if (target.matches(stack)) return true;

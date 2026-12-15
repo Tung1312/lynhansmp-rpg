@@ -82,6 +82,15 @@ public final class IronsSpellbooksCompat {
     }
 
     @Nullable
+    public static String scrollSchool(ItemStack stack) {
+        if (!(stack.getItem() instanceof IScroll)) return null;
+        List<SpellData> spells = readSpellData(stack);
+        if (spells.isEmpty()) return null;
+        SchoolType school = spells.get(0).getSpell().getSchoolType();
+        return school == null ? null : school.getId().getPath();
+    }
+
+    @Nullable
     public static TextColor scrollAccent(ItemStack stack) {
         if (!(stack.getItem() instanceof IScroll)) return null;
         List<SpellData> spells = readSpellData(stack);

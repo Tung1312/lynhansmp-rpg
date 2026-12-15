@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "weapon",
-  "accent": "#ff5e0f"
+  "accent": "#ff5e0f",
+  "style": "lynhansmp_rpg:flame_epic"
 }

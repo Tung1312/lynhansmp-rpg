@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:frost_mythic_panel",
+  "effects": [
+    "lynhansmp_rpg:frost_shimmer",
+    "lynhansmp_rpg:frost_motes",
+    "lynhansmp_rpg:frost_orbit",
+    "lynhansmp_rpg:frost_ray_glow",
+    "lynhansmp_rpg:frost_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

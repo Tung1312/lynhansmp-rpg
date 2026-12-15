@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:iron_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:iron_shimmer",
+    "lynhansmp_rpg:iron_motes",
+    "lynhansmp_rpg:iron_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

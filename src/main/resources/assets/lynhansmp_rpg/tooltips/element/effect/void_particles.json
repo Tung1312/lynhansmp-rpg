@@ -2,7 +2,7 @@
   "type": "obscure_tooltips:inward_particle",
   "particle": {
     "type": "obscure_tooltips:line",
-    "center_color": "#80E9CBFF",
+    "center_color": "#B0E6C4FF",
     "edge_color": "#00C77DFF"
   }
 }

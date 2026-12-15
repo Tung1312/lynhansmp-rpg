@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "weapon",
-  "accent": "#c2cbd3"
+  "accent": "#c2cbd3",
+  "style": "lynhansmp_rpg:iron_rare"
 }

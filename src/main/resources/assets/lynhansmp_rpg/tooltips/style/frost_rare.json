@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:frost_rare_panel",
+  "effects": [
+    "lynhansmp_rpg:frost_shimmer",
+    "lynhansmp_rpg:frost_motes"
+  ]
+}

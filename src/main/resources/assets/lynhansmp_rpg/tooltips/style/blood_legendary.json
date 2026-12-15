@@ -1,0 +1,10 @@
+{
+  "panel": "lynhansmp_rpg:blood_legendary_panel",
+  "effects": [
+    "lynhansmp_rpg:blood_shimmer",
+    "lynhansmp_rpg:blood_motes",
+    "lynhansmp_rpg:blood_orbit",
+    "lynhansmp_rpg:blood_ray_glow"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

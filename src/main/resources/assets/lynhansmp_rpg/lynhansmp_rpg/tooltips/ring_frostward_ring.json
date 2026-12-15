@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "ring",
   "accent": "#dcebff",
-  "passive": "&7Grants freezing immunity."
+  "passive": "&7Grants freezing immunity.",
+  "style": "lynhansmp_rpg:frost_epic"
 }

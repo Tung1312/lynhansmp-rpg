@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:flame_unique_panel",
+  "effects": [
+    "lynhansmp_rpg:flame_shimmer",
+    "lynhansmp_rpg:flame_motes",
+    "lynhansmp_rpg:flame_orbit",
+    "lynhansmp_rpg:flame_ray_glow",
+    "lynhansmp_rpg:flame_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:blood_rare_panel",
+  "effects": [
+    "lynhansmp_rpg:blood_shimmer",
+    "lynhansmp_rpg:blood_motes"
+  ]
+}

@@ -1,8 +1,0 @@
-{
-  "panel": "lynhansmp_rpg:void_panel",
-  "effects": [
-    "lynhansmp_rpg:void_shimmer",
-    "lynhansmp_rpg:void_ray_glow",
-    "lynhansmp_rpg:void_particles"
-  ]
-}

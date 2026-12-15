@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:rotten_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:rotten_shimmer",
+    "lynhansmp_rpg:rotten_motes",
+    "lynhansmp_rpg:rotten_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

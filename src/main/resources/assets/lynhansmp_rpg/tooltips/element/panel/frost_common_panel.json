@@ -1,0 +1,15 @@
+{
+  "type": "obscure_tooltips:color_rect",
+  "background_palette": {
+    "top_left": "#F027343F",
+    "top_right": "#F027343F",
+    "bottom_left": "#E8182029",
+    "bottom_right": "#E8182029"
+  },
+  "border_palette": {
+    "top_left": "#989ADDFD",
+    "top_right": "#989ADDFD",
+    "bottom_left": "#5867ADCF",
+    "bottom_right": "#5867ADCF"
+  }
+}

@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "necklace",
   "accent": "#dc2743",
-  "passive": "&7Deals extra damage to targets based on their maximum mana. &8(5s cooldown)"
+  "passive": "&7Deals extra damage to targets based on their maximum mana. &8(5s cooldown)",
+  "style": "lynhansmp_rpg:blood_unique"
 }

@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "weapon",
   "accent": "#d98b5f",
-  "passive": "&7Automatically loads next available projectile while in inventory."
+  "passive": "&7Automatically loads next available projectile while in inventory.",
+  "style": "lynhansmp_rpg:copper_rare"
 }

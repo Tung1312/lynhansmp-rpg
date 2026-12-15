@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "weapon",
-  "accent": "#7dd3fc"
+  "accent": "#7dd3fc",
+  "style": "lynhansmp_rpg:frost_epic"
 }

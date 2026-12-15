@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:nature_mythic_panel",
+  "effects": [
+    "lynhansmp_rpg:nature_shimmer",
+    "lynhansmp_rpg:nature_motes",
+    "lynhansmp_rpg:nature_orbit",
+    "lynhansmp_rpg:nature_ray_glow",
+    "lynhansmp_rpg:nature_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

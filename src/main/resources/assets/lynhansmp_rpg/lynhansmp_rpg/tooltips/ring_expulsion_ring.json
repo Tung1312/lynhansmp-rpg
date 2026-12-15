@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "ring",
   "accent": "#7dd3fc",
-  "passive": "&7When attacked, emit an expulsive burst of air. &8(2s cooldown)"
+  "passive": "&7When attacked, emit an expulsive burst of air. &8(2s cooldown)",
+  "style": "lynhansmp_rpg:arcane_rare"
 }

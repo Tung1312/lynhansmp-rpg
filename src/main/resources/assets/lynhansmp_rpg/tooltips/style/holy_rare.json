@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:holy_rare_panel",
+  "effects": [
+    "lynhansmp_rpg:holy_shimmer",
+    "lynhansmp_rpg:holy_motes"
+  ]
+}

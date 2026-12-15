@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "armor",
-  "accent": "#d98b46"
+  "accent": "#d98b46",
+  "style": "lynhansmp_rpg:nature_common"
 }

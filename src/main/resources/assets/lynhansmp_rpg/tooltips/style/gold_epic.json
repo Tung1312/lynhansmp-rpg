@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:gold_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:gold_shimmer",
+    "lynhansmp_rpg:gold_motes",
+    "lynhansmp_rpg:gold_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "armor",
-  "accent": "#c8a882"
+  "accent": "#c8a882",
+  "style": "lynhansmp_rpg:arcane_common"
 }

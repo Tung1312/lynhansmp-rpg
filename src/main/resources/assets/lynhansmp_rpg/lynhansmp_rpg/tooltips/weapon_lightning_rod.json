@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "weapon",
-  "accent": "#ffe066"
+  "accent": "#ffe066",
+  "style": "lynhansmp_rpg:lightning_rare"
 }

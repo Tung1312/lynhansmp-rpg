@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "weapon",
-  "accent": "#ffd166"
+  "accent": "#ffd166",
+  "style": "lynhansmp_rpg:gold_rare"
 }

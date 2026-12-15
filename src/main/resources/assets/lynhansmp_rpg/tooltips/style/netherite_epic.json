@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:netherite_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:netherite_shimmer",
+    "lynhansmp_rpg:netherite_motes",
+    "lynhansmp_rpg:netherite_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:nature_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:nature_shimmer",
+    "lynhansmp_rpg:nature_motes",
+    "lynhansmp_rpg:nature_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

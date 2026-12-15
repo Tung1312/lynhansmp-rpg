@@ -1,0 +1,10 @@
+{
+  "panel": "lynhansmp_rpg:iron_legendary_panel",
+  "effects": [
+    "lynhansmp_rpg:iron_shimmer",
+    "lynhansmp_rpg:iron_motes",
+    "lynhansmp_rpg:iron_orbit",
+    "lynhansmp_rpg:iron_ray_glow"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

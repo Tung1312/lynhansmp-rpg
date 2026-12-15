@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "armor",
-  "accent": "#ff7a2f"
+  "accent": "#ff7a2f",
+  "style": "lynhansmp_rpg:flame_rare"
 }

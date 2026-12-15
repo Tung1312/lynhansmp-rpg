@@ -1,9 +1,0 @@
-{
-  "panel": "lynhansmp_rpg:flame",
-  "effects": [
-    "lynhansmp_rpg:flame_shimmer",
-    "lynhansmp_rpg:flame_rim_light",
-    "lynhansmp_rpg:flame_particles",
-    "lynhansmp_rpg:flame_ray_glow"
-  ]
-}

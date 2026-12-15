@@ -1,0 +1,10 @@
+{
+  "panel": "lynhansmp_rpg:lightning_legendary_panel",
+  "effects": [
+    "lynhansmp_rpg:lightning_shimmer",
+    "lynhansmp_rpg:lightning_motes",
+    "lynhansmp_rpg:lightning_orbit",
+    "lynhansmp_rpg:lightning_ray_glow"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

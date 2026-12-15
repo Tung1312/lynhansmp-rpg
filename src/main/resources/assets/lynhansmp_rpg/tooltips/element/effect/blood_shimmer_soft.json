@@ -1,0 +1,8 @@
+{
+  "type": "obscure_tooltips:shimmer",
+  "inner_color": "#1ADC2743",
+  "accent_color": "#A8EF9EAA",
+  "outer_color": "#00DC2743",
+  "frequency": 10.0,
+  "speed": 0.7
+}

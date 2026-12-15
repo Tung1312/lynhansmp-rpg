@@ -1,0 +1,10 @@
+{
+  "panel": "lynhansmp_rpg:rotten_legendary_panel",
+  "effects": [
+    "lynhansmp_rpg:rotten_shimmer",
+    "lynhansmp_rpg:rotten_motes",
+    "lynhansmp_rpg:rotten_orbit",
+    "lynhansmp_rpg:rotten_ray_glow"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:rotten_rare_panel",
+  "effects": [
+    "lynhansmp_rpg:rotten_shimmer",
+    "lynhansmp_rpg:rotten_motes"
+  ]
+}

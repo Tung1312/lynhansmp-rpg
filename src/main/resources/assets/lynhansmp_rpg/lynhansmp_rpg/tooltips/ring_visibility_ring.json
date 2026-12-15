@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "ring",
   "accent": "#a8b8ff",
-  "passive": "&7Allows visible creatures to be seen."
+  "passive": "&7Allows visible creatures to be seen.",
+  "style": "lynhansmp_rpg:arcane_rare"
 }

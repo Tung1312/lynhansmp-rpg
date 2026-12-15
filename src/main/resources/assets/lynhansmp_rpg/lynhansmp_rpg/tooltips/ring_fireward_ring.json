@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "ring",
   "accent": "#ff7a2f",
-  "passive": "&7Grants fire immunity."
+  "passive": "&7Grants fire immunity.",
+  "style": "lynhansmp_rpg:flame_rare"
 }

@@ -7,5 +7,6 @@
   "auto_stats": false,
   "type": "necklace",
   "accent": "#ffe08a",
-  "passive": "&7Long casts become uninterruptable."
+  "passive": "&7Long casts become uninterruptable.",
+  "style": "lynhansmp_rpg:arcane_rare"
 }

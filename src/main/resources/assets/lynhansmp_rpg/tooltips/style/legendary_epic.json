@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:legendary_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:legendary_shimmer",
+    "lynhansmp_rpg:legendary_motes",
+    "lynhansmp_rpg:legendary_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

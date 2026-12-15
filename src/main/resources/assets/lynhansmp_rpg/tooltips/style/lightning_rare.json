@@ -1,0 +1,7 @@
+{
+  "panel": "lynhansmp_rpg:lightning_rare_panel",
+  "effects": [
+    "lynhansmp_rpg:lightning_shimmer",
+    "lynhansmp_rpg:lightning_motes"
+  ]
+}

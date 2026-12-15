@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:diamond_unique_panel",
+  "effects": [
+    "lynhansmp_rpg:diamond_shimmer",
+    "lynhansmp_rpg:diamond_motes",
+    "lynhansmp_rpg:diamond_orbit",
+    "lynhansmp_rpg:diamond_ray_glow",
+    "lynhansmp_rpg:diamond_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:diamond_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:diamond_shimmer",
+    "lynhansmp_rpg:diamond_motes",
+    "lynhansmp_rpg:diamond_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

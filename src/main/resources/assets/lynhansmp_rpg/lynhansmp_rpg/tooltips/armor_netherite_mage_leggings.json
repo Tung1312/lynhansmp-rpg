@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "armor",
-  "accent": "#b07cff"
+  "accent": "#b07cff",
+  "style": "lynhansmp_rpg:netherite_rare"
 }

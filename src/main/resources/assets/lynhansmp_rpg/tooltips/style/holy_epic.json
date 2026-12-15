@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:holy_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:holy_shimmer",
+    "lynhansmp_rpg:holy_motes",
+    "lynhansmp_rpg:holy_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

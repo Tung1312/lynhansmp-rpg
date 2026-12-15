@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:gold_mythic_panel",
+  "effects": [
+    "lynhansmp_rpg:gold_shimmer",
+    "lynhansmp_rpg:gold_motes",
+    "lynhansmp_rpg:gold_orbit",
+    "lynhansmp_rpg:gold_ray_glow",
+    "lynhansmp_rpg:gold_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}

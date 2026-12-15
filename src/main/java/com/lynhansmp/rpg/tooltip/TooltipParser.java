@@ -46,7 +46,16 @@ public final class TooltipParser {
                 abilities(json, "passives"),
                 GsonHelper.getAsString(json, "type", null),
                 passive(json),
-                width);
+                width,
+                style(json));
+    }
+
+    @Nullable
+    private static JsonElement style(JsonObject json) {
+        JsonElement element = json.get("style");
+        if (element == null || element.isJsonNull()) return null;
+        if (element.isJsonPrimitive() || element.isJsonObject()) return element;
+        throw new JsonParseException("'style' must be a style id or style object");
     }
 
     static String format(double value) {

@@ -6,5 +6,6 @@
   "replace": true,
   "auto_stats": false,
   "type": "armor",
-  "accent": "#ffe08a"
+  "accent": "#ffe08a",
+  "style": "lynhansmp_rpg:holy_epic"
 }

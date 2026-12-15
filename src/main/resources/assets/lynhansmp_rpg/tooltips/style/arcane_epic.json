@@ -1,0 +1,9 @@
+{
+  "panel": "lynhansmp_rpg:arcane_epic_panel",
+  "effects": [
+    "lynhansmp_rpg:arcane_shimmer",
+    "lynhansmp_rpg:arcane_motes",
+    "lynhansmp_rpg:arcane_orbit"
+  ],
+  "icon": "lynhansmp_rpg:burst"
+}

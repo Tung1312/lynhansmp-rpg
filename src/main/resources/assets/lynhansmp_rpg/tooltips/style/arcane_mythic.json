@@ -1,0 +1,11 @@
+{
+  "panel": "lynhansmp_rpg:arcane_mythic_panel",
+  "effects": [
+    "lynhansmp_rpg:arcane_shimmer",
+    "lynhansmp_rpg:arcane_motes",
+    "lynhansmp_rpg:arcane_orbit",
+    "lynhansmp_rpg:arcane_ray_glow",
+    "lynhansmp_rpg:arcane_particles"
+  ],
+  "icon": "lynhansmp_rpg:spin"
+}
