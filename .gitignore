@@ -9,4 +9,5 @@ runs/
 *.iml
 *.ipr
 *.iws
-libs/
+libs/*
+!libs/*.jar
