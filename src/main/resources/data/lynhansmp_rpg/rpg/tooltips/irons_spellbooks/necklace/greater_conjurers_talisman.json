@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:greater_conjurers_talisman"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "necklace",
+  "passive": "&7Summon spell that time-out do not go on cooldown.",
+  "style": "lynhansmp_rpg:arcane_epic"
+}

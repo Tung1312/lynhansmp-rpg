@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:gold_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "spellbook",
+  "style": "lynhansmp_rpg:gold_rare"
+}

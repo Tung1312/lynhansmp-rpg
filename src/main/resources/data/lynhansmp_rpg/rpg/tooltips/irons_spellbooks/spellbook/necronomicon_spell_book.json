@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:necronomicon_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "spellbook",
+  "style": "lynhansmp_rpg:blood_unique",
+  "passive": "&7+2 level to &4Raise Dead"
+}

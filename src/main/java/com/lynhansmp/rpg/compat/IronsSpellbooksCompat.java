@@ -36,17 +36,6 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /** Reads spells from any Iron's Spellbooks spellbook (including addons). Caller guards with ModList. */
 public final class IronsSpellbooksCompat {
-    private static final Map<String, Integer> SCHOOL_ACCENTS = Map.of(
-            "fire", 0xff7a2f,
-            "ice", 0xdcebff,
-            "lightning", 0xa3d4ff,
-            "holy", 0xffe08a,
-            "ender", 0x7a3fd6,
-            "blood", 0xdc2743,
-            "evocation", 0xf3e9c6,
-            "nature", 0x38c74a,
-            "eldritch", 0x0f839c);
-
     private IronsSpellbooksCompat() {}
 
     private static List<SpellData> readSpellData(ItemStack stack) {
@@ -89,18 +78,6 @@ public final class IronsSpellbooksCompat {
         if (spells.isEmpty()) return null;
         SchoolType school = spells.get(0).getSpell().getSchoolType();
         return school == null ? null : school.getId().getPath();
-    }
-
-    @Nullable
-    public static TextColor scrollAccent(ItemStack stack) {
-        if (!(stack.getItem() instanceof IScroll)) return null;
-        List<SpellData> spells = readSpellData(stack);
-        if (spells.isEmpty()) return null;
-        SchoolType school = spells.get(0).getSpell().getSchoolType();
-        if (school == null) return null;
-        Integer rgb = SCHOOL_ACCENTS.get(school.getId().getPath());
-        if (rgb != null) return TextColor.fromRgb(rgb);
-        return school.getDisplayName().getStyle().getColor();
     }
 
     public static List<SpellEntry> collectSpells(ItemStack stack, LocalPlayer player) {

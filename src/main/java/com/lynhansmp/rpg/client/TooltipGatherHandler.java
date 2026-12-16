@@ -95,7 +95,6 @@ public final class TooltipGatherHandler {
         List<TooltipData.Stat> stats = new ArrayList<>(ItemStatsReader.read(stack));
         List<Component> abilityLines = new ArrayList<>();
         List<Component> imbueLines = List.of();
-        TextColor accentOverride = null;
         if (ModList.get().isLoaded("irons_spellbooks")) {
             imbueLines = IronsSpellbooksCompat.collectImbueLine(stack);
             String type = data.type();
@@ -104,10 +103,10 @@ public final class TooltipGatherHandler {
             } else if ("ring".equals(type) || "necklace".equals(type)) {
                 stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, type));
             }
-            accentOverride = IronsSpellbooksCompat.scrollAccent(stack);
         }
+        TextColor accent = TooltipRarity.accent(stack);
         return new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, List.copyOf(abilityLines),
-                imbueLines, accentOverride, enchantmentLine(stack));
+                imbueLines, accent, enchantmentLine(stack));
     }
 
     @Nullable

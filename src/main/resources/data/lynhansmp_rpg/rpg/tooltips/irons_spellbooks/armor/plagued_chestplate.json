@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:plagued_chestplate"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "armor",
+  "style": "lynhansmp_rpg:nature_rare"
+}

@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:conjurers_talisman"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "necklace",
+  "style": "lynhansmp_rpg:arcane_rare"
+}

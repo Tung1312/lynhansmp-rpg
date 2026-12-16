@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:visibility_ring"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "ring",
+  "passive": "&7Allows visible creatures to be seen.",
+  "style": "lynhansmp_rpg:arcane_rare"
+}

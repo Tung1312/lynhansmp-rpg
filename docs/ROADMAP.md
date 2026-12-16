@@ -9,7 +9,7 @@ Cập nhật lần cuối: 2026-12-15
 | M0. Scaffold NeoForge | ✅ Đã xong | Build và chạy client được |
 | M1. Tooltip data-driven + RPG UI | ✅ Đã xong | 107 tooltip data, rarity component, spellbook/imbued spell, style/effect Obscure, debug UI |
 | M2. Tài liệu hóa kiến trúc | ✅ Đã xong | Bộ tài liệu trong `docs/` cập nhật theo trạng thái hiện tại |
-| M3. Server-authoritative item data | ⏳ Chưa bắt đầu | Cần chốt schema và cách sync |
+| M3. Server-authoritative item data | 🟡 Đang làm | Tooltip/rarity definition đã ở datapack + sync; còn instance data/modifier |
 | M4. Modifier/nâng cấp theo instance | ⬜ Backlog | Phụ thuộc M3; đã có nền DataComponent rarity |
 | M5. Gameplay stats/skills | ⬜ Backlog | Chưa thiết kế |
 
@@ -39,8 +39,8 @@ Cập nhật lần cuối: 2026-12-15
 ### Rarity và badge
 
 - [x] Rarity chuyển sang DataComponent `lynhansmp_rpg:rarity` trên từng ItemStack.
-- [x] Default rarity theo item trong `assets/lynhansmp_rpg/lynhansmp_rpg/rarities.json` (106 mục hiện tại).
-- [x] `DefaultRarities` gắn default component qua `ModifyDefaultComponentsEvent`.
+- [x] Default rarity theo item trong `data/lynhansmp_rpg/rpg/rarities/<mod>.json` (106 mục hiện tại), sync từ server.
+- [x] Default rarity chuyển sang `RarityDefaults` + sync từ datapack; `ModDataComponents.RARITY` giữ vai trò override per-instance.
 - [x] Badge type/rarity dạng PNG 9px; badge type lấy từ tooltip data, rarity lấy từ stack component.
 - [x] Thêm badge type `spellbook`, `firearm`, `scroll`, `ring`, `necklace`.
 - [x] Bộ badge school (fire, ice, lightning, holy, blood, ender, evocation, nature, eldritch) cho spell.
@@ -56,7 +56,7 @@ Cập nhật lần cuối: 2026-12-15
 - [x] Dòng `Can be Imbued (x/y)` căn trái trên cùng khu stats cho item có thể imbue.
 - [x] Dòng affinity ability (`AffinityData`) cho Vampiric/Necronomicon; không coi affinity là spell có sẵn.
 - [x] Spell cooldown/mana/cast time màu xanh; fix lỗi cooldown x2 khi attribute reduction trả 0.
-- [x] Scroll lấy rarity/school/accent động theo spell bên trong.
+- [x] Scroll lấy rarity/school động theo spell bên trong; accent theo rarity definition của spell.
 - [x] Raise Hell hiển thị `Damage base (+bonus)` với phần bonus màu vàng.
 
 ### Obscure Tooltips + style/effect
@@ -79,7 +79,7 @@ Cập nhật lần cuối: 2026-12-15
 
 - [x] UI owo-lib mở bằng `F8`: chọn item (textbox/Prev/Next/Use Held), chọn rarity, `Apply to Held`.
 - [x] `Copy Rarity Entry` chỉ copy đúng dòng `\"itemId\": \"rarity\"`.
-- [x] `Write to File` ghi trực tiếp vào `rarities.json` nguồn.
+- [x] `Write to File` ghi trực tiếp vào file rarity nguồn trong `data/lynhansmp_rpg/rpg/rarities/`.
 - [ ] Test tự động cho parser/UI (hiện chưa có test).
 
 ## M2 — Tài liệu
@@ -100,12 +100,12 @@ Chuyển nguồn dữ liệu item sang server, client chỉ nhận và render.
 
 - [ ] Chốt schema `ItemDefinition` và `ItemInstanceData`.
 - [ ] Đưa `type`/`style`/`width`/`accent` và các field tooltip vào definition server-side.
-- [ ] Chuyển default rarity trong `rarities.json` sang dữ liệu server-side.
+- [x] Chuyển default rarity trong `rarities.json` sang dữ liệu server-side (đã đọc từ datapack qua reload listener).
 - [ ] Tạo DataComponent cho dữ liệu instance (mở rộng ngoài rarity).
-- [ ] Tạo server reload listener đọc definition từ `data/`.
-- [ ] Tạo payload sync definition cho client.
-- [ ] Sync khi player join và khi datapack reload.
-- [ ] Client lưu definition đã sync và render tooltip từ đó.
+- [x] Tạo server reload listener đọc definition từ `data/`.
+- [x] Tạo payload sync definition cho client.
+- [x] Sync khi player join và khi datapack reload.
+- [x] Client lưu definition đã sync và render tooltip từ đó.
 - [ ] Giữ tương thích schema tooltip cũ nếu khả thi.
 - [ ] Thêm kiểm tra parser/codec tối thiểu.
 - [ ] Cập nhật tài liệu sau khi chốt schema.
@@ -153,4 +153,4 @@ Chuyển nguồn dữ liệu item sang server, client chỉ nhận và render.
 3. Payload sync có cần chia batch/version không?
 4. Có giữ `TooltipData` hiện tại làm render model, hay thay bằng model mới?
 5. Có cần hỗ trợ server không cài Obscure Tooltips nhưng client có cài không?
-6. Có cần đồng bộ thay đổi `rarities.json` mà không cần khởi động lại game không?
+6. Có cần đồng bộ thay đổi rarity data mà không cần khởi động lại game không? (đã sync qua `/reload` và payload).

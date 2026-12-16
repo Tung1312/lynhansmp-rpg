@@ -1,3 +1,22 @@
+## 2026-12-16 — Tooltip/rarity server datapack + sync
+
+- Chuyển toàn bộ tooltip definition (107 file) và rarity default (106 mục) khỏi `assets/lynhansmp_rpg/lynhansmp_rpg/`
+  sang datapack server-side:
+  - `data/lynhansmp_rpg/rpg/tooltips/<mod_id>/<type>/<name>.json`
+  - `data/lynhansmp_rpg/rpg/rarities/<mod_id>.json`
+  - file disabled chuyển sang `data/lynhansmp_rpg/rpg/tooltips_disabled/<mod_id>/<type>/<name>.json`.
+- Bỏ `TooltipDataReloadListener` client và `DefaultRarities` startup; thêm `RpgDataReloadListener` (AddReloadListenerEvent)
+  đọc/validate datapack, `RpgDataSync` gửi `TooltipSyncPayload` qua `OnDatapackSyncEvent`.
+- Client `TooltipManager.applySynced` và `RarityDefaults.applySynced` nhận snapshot qua `enqueueWork`; rarity hiệu lực
+  ưu tiên DataComponent `lynhansmp_rpg:rarity`, fallback default đã sync.
+- Debug UI F8 đọc rarity hiệu lực và ghi file rarity nguồn theo namespace trong schema datapack mới.
+- Accent tooltip chuyển khỏi từng file tooltip sang datapack `rpg/rarity_definitions/<rarity>.json`; thêm `TooltipRarity`
+- Thêm trường `progression` vào rarity definitions: common=0 → uncommon=1 → rare=2 → epic=3 → legendary=4 → mythic=5,
+  unique=`null` (ngoài tiến trình); `RarityDefaults.nextRarity`/`upgradeStackRarity` hỗ trợ vật phẩm nâng rarity sau này,
+  no-op với rarity ngoài tiến trình và dừng ở mythic.
+  resolve rarity hiệu lực (gồm scroll rarity) và accent theo rarity; sync thêm map rarity definitions qua payload.
+- `./gradlew build --console=plain` thành công.
+
 # Worklog
 
 ## 2026-12-15 — Hoàn thiện style/effect Obscure theo theme + rarity

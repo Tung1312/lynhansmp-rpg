@@ -16,11 +16,8 @@ public record LynhanTooltipBody(
         int selectedSpell,
         List<Component> abilityLines,
         List<Component> imbueLines,
-        @Nullable TextColor accentOverride,
+        TextColor accent,
         @Nullable Component enchantmentLine) implements TooltipComponent {
-    public TextColor accent() {
-        return accentOverride != null ? accentOverride : data.accent();
-    }
 
     public boolean isEmpty() {
         return stats.isEmpty()

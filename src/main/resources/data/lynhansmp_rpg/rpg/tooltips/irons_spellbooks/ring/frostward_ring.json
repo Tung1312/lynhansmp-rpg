@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:frostward_ring"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "ring",
+  "passive": "&7Grants freezing immunity.",
+  "style": "lynhansmp_rpg:frost_epic"
+}

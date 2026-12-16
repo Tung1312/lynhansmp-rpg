@@ -15,7 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-/** One data-driven tooltip override, loaded from assets/&lt;namespace&gt;/lynhansmp_rpg/tooltips/*.json. */
+/** One data-driven tooltip override, synced from server datapack rpg/tooltips JSON files. */
 public record TooltipData(
         int priority,
         List<Target> targets,
@@ -34,10 +34,6 @@ public record TooltipData(
         return false;
     }
 
-    public TextColor accent() {
-        return options.accent() != null ? options.accent() : TextColor.fromLegacyFormat(ChatFormatting.AQUA);
-    }
-
     public record Target(ResourceLocation id, @Nullable TagKey<Item> tag) {
         static Target parse(String value) {
             if (value.startsWith("#")) {
@@ -52,7 +48,7 @@ public record TooltipData(
         }
     }
 
-    public record Options(boolean replace, boolean autoStats, @Nullable TextColor accent) {}
+    public record Options(boolean replace, boolean autoStats) {}
 
     public record Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat) {
         public Stat(Component label, double value, boolean percent, @Nullable TextColor color) {

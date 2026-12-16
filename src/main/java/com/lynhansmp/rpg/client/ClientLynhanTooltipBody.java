@@ -127,7 +127,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             if (i == selected) {
                 graphics.fill(iconX - 2, iconY - 2, iconX + SPELL_ICON_SIZE + 2, iconY + SPELL_ICON_SIZE + 2, 0x40FFFFFF);
                 graphics.renderOutline(iconX - 2, iconY - 2, SPELL_ICON_SIZE + 4, SPELL_ICON_SIZE + 4,
-                        0xFF000000 | body.data().accent().getValue());
+                        0xFF000000 | body.accent().getValue());
             }
             SpellEntry spell = spells.get(i);
             ResourceLocation icon = spell.unlearned()

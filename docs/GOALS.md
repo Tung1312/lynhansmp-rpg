@@ -14,12 +14,12 @@ Xây dựng lớp RPG data-driven cho modpack LynhanSMP trên NeoForge 1.21.1:
 Đã có nền tảng tooltip/spellbook/equipment hoàn chỉnh ở phía client:
 
 - Tooltip JSON cho 107 item/spellbook/weapon/armor/accessory/scroll của Iron's Spellbooks.
-- Rarity gắn theo từng ItemStack qua DataComponent `lynhansmp_rpg:rarity`, có default theo item trong `rarities.json`.
+- Rarity gắn theo từng ItemStack qua DataComponent `lynhansmp_rpg:rarity`, có default theo item trong datapack `rpg/rarities/` (sync từ server).
 - Stats đọc trực tiếp từ thuộc tính item/Curios; spell đọc từ `ISpellContainer` của Iron's Spellbooks (kể cả spellbook addon và item được imbue).
 - Tooltip tự co giãn, stats 2 cột, passive, enchantment, spellbook grid + Ctrl cycle, imbued spell icon trái/mô tả phải.
 - Style/effect Obscure Tooltips theo 17 theme × 7 rarity, mixin vào Obscure để resolve style động theo school/rarity của stack.
 - Hai hiệu ứng tùy chỉnh của mod đăng ký vào Obscure: `lynhansmp_rpg:motes`, `lynhansmp_rpg:orbit`.
-- UI debug rarity bằng owo-lib (F8): gán rarity cho item đang cầm, copy entry hoặc ghi trực tiếp `rarities.json`.
+- UI debug rarity bằng owo-lib (F8): gán rarity cho item đang cầm, copy entry hoặc ghi trực tiếp file rarity nguồn trong `data/lynhansmp_rpg/rpg/rarities/`.
 - Debug tooltip: giữ `Alt` để xem tooltip gốc; `F9` bật/tắt mô tả spell.
 
 ## Mục tiêu ngắn hạn

@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:copper_spell_book"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "spellbook",
+  "style": "lynhansmp_rpg:copper_common"
+}

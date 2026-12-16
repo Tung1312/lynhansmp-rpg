@@ -1,0 +1,10 @@
+{
+  "items": [
+    "irons_spellbooks:cast_time_ring"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "ring",
+  "style": "lynhansmp_rpg:arcane_rare"
+}

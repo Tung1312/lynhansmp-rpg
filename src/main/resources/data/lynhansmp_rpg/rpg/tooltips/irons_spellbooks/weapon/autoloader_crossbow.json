@@ -1,0 +1,11 @@
+{
+  "items": [
+    "irons_spellbooks:autoloader_crossbow"
+  ],
+  "priority": 10,
+  "replace": true,
+  "auto_stats": false,
+  "type": "weapon",
+  "passive": "&7Automatically loads next available projectile while in inventory.",
+  "style": "lynhansmp_rpg:copper_rare"
+}

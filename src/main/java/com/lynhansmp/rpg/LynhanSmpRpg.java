@@ -2,8 +2,10 @@ package com.lynhansmp.rpg;
 
 import com.lynhansmp.rpg.compat.CompatLoader;
 import com.lynhansmp.rpg.compat.ObscureTooltipEffects;
-import com.lynhansmp.rpg.data.DefaultRarities;
 import com.lynhansmp.rpg.data.ModDataComponents;
+import com.lynhansmp.rpg.data.RpgDataReloadListener;
+import com.lynhansmp.rpg.data.RpgDataSync;
+import com.lynhansmp.rpg.network.TooltipSyncPayload;
 import com.mojang.logging.LogUtils;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -11,7 +13,8 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
 @Mod(LynhanSmpRpg.MOD_ID)
@@ -24,12 +27,15 @@ public final class LynhanSmpRpg {
         if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("obscure_tooltips")) {
             ObscureTooltipEffects.register(modBus);
         }
-        modBus.addListener(this::modifyDefaultComponents);
+        modBus.addListener(this::registerPayloads);
         modBus.addListener(this::commonSetup);
+        NeoForge.EVENT_BUS.addListener(RpgDataReloadListener::register);
+        NeoForge.EVENT_BUS.addListener(RpgDataSync::onDatapackSync);
     }
 
-    private void modifyDefaultComponents(ModifyDefaultComponentsEvent event) {
-        DefaultRarities.register(event);
+    private void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(TooltipSyncPayload.TYPE, TooltipSyncPayload.STREAM_CODEC,
+                TooltipSyncPayload::handle);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

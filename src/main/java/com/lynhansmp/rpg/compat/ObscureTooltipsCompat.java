@@ -3,7 +3,7 @@ package com.lynhansmp.rpg.compat;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import com.lynhansmp.rpg.LynhanSmpRpg;
-import com.lynhansmp.rpg.data.ModDataComponents;
+import com.lynhansmp.rpg.client.TooltipRarity;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.lynhansmp.rpg.tooltip.TooltipManager;
 import com.mojang.serialization.JsonOps;
@@ -97,11 +97,7 @@ public final class ObscureTooltipsCompat {
     }
 
     private static String actualRarity(ItemStack stack) {
-        if (ModList.get().isLoaded("irons_spellbooks")) {
-            String scrollRarity = IronsSpellbooksCompat.scrollRarity(stack);
-            if (scrollRarity != null) return scrollRarity.toLowerCase();
-        }
-        String rarity = stack.get(ModDataComponents.RARITY.get());
-        return rarity == null || rarity.isBlank() ? null : rarity.toLowerCase();
+        String rarity = TooltipRarity.effectiveRarity(stack);
+        return rarity == null ? null : rarity.toLowerCase();
     }
 }

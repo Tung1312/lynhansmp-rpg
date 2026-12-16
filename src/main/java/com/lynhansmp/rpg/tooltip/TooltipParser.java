@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import org.jetbrains.annotations.Nullable;
@@ -33,8 +32,7 @@ public final class TooltipParser {
 
         TooltipData.Options options = new TooltipData.Options(
                 GsonHelper.getAsBoolean(json, "replace", true),
-                GsonHelper.getAsBoolean(json, "auto_stats", false),
-                color(json, "accent"));
+                GsonHelper.getAsBoolean(json, "auto_stats", false));
         int width = GsonHelper.getAsInt(json, "width", 0);
         if (width < 0) throw new JsonParseException("'width' must be >= 0");
         return new TooltipData(
@@ -181,14 +179,6 @@ public final class TooltipParser {
             out.append(Component.literal(buffer.toString()).setStyle(style));
         }
         return out;
-    }
-
-    @Nullable
-    private static TextColor color(JsonObject json, String key) {
-        String raw = GsonHelper.getAsString(json, key, null);
-        if (raw == null) return null;
-        return TextColor.parseColor(raw).result()
-                .orElseThrow(() -> new JsonParseException("Invalid color '" + raw + "'"));
     }
 
     private static JsonArray asArray(JsonElement element, String key) {
