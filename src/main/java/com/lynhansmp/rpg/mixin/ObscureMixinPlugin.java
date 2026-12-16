@@ -6,16 +6,22 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/** Skips Obscure Tooltips mixins when the optional mod is not installed. */
+/** Skips mixins whose optional target mod is not installed. */
 public final class ObscureMixinPlugin implements IMixinConfigPlugin {
-    private static final String OBSCURE_PREFIX = "dev.obscuria.tooltips.";
     private boolean obscurePresent;
+    private boolean ironsPresent;
+    private boolean unravelingPresent;
 
     @Override
     public void onLoad(String mixinPackage) {
-        String path = "dev/obscuria/tooltips/client/component/HeaderComponent.class";
         ClassLoader loader = ObscureMixinPlugin.class.getClassLoader();
-        obscurePresent = loader != null && loader.getResource(path) != null;
+        obscurePresent = has(loader, "dev/obscuria/tooltips/client/component/HeaderComponent.class");
+        ironsPresent = has(loader, "io/redspace/ironsspellbooks/api/spells/AbstractSpell.class");
+        unravelingPresent = has(loader, "org/holy/unraveling_spells/capability/SpellLearningHelper.class");
+    }
+
+    private static boolean has(ClassLoader loader, String path) {
+        return loader != null && loader.getResource(path) != null;
     }
 
     @Override
@@ -25,7 +31,10 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return !targetClassName.startsWith(OBSCURE_PREFIX) || obscurePresent;
+        if (targetClassName.startsWith("dev.obscuria.tooltips.")) return obscurePresent;
+        if (targetClassName.startsWith("io.redspace.ironsspellbooks.")) return ironsPresent;
+        if (targetClassName.startsWith("org.holy.unraveling_spells.")) return unravelingPresent;
+        return true;
     }
 
     @Override

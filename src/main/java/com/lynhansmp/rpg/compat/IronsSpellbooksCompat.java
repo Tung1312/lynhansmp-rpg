@@ -29,6 +29,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -109,13 +110,17 @@ public final class IronsSpellbooksCompat {
         List<SpellEntry> entries = new ArrayList<>();
         for (SpellData data : dataList) {
             AbstractSpell spell = data.getSpell();
-            Component title = TooltipsUtils.getTitleComponent(data, player).copy();
-            boolean obfuscated = spell.obfuscateStats(player);
-            Component description = obfuscated
+            int effectiveLevel = spell.getLevelFor(data.getLevel(), player);
+            boolean unlearned = !isLearned(spell, data, player);
+            Component rawTitle = TooltipsUtils.getTitleComponent(data, player);
+            Component title = unlearned
+                    ? Component.literal(rawTitle.getString()).withStyle(ChatFormatting.GRAY)
+                    : rawTitle.copy();
+            Component description = unlearned
                     ? null
                     : Component.translatable(spell.getComponentId() + ".guide").withStyle(ChatFormatting.GRAY);
             List<SpellEntry.Stat> stats = new ArrayList<>();
-            if (!obfuscated) {
+            if (!unlearned) {
                 int level = spell.getLevelFor(data.getLevel(), player);
                 var uniqueInfo = spell.getUniqueInfo(level, player);
                 boolean raiseHell = spell.getSpellResource()
@@ -152,11 +157,30 @@ public final class IronsSpellbooksCompat {
                             .getString().trim(), ChatFormatting.BLUE);
                 }
             }
-            SchoolType schoolType = spell.getSchoolType();
-            String school = schoolType == null ? null : schoolType.getId().getPath();
-            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description, List.copyOf(stats), school));
+            String school = null;
+            if (!unlearned) {
+                SchoolType schoolType = spell.getSchoolType();
+                if (schoolType != null) school = schoolType.getId().getPath();
+            }
+            entries.add(new SpellEntry(spell.getSpellIconResource(), title, description,
+                    List.copyOf(stats), school, unlearned));
         }
         return List.copyOf(entries);
+    }
+
+    public static boolean hasUnlearnedSpell(ItemStack stack, @Nullable LocalPlayer player) {
+        if (player == null) return false;
+        for (SpellData data : readSpellData(stack)) {
+            if (!isLearned(data.getSpell(), data, player)) return true;
+        }
+        return false;
+    }
+
+    private static boolean isLearned(AbstractSpell spell, SpellData data, LocalPlayer player) {
+        int level = spell.getLevelFor(data.getLevel(), player);
+        return ModList.get().isLoaded("unraveling_spells")
+                ? UnravelingSpellsCompat.isLearned(spell, level, player)
+                : (!spell.requiresLearning() || spell.isLearned(player));
     }
 
     private static int effectiveCooldownTicks(AbstractSpell spell, LocalPlayer player) {
