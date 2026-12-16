@@ -25,21 +25,21 @@ Cập nhật lần cuối: 2026-12-15
 
 ### Nền tảng tooltip
 
-- [x] Load tooltip JSON từ client assets (`assets/lynhansmp_rpg/lynhansmp_rpg/tooltips/*.json`).
-- [x] Hỗ trợ item id và item tag, priority, `replace` mặc định `true`, `auto_stats` mặc định `false`.
+- [x] Load item definitions từ server datapack (`data/lynhansmp_rpg/rpg/items/<mod>/<category>/<item>.json`), sync payload.
+- [x] Hỗ trợ item id, rarity, priority, `replace_vanilla`, stats auto/manual/hybrid, lore/passive.
 - [x] Override giữ tên item, thay toàn bộ phần thân tooltip.
 - [x] Body custom `LynhanTooltipBody` / `ClientLynhanTooltipBody` tự co giãn theo nội dung; optional `width` override.
 - [x] Stats 2 cột: label trái, value phải; Attack Damage/Attack Speed là chỉ số flat màu xanh.
 - [x] Stats đọc trực tiếp từ item attributes/Curios thay vì khai báo thủ công trong JSON.
 - [x] `passive` field với bullet `✦`, hỗ trợ Minecraft legacy color code `§`/`&`.
 - [x] Enchantment line một dòng, phân tách bằng dấu phẩy, màu xanh.
-- [x] Lore vẫn được parser đọc nhưng tạm ẩn khi render.
+- [x] Lore được render sau passive và tham gia tính width tooltip.
 - [x] `Alt` hiển thị tooltip gốc (bỏ qua override/style/badge của mod).
 
 ### Rarity và badge
 
 - [x] Rarity chuyển sang DataComponent `lynhansmp_rpg:rarity` trên từng ItemStack.
-- [x] Default rarity theo item trong `data/lynhansmp_rpg/rpg/rarities/<mod>.json` (106 mục hiện tại), sync từ server.
+- [x] Default rarity theo item trong `data/lynhansmp_rpg/rpg/items/<mod>/<category>/<item>.json` (107 mục hiện tại), sync từ server.
 - [x] Default rarity chuyển sang `RarityDefaults` + sync từ datapack; `ModDataComponents.RARITY` giữ vai trò override per-instance.
 - [x] Badge type/rarity dạng PNG 9px; badge type lấy từ tooltip data, rarity lấy từ stack component.
 - [x] Thêm badge type `spellbook`, `firearm`, `scroll`, `ring`, `necklace`.
@@ -79,7 +79,7 @@ Cập nhật lần cuối: 2026-12-15
 
 - [x] UI owo-lib mở bằng `F8`: chọn item (textbox/Prev/Next/Use Held), chọn rarity, `Apply to Held`.
 - [x] `Copy Rarity Entry` chỉ copy đúng dòng `\"itemId\": \"rarity\"`.
-- [x] `Write to File` ghi trực tiếp vào file rarity nguồn trong `data/lynhansmp_rpg/rpg/rarities/`.
+- [x] `Write to File` ghi trực tiếp field `rarity` trong item definition nguồn `data/lynhansmp_rpg/rpg/items/`.
 - [ ] Test tự động cho parser/UI (hiện chưa có test).
 
 ## M2 — Tài liệu

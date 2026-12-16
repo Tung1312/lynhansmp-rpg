@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.tooltip.ItemDefinition;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -16,47 +17,18 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Default item rarities, rarity accents and rarity progression synced from server datapack
- * rpg/rarities + rpg/rarity_definitions.
+ * Default item rarities (from synced item definitions), rarity accents, style themes and
+ * rarity progression (from synced rarity definitions).
  */
 public final class RarityDefaults {
     private static final String UPGRADE_CAP_RARITY = "mythic";
+    private static final String DEFAULT_STYLE_THEME = "arcane";
     private static volatile Map<ResourceLocation, String> defaults = Map.of();
     private static volatile Map<String, Definition> definitions = Map.of();
     private static volatile Map<Integer, String> progressionByOrder = Map.of();
     private static volatile int upgradeCapOrder = -1;
 
     private RarityDefaults() {}
-
-    public static Map<ResourceLocation, String> parseRaw(Map<String, String> rawFiles) {
-        Map<ResourceLocation, String> loaded = new LinkedHashMap<>();
-        for (Map.Entry<String, String> file : rawFiles.entrySet()) {
-            try {
-                JsonElement root = JsonParser.parseString(file.getValue());
-                if (!root.isJsonObject()) {
-                    LynhanSmpRpg.LOG.warn("Rarity data '{}' must be a JSON object", file.getKey());
-                    continue;
-                }
-                for (Map.Entry<String, JsonElement> entry : root.getAsJsonObject().entrySet()) {
-                    if (!entry.getValue().isJsonPrimitive() || !entry.getValue().getAsJsonPrimitive().isString()) {
-                        continue;
-                    }
-                    ResourceLocation itemId = ResourceLocation.tryParse(entry.getKey());
-                    if (itemId == null) {
-                        LynhanSmpRpg.LOG.warn("Invalid rarity item id '{}' in '{}'", entry.getKey(), file.getKey());
-                        continue;
-                    }
-                    String rarity = entry.getValue().getAsString();
-                    if (!rarity.isBlank()) {
-                        loaded.put(itemId, rarity);
-                    }
-                }
-            } catch (RuntimeException e) {
-                LynhanSmpRpg.LOG.warn("Failed to parse rarity data '{}'", file.getKey(), e);
-            }
-        }
-        return Collections.unmodifiableMap(loaded);
-    }
 
     public static Map<String, Definition> parseDefinitions(Map<String, String> rawFiles) {
         Map<String, Definition> loaded = new LinkedHashMap<>();
@@ -86,6 +58,18 @@ public final class RarityDefaults {
                     LynhanSmpRpg.LOG.warn("Invalid accent color in rarity definition '{}'", file.getKey());
                     continue;
                 }
+                String styleTheme = DEFAULT_STYLE_THEME;
+                JsonElement styleThemeElement = json.get("style_theme");
+                if (styleThemeElement != null && !styleThemeElement.isJsonNull()) {
+                    if (styleThemeElement.isJsonPrimitive()
+                            && styleThemeElement.getAsJsonPrimitive().isString()
+                            && !styleThemeElement.getAsString().isBlank()) {
+                        styleTheme = styleThemeElement.getAsString().trim().toLowerCase(Locale.ROOT);
+                    } else {
+                        LynhanSmpRpg.LOG.warn("Invalid style_theme in rarity definition '{}'; using '{}'",
+                                file.getKey(), DEFAULT_STYLE_THEME);
+                    }
+                }
                 Integer progression = null;
                 JsonElement progressionElement = json.get("progression");
                 if (progressionElement != null && !progressionElement.isJsonNull()) {
@@ -106,7 +90,7 @@ public final class RarityDefaults {
                                 file.getKey());
                     }
                 }
-                loaded.put(rarity, new Definition(accent, progression));
+                loaded.put(rarity, new Definition(accent, progression, styleTheme));
             } catch (RuntimeException e) {
                 LynhanSmpRpg.LOG.warn("Failed to parse rarity definition '{}'", file.getKey(), e);
             }
@@ -114,8 +98,15 @@ public final class RarityDefaults {
         return Collections.unmodifiableMap(loaded);
     }
 
-    public static void applySynced(Map<String, String> rawRarityFiles, Map<String, String> rawDefinitionFiles) {
-        defaults = parseRaw(rawRarityFiles);
+    public static void applySynced(Map<ResourceLocation, ItemDefinition> itemDefinitions,
+                                   Map<String, String> rawDefinitionFiles) {
+        Map<ResourceLocation, String> loadedDefaults = new LinkedHashMap<>();
+        for (ItemDefinition itemDefinition : itemDefinitions.values()) {
+            String rarity = itemDefinition.rarity();
+            if (rarity != null && !rarity.isBlank()) {
+                loadedDefaults.put(itemDefinition.item(), rarity.toLowerCase(Locale.ROOT));
+            }
+        }
         Map<String, Definition> parsedDefinitions = parseDefinitions(rawDefinitionFiles);
         Map<Integer, String> orderMap = new LinkedHashMap<>();
         for (Map.Entry<String, Definition> entry : parsedDefinitions.entrySet()) {
@@ -127,8 +118,14 @@ public final class RarityDefaults {
         Definition capDefinition = parsedDefinitions.get(UPGRADE_CAP_RARITY);
         upgradeCapOrder = capDefinition != null && capDefinition.progression() != null
                 ? capDefinition.progression() : -1;
+        defaults = Collections.unmodifiableMap(loadedDefaults);
         definitions = parsedDefinitions;
         progressionByOrder = Collections.unmodifiableMap(orderMap);
+        for (Map.Entry<ResourceLocation, String> entry : defaults.entrySet()) {
+            if (!parsedDefinitions.containsKey(entry.getValue())) {
+                LynhanSmpRpg.LOG.warn("Item '{}' uses unknown rarity '{}'", entry.getKey(), entry.getValue());
+            }
+        }
         LynhanSmpRpg.LOG.info(
                 "Loaded {} default item rarity entry/entries and {} rarity definition(s) (upgrade cap: {}) from server datapack",
                 defaults.size(), parsedDefinitions.size(),
@@ -148,6 +145,11 @@ public final class RarityDefaults {
     public static TextColor accentFor(@Nullable String rarity) {
         Definition definition = definitionFor(rarity);
         return definition != null ? definition.accent() : null;
+    }
+
+    public static String styleThemeFor(@Nullable String rarity) {
+        Definition definition = definitionFor(rarity);
+        return definition != null ? definition.styleTheme() : DEFAULT_STYLE_THEME;
     }
 
     public static boolean isProgressionRarity(@Nullable String rarity) {
@@ -197,5 +199,5 @@ public final class RarityDefaults {
         return defaults.get(BuiltInRegistries.ITEM.getKey(item));
     }
 
-    public record Definition(TextColor accent, @Nullable Integer progression) {}
+    public record Definition(TextColor accent, @Nullable Integer progression, String styleTheme) {}
 }

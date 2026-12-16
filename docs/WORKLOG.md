@@ -1,3 +1,17 @@
+## 2026-12-16 — Gộp item definition + stats manual + style theo rarity
+
+- Gộp tooltip + rarity thành một file item duy nhất: `data/lynhansmp_rpg/rpg/items/<mod>/<item_path>.json`
+  (bỏ `rpg/tooltips`, `rpg/rarities`), migrate 107 item của Iron's Spellbooks.
+- Schema tường minh: `item`, `rarity`, `tooltip.{type, priority, replace_vanilla, lore, passive, stats}`;
+  bỏ `style`, `items`, `accent`, `auto_stats`, `skills`, `passives`.
+- Bỏ `style` khỏi item: `ObscureTooltipsCompat` resolve style từ rarity hiệu lực + `style_theme` trong rarity definition
+  (scroll ưu tiên theme theo school); thêm `style_theme: arcane` vào 7 rarity definitions.
+- Thêm `stats.mode` (`auto` / `manual` / `auto_and_manual`) + `stats.manual` (label/value/format/color) và
+  render `lore`; rename payload thành `RpgDataSyncPayload`; thêm `ItemDefinition`/`ItemDefinitionParser`/`ItemDefinitionManager`.
+- Debug UI ghi rarity vào item definition mới; `./gradlew build --console=plain` thành công.
+- Sửa accent Obscure theo rarity: `style_theme` của 7 rarity definitions đổi sang theme cùng màu accent
+  (`wimpy`/`nature`/`diamond`/`arcane`/`legendary`/`blood`/`void`); viền `ColorRectPanel` được tô lại bằng đúng `accent` của rarity hiệu lực.
+
 ## 2026-12-16 — Tooltip/rarity server datapack + sync
 
 - Chuyển toàn bộ tooltip definition (107 file) và rarity default (106 mục) khỏi `assets/lynhansmp_rpg/lynhansmp_rpg/`
@@ -18,6 +32,15 @@
 - `./gradlew build --console=plain` thành công.
 
 # Worklog
+
+## 2026-12-16 — Gom nhóm item theo category + passive/lore ảnh hưởng width
+
+- Gom 107 item definition Iron's Spellbooks vào thư mục con theo `tooltip.type`:
+  `rpg/items/irons_spellbooks/{armor,weapon,spellbook,ring,necklace,scroll}/<item>.json`; loader datapack quét đệ quy.
+- Debug UI F8 `Write to File` ghi đúng file theo category (`tooltip.type`, fallback `item`).
+- Bỏ layout hai pass cho passive: `ClientLynhanTooltipBody` build một pass, wrap theo max width và
+  tính width từ mọi section gồm cả passive và lore (tối đa 1/3 chiều rộng GUI).
+- `./gradlew build --console=plain` thành công.
 
 ## 2026-12-15 — Hoàn thiện style/effect Obscure theo theme + rarity
 

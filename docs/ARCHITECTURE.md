@@ -5,29 +5,31 @@
 ### Luồng dữ liệu và render tooltip
 
 ```text
-data/lynhansmp_rpg/rpg/tooltips/<mod_id>/<type>/<name>.json   (server datapack reload)
-data/lynhansmp_rpg/rpg/rarities/<mod_id>.json                  (server datapack reload)
-data/lynhansmp_rpg/rpg/rarity_definitions/<rarity>.json        (server datapack reload)
+data/lynhansmp_rpg/rpg/items/<mod_id>/<category>/<item_path>.json  (server datapack reload)
+data/lynhansmp_rpg/rpg/rarity_definitions/<rarity>.json    (server datapack reload)
         │
         ▼
 RpgDataReloadListener (server, AddReloadListenerEvent; validate + cache raw JSON snapshot)
         │ OnDatapackSyncEvent
         ▼
-RpgDataSync → TooltipSyncPayload (playToClient, raw tooltip + rarity + rarity definition maps)
+RpgDataSync → RpgDataSyncPayload (playToClient, raw item + rarity definition maps)
         │ client enqueueWork
         ▼
-TooltipManager.applySynced (parse + sort priority) + RarityDefaults.applySynced (default rarity + accent map)
+ItemDefinitionManager.applySynced
+        ├── RarityDefaults.applySynced (item default rarity + rarity accent/progression/style_theme)
+        └── TooltipManager.applyDefinitions (priority sort, find by exact item id)
         │
         ├── TooltipOverrideHandler:
-        │     ItemTooltipEvent, xóa các dòng text sau tên item khi replace=true
+        │     ItemTooltipEvent, xóa các dòng text sau tên item khi replace_vanilla=true
         │
         ├── TooltipGatherHandler (RenderTooltipEvent.GatherComponents):
         │     - Alt (TooltipDebug.showVanilla): bỏ override, hiện tooltip gốc
         │     - reset ObscureTooltipCenter contentWidth
-        │     - xóa các text component gốc sau title nếu replace
+        │     - xóa các text component gốc sau title nếu replace_vanilla
+        │     - stats: auto (ItemStatsReader + Iron's/Curios), manual, hoặc auto_and_manual
         │     - collect spells từ Iron's Spellbooks (mọi item có spell container)
         │     - chỉ update SpellTooltipState khi item type="spellbook"
-        │     - build LynhanTooltipBody từ ItemStatsReader + Iron's compat + enchantment
+        │     - build LynhanTooltipBody từ stats + lore + passive + spells + enchantment
         │     - register LynhanTooltipBody vào tooltip elements
         │
         ├── ClientSetup:
@@ -36,13 +38,13 @@ TooltipManager.applySynced (parse + sort priority) + RarityDefaults.applySynced 
         │
         ├── Rarity:
         │     ModDataComponents.RARITY (DataComponentType<String>, id lynhansmp_rpg:rarity, per-instance override)
-        │     RarityDefaults.effectiveRarity(stack) = component nếu có, nếu không lấy default đã sync từ datapack
+        │     RarityDefaults.effectiveRarity(stack) = component nếu có, nếu không lấy default rarity từ item definition
         │     TooltipRarity.accent(stack) = accent theo rarity hiệu lực (scroll dùng rarity của spell)
         │     TagBadgeRenderer vẽ badge type (từ TooltipData) + rarity hiệu lực
         │
         └── Obscure Tooltips (optional):
               TooltipDefinitionMixin → ObscureTooltipsCompat.styleFor(stack)
-              resolve style theme_rarity động theo component rarity / school của scroll
+              style = <style_theme của rarity>_<rarity hiệu lực> (scroll vẫn ưu tiên theme theo school)
               TooltipRendererMixin capture content width vào ObscureTooltipCenter
               HeaderComponentMixin: dịch tên item +4px, floor width theo tag badge +8px,
                                   thêm chiều cao badge, vẽ badge dưới separator,
@@ -54,26 +56,28 @@ TooltipManager.applySynced (parse + sort priority) + RarityDefaults.applySynced 
 
 | Thành phần | Vai trò |
 | --- | --- |
-| `tooltip/TooltipData` | Record dữ liệu đã parse: priority, targets, options, lore, skills, passives, type, passive, width, style |
-| `tooltip/TooltipParser` | Parse JSON; hỗ trợ legacy color code `§`/`&` cho text primitive |
-| `tooltip/TooltipManager` | Nhận snapshot từ payload, parse/sort override, `find(ItemStack)` theo item/tag + priority |
-| `client/TooltipOverrideHandler` | Xóa line vanilla sau title khi `replace` |
-| `client/TooltipGatherHandler` | Dựng body, thu thập stats/spells/enchantment/imbue/ability, đăng ký tooltip component |
-| `client/LynhanTooltipBody` | Record dữ liệu render body (stats, auto stats, spells, selected spell, ability/imbue lines, accent, enchantment line) |
-| `client/ClientLynhanTooltipBody` | Render body tự co giãn: stats 2 cột, passive `✦`, enchantment xanh, spellbook grid, imbued/scroll spell rows, icon, badge |
+| `tooltip/ItemDefinition` | Record dữ liệu item đã parse: `item` id, `rarity` default (nullable), `tooltip` (nullable) |
+| `tooltip/ItemDefinitionParser` | Parse schema item file mới; hỗ trợ legacy `§`/`&` cho text primitive |
+| `tooltip/ItemDefinitionManager` | Parse toàn bộ item files đã sync, feed `RarityDefaults` + `TooltipManager`, giữ map definition theo item |
+| `tooltip/TooltipData` | Phần hiển thị tooltip: item, priority, replace_vanilla, lore, passive, type, stats config |
+| `tooltip/TooltipManager` | Sort các tooltip theo priority, `find(ItemStack)` theo đúng item id |
+| `client/TooltipOverrideHandler` | Xóa line vanilla sau title khi `replace_vanilla` |
+| `client/TooltipGatherHandler` | Dựng body, chọn stats auto/manual/hybrid, collect spells/enchantment/imbue, đăng ký tooltip component |
+| `client/LynhanTooltipBody` | Record dữ liệu render body (stats, auto stats, spells, selected spell, imbue lines, accent, enchantment line) |
+| `client/ClientLynhanTooltipBody` | Render body tự co giãn single-pass (passive/lore tham gia width): stats 2 cột, passive `✦`, lore, enchantment xanh, spellbook grid, imbued/scroll spell rows, icon, badge |
 | `client/ItemStatsReader` | Đọc attribute modifiers từ item thành `TooltipData.Stat`; Attack Damage/Speed là flat |
-| `compat/IronsSpellbooksCompat` | Đọc spell từ `ISpellContainer`/`UniqueSpellBook`, stats Curio/Spell Slots, imbue line, affinity ability, scroll school/rarity |
+| `compat/IronsSpellbooksCompat` | Đọc spell từ `ISpellContainer`/`UniqueSpellBook`, stats Curio/Spell Slots, imbue line, scroll school/rarity |
 | `client/SpellTooltipState` + `SpellKeyHandler` | Chọn spell spellbook (mặc định spell đầu), `Ctrl` để cycle; `F9` toggle mô tả |
 | `client/TagBadgeRenderer` | Vẽ badge ảnh type/rarity/school, cache width PNG |
 | `client/TooltipDebug` | Giữ `Alt` để hiển thị tooltip gốc |
-| `client/TooltipDebugScreen` | UI owo-lib (F8) gán rarity, copy/write entry vào `data/lynhansmp_rpg/rpg/rarities/<namespace>.json` nguồn |
+| `client/TooltipDebugScreen` | UI owo-lib (F8) gán rarity, copy/write `rarity` vào item definition nguồn |
 | `data/ModDataComponents` | Đăng ký DataComponent `lynhansmp_rpg:rarity` (per-instance override) |
-| `data/RarityDefaults` | Parse default rarity + rarity definitions (accent/progression) đã sync; `effectiveRarity`, `accentFor`, `nextRarity`, `upgradeStackRarity` (cap mythic, ngoài tiến trình no-op) |
+| `data/RarityDefaults` | Parse item default rarity + rarity definitions (accent/progression/style_theme); `effectiveRarity`, `accentFor`, `styleThemeFor`, `nextRarity`, `upgradeStackRarity` |
 | `client/TooltipRarity` | Resolve rarity hiệu lực (gồm scroll rarity của Iron's) và accent theo rarity cho render |
-| `data/RpgDataReloadListener` | Server reload listener đọc `rpg/tooltips` + `rpg/rarities` + `rpg/rarity_definitions`, validate, cache raw snapshot |
+| `data/RpgDataReloadListener` | Server reload listener đọc `rpg/items` + `rpg/rarity_definitions`, validate, cache raw snapshot |
 | `data/RpgDataSync` | Gửi payload khi player join / `/reload` qua `OnDatapackSyncEvent` |
-| `network/TooltipSyncPayload` | Payload `lynhansmp_rpg:tooltip_sync` chứa map raw tooltip/rarity/rarity-definition JSON |
-| `compat/ObscureTooltipsCompat` | Resolve style Obscure theo theme/rarity/school thực tế của stack |
+| `network/RpgDataSyncPayload` | Payload `lynhansmp_rpg:rpg_data_sync` chứa map raw item definition + rarity definition JSON |
+| `compat/ObscureTooltipsCompat` | Resolve style Obscure theo rarity + `style_theme` (scroll ưu tiên theme school); spell chưa học không đổi style item |
 | `compat/ObscureTooltipEffects` | Đăng ký `lynhansmp_rpg:motes`, `lynhansmp_rpg:orbit` vào effect registry của Obscure |
 | `client/effect/*` | `HexColor`, `MotesEffect`, `OrbitEffect` triển khai `TooltipEffect` |
 | `mixin/TooltipDefinitionMixin` | Inject style của mod vào `TooltipDefinition.aggregateStyleFor` |
@@ -87,42 +91,57 @@ Thư mục gốc: `data/<namespace>/rpg/` (namespace mặc định của mod là
 
 ```text
 data/lynhansmp_rpg/rpg/
-├── tooltips/
-│   └── <mod_id>/<type>/<name>.json       # tooltip definition, resource id lynhansmp_rpg:<mod_id>/<type>/<name>
-├── rarities/
-│   └── <mod_id>.json                     # JSON object: itemId -> rarity
+├── items/
+│   └── <mod_id>/<category>/<item_path>.json  # một file định nghĩa đầy đủ cho item; category = tooltip.type
 ├── rarity_definitions/
-│   └── <rarity>.json                     # {"accent":"#rrggbb","progression":0..5|null}
-└── tooltips_disabled/
-    └── <mod_id>/<type>/<name>.json       # không được loader quét
+│   └── <rarity>.json                      # accent, progression, style_theme
+└── items_disabled/
+    └── <mod_id>/<category>/<item_path>.json  # không được loader quét
 ```
 
-- `<mod_id>` là namespace của item đích (ví dụ `irons_spellbooks`, `minecraft`).
-- `<type>` là badge type (`armor`, `weapon`, `spellbook`, `ring`, `necklace`, `scroll`, ...), cũng dùng để nhóm file.
-- Tên file bỏ tiền tố type trùng lặp (ví dụ `armor_archevoker_boots.json` → `armor/archevoker_boots.json`).
-- Loader đọc toàn bộ `tooltips` và `rarities` bằng `SimpleJsonResourceReloadListener.scanDirectory`; external datapack có thể thêm file dưới namespace của mình hoặc override cùng resource id.
-- Rarity file vẫn là flat object `itemId -> rarity`; mọi file trong `rarities/` được gộp lại, trùng item id thì file sau ghi đè.
-- `rarity_definitions/<rarity>.json` quy định `accent` dùng chung cho toàn bộ tooltip của rarity đó và `progression` (số thứ tự tiến trình hoặc `null`).
-- Tiến trình hiện tại: `common`=0 → `uncommon`=1 → `rare`=2 → `epic`=3 → `legendary`=4 → `mythic`=5; `unique` có `progression: null` nằm ngoài tiến trình. Rarity thêm sau này muốn ngoài tiến trình thì để `progression` là `null` hoặc bỏ trống.
-- `RarityDefaults` cung cấp `isProgressionRarity`, `progressionOrder`, `nextRarity` và `upgradeStackRarity(ItemStack)`; nâng rarity là no-op với rarity ngoài tiến trình (`null`) hoặc khi đã chạm `mythic` (cap lấy theo progression của `mythic`, không tăng quá). Chưa có item nâng cấp nào được thêm; đây chỉ là API/support dữ liệu.
-- Tooltip JSON không còn field `accent` per item.
+Ví dụ item file:
 
-Các trường tooltip JSON được parser đọc (schema field giữ nguyên):
+```json
+{
+  "item": "irons_spellbooks:hellrazor",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "priority": 10,
+    "replace_vanilla": true,
+    "lore": ["&7Dòng lore tùy chọn"],
+    "passive": ["&7Passive text..."],
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false,
+      "manual": [
+        { "label": "Attack Damage", "value": 12.5, "format": "flat", "color": "#55ff55" }
+      ]
+    }
+  }
+}
+```
 
-- `items` (bắt buộc, không rỗng): danh sách item id hoặc `#tag`.
-- `priority` (mặc định `0`).
-- `replace` (mặc định `true`).
-- `auto_stats` (mặc định `false`): dùng `AttributeUtil.applyModifierTooltips`.
-- `type`: tên badge type (ví dụ `spellbook`, `weapon`, `armor`, `ring`, `necklace`, `scroll`).
-- `style`: id style Obscure `lynhansmp_rpg:<theme>_<rarity>` hoặc object style trực tiếp.
-- `width`: số pixel tùy chọn; bỏ trống (`0`) để auto theo nội dung.
-- `passive`: mảng/chuỗi/component/object `{name, description}`; render bullet `✦`; hỗ trợ legacy color code.
-- `skills`, `passives`: legacy ability objects (dùng khi không có spell live).
-- `lore`: vẫn được parse (hỗ trợ string/component) nhưng hiện tạm ẩn khi render.
-
-Rarity và accent **không** khai báo trong tooltip JSON. Rarity hiệu lực lấy từ DataComponent `lynhansmp_rpg:rarity` nếu có
-(override per-instance), nếu không sẽ lấy default từ file `rpg/rarities/` đã sync. Accent lấy từ `rpg/rarity_definitions/<rarity>.json`
-theo rarity hiệu lực (scroll lấy rarity của spell). Stats cũng không khai báo trong JSON; đọc trực tiếp từ item attributes/Curios.
+- `item`: bắt buộc, id item duy nhất mà file quản lý.
+- `rarity`: rarity default của item (ví dụ `rare`, `epic`); `null`/bỏ trống nếu rarity động, như scroll (`scroll` hiện khai báo `common` làm fallback vì `TooltipRarity` ưu tiên rarity của spell).
+- `tooltip`: tùy chọn; nếu có thì override tooltip và có các field:
+  - `type`: badge type và category thư mục (`spellbook`, `weapon`, `armor`, `ring`, `necklace`, `scroll`, ...).
+  - `priority`: mặc định `0` (cao hơn thắng).
+  - `replace_vanilla`: mặc định `true` — xóa line vanilla sau tên item.
+  - `lore`: mảng string/component; render text thường sau stats/passive.
+  - `passive`: mảng string/component; render bullet `✦` màu accent.
+  - `stats`: cấu hình stats:
+    - `mode`: `"auto"` (mặc định — đọc attribute/Curios + Iron's stats), `"manual"` (chỉ dùng `manual`), hoặc `"auto_and_manual"` (auto + manual).
+    - `attribute_tooltips`: mặc định `false` — bật để thêm dòng `AttributeUtil.applyModifierTooltips`.
+    - `manual`: mảng stat tự khai báo, mỗi entry gồm `label` (text/component), `value` (số), `format` (`"number"`, `"percent"`, `"flat"`; mặc định `"number"`), `color` (hex tùy chọn). Dùng khi stats đọc tự động không hợp lệ.
+- Không còn `style` trong item file: style resolve theo rarity (`rarity_definitions/<rarity>.json` → `style_theme` + suffix rarity hiệu lực; scroll ưu tiên theme theo school).
+- `rarity_definitions/<rarity>.json`:
+  - `accent`: màu accent hex dùng chung cho tooltip của rarity (body, bullet passive và viền panel Obscure).
+  - `progression`: số thứ tự tiến trình hoặc `null` (ngoài tiến trình).
+  - `style_theme`: theme Obscure dùng cho rarity (mặc định `wimpy`/`nature`/`diamond`/`arcane`/`legendary`/`blood`/`void` theo màu accent; có thể sửa trong data).
+- Tiến trình hiện tại: `common`=0 → `uncommon`=1 → `rare`=2 → `epic`=3 → `legendary`=4 → `mythic`=5; `unique`=`null` ngoài tiến trình.
+- `RarityDefaults` cung cấp `isProgressionRarity`, `progressionOrder`, `nextRarity`, `upgradeStackRarity(ItemStack)`; nâng rarity là no-op với rarity ngoài tiến trình hoặc đã chạm `mythic`.
+- Loader quét `rpg/items` và `rpg/rarity_definitions` bằng `SimpleJsonResourceReloadListener.scanDirectory`; external datapack có thể thêm file dưới namespace của mình hoặc override cùng resource id.
 
 ### Style và hiệu ứng Obscure Tooltips
 
@@ -139,8 +158,9 @@ theo rarity hiệu lực (scroll lấy rarity của spell). Stats cũng không k
   - mythic/unique: thêm `inward_particle`
 - Icon: `burst` cho epic, `spin` cho legendary/mythic/unique.
 - Hiệu ứng riêng của mod: `lynhansmp_rpg:motes` (đốm sáng lấp lánh), `lynhansmp_rpg:orbit` (chấm sáng xoay quanh icon item).
-- Theme/rarity thực tế được resolve theo stack lúc render: rarity lấy từ component (fallback suffix trong style id);
-  scroll lấy theme theo school của spell và rarity theo spell rarity. Nếu user đổi rarity component, style tự đổi theo.
+- Style thực tế resolve theo stack lúc render: rarity hiệu lực lấy từ component/default item definition (scroll lấy rarity của spell),
+  theme lấy từ `style_theme` của rarity definition (scroll ưu tiên theme theo school). Không còn `style` per item;
+  viền panel lấy `accent` của rarity hiệu lực (giữ alpha của panel gốc).
 
 ### Điểm mạnh
 
@@ -149,7 +169,7 @@ theo rarity hiệu lực (scroll lấy rarity của spell). Stats cũng không k
 - Hoạt động không cần Obscure/owo/Iron's: các compat được guard bằng `ModList.isLoaded` / mixin plugin.
 - Rarity và một phần stats đã theo item instance/component, sẵn sàng cho modifier sau này.
 - Không hard-code stats trong tooltip data; Curio/Item attribute được đọc đúng slot.
-- Debug UI owo giúp gán rarity và ghi trực tiếp `rarities.json` nhanh.
+- Debug UI owo giúp gán rarity và ghi trực tiếp field `rarity` trong item definition nguồn.
 
 ### Giới hạn hiện tại
 
@@ -159,7 +179,7 @@ theo rarity hiệu lực (scroll lấy rarity của spell). Stats cũng không k
 - Chưa có gameplay stat/modifier/skill thực sự.
 - Chưa có test tự động.
 - Mixin vào Obscure phụ thuộc phiên bản mod; cần kiểm tra lại khi nâng cấp Obscure.
-- Legacy `skills`/`passives`/`lore` còn trong schema để tương thích dữ liệu cũ nhưng phần lớn đã được thay bằng đọc spell/stat live.
+- Không còn schema legacy `items`/`style`/`auto_stats`/`skills`/`passives`; item definition mới gộp rarity + tooltip. Scroll vẫn lấy rarity động từ spell qua `TooltipRarity`.
 
 ## Kiến trúc đích
 
@@ -175,7 +195,7 @@ theo rarity hiệu lực (scroll lấy rarity của spell). Stats cũng không k
 
 | Loại | Ví dụ | Nơi lưu | Ai sửa |
 | --- | --- | --- | --- |
-| Item definition | type, style, lore gốc, skill gốc (accent theo rarity definition) | Server datapack | Datapack/admin |
+| Item definition | item, rarity default, tooltip (type, priority, lore, passive, stats) | Server datapack | Datapack/admin |
 | Base stats | attack power gốc, mana cost gốc | Server datapack, có thể snapshot vào instance | Server |
 | Instance data | rarity, roll chỉ số, modifier, cấp nâng cấp | `ItemStack` DataComponent (ví dụ `lynhansmp_rpg:rarity`) | Server only |
 | Render model | component đã parse, tooltip lines | Client memory | Sinh ra từ definition + instance data |
@@ -190,7 +210,7 @@ Server datapack
 ServerItemDefinitionManager
         │  OnDatapackSyncEvent
         ▼
-TooltipSyncPayload (definitions đã serialize)
+RpgDataSyncPayload (definitions đã serialize)
         │
         ▼
 ClientItemDefinitionManager
@@ -211,7 +231,7 @@ ItemTooltipEvent / GatherComponents
 - `data/ItemDefinition` (tên tạm): dữ liệu tĩnh, không chứa `ItemStack`.
 - `data/ItemInstanceData` (tên tạm): record codec gắn vào DataComponent.
 - `data/ServerItemDefinitionManager`: load/reload definition, giữ bản server.
-- `network/TooltipSyncPayload`: sync definition tĩnh cho client.
+- `network/RpgDataSyncPayload`: sync definition tĩnh cho client.
 - `client/ClientItemDefinitionManager`: nhận definition, tra cứu khi render.
 - `client/TooltipOverrideHandler`: chỉ còn nhiệm vụ build/render tooltip.
 - `client/TagBadgeRenderer`: chỉ vẽ badge đã được sync/định nghĩa, không quyết định gameplay.
@@ -240,7 +260,7 @@ ItemTooltipEvent / GatherComponents
 - Sửa trực tiếp tooltip JSON hiện tại có thể che mất lỗi kiến trúc; chỉ nên mở rộng sau khi có model server-side.
 - Mixin vào Obscure có thể gãy khi mod cập nhật → giữ plugin kiểm tra class và fallback an toàn.
 - Chưa có test tự động → parser/codec mới cần self-check hoặc test tối thiểu.
-- Debug UI ghi trực tiếp vào file rarity nguồn `data/lynhansmp_rpg/rpg/rarities/<namespace>.json`; cần cẩn thận khi dùng trên repo thật.
+- Debug UI ghi trực tiếp vào item definition nguồn `data/lynhansmp_rpg/rpg/items/<namespace>/<category>/<item_path>.json`; cần cẩn thận khi dùng trên repo thật.
 
 ## Ghi chú migration
 

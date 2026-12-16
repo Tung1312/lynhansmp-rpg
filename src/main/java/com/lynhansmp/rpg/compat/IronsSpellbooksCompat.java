@@ -145,14 +145,6 @@ public final class IronsSpellbooksCompat {
         return List.copyOf(entries);
     }
 
-    public static boolean hasUnlearnedSpell(ItemStack stack, @Nullable LocalPlayer player) {
-        if (player == null) return false;
-        for (SpellData data : readSpellData(stack)) {
-            if (!isLearned(data.getSpell(), data, player)) return true;
-        }
-        return false;
-    }
-
     private static boolean isLearned(AbstractSpell spell, SpellData data, LocalPlayer player) {
         int level = spell.getLevelFor(data.getLevel(), player);
         return ModList.get().isLoaded("unraveling_spells")

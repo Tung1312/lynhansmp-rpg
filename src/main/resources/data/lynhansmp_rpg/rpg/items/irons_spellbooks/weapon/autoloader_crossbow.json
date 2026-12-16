@@ -1,0 +1,16 @@
+{
+  "item": "irons_spellbooks:autoloader_crossbow",
+  "rarity": "rare",
+  "tooltip": {
+    "type": "weapon",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    },
+    "passive": [
+      "&7Automatically loads next available projectile while in inventory."
+    ]
+  }
+}

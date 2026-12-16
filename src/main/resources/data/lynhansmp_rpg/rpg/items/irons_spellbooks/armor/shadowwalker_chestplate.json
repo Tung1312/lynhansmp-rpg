@@ -1,0 +1,13 @@
+{
+  "item": "irons_spellbooks:shadowwalker_chestplate",
+  "rarity": "rare",
+  "tooltip": {
+    "type": "armor",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

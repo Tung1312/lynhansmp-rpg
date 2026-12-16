@@ -25,7 +25,7 @@ public final class TooltipOverrideHandler {
         List<Component> lines = event.getToolTip();
         if (lines.isEmpty()) return;
 
-        if (data.options().replace()) {
+        if (data.replaceVanilla()) {
             lines.subList(1, lines.size()).clear();
         }
     }

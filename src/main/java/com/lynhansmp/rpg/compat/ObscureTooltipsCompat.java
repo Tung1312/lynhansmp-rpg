@@ -1,27 +1,28 @@
 package com.lynhansmp.rpg.compat;
 
-import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import com.lynhansmp.rpg.LynhanSmpRpg;
 import com.lynhansmp.rpg.client.TooltipRarity;
-import com.lynhansmp.rpg.tooltip.TooltipData;
-import com.lynhansmp.rpg.tooltip.TooltipManager;
+import com.lynhansmp.rpg.data.RarityDefaults;
 import com.mojang.serialization.JsonOps;
+import dev.obscuria.fragmentum.api.common.color.ARGB;
 import dev.obscuria.tooltips.client.tooltip.TooltipStyle;
-import java.util.List;
+import dev.obscuria.tooltips.client.tooltip.element.QuadPalette;
+import dev.obscuria.tooltips.client.tooltip.element.panel.ColorRectPanel;
+import dev.obscuria.tooltips.client.tooltip.element.panel.TooltipPanel;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 
-/** Resolves tooltip JSON styles to Obscure Tooltips styles, adapting to item school/rarity. */
+/** Resolves Obscure Tooltips styles from effective rarity/theme, tinting the panel border with rarity accent. */
 public final class ObscureTooltipsCompat {
-    private static final List<String> RARITIES =
-            List.of("common", "uncommon", "rare", "epic", "legendary", "mythic", "unique");
     private static final Map<String, String> SCROLL_THEMES = Map.of(
             "fire", "flame",
             "ice", "frost",
@@ -38,66 +39,51 @@ public final class ObscureTooltipsCompat {
 
     @Nullable
     public static TooltipStyle styleFor(ItemStack stack) {
-        TooltipData data = TooltipManager.find(stack);
-        if (data == null || data.style() == null) return null;
-        if (ModList.get().isLoaded("irons_spellbooks")
-                && IronsSpellbooksCompat.hasUnlearnedSpell(stack, Minecraft.getInstance().player)) {
-            TooltipStyle locked = TooltipStyle.CODEC
-                    .parse(JsonOps.INSTANCE, new JsonPrimitive(LynhanSmpRpg.MOD_ID + ":locked"))
-                    .result().orElse(null);
-            if (locked != null) return locked;
+        String rarity = TooltipRarity.effectiveRarity(stack);
+        if (rarity == null || rarity.isBlank()) {
+            return null;
         }
-        JsonElement configured = data.style();
-        JsonElement effective = configured;
-        if (configured.isJsonPrimitive()) {
-            ResourceLocation id = ResourceLocation.tryParse(configured.getAsString());
-            if (id != null && LynhanSmpRpg.MOD_ID.equals(id.getNamespace())) {
-                String[] theme = splitTheme(id.getPath());
-                if (theme != null) {
-                    String actualRarity = actualRarity(stack);
-                    String resolvedTheme = actualTheme(stack, theme[0]);
-                    String rarity = actualRarity != null ? actualRarity : theme[1];
-                    ResourceLocation resolved = ResourceLocation.fromNamespaceAndPath(
-                            LynhanSmpRpg.MOD_ID, resolvedTheme + "_" + rarity);
-                    effective = new JsonPrimitive(resolved.toString());
-                }
-            }
-        }
-
-        TooltipStyle style = (effective.isJsonObject()
-                        ? TooltipStyle.DIRECT_CODEC
-                        : TooltipStyle.CODEC)
-                .parse(JsonOps.INSTANCE, effective)
-                .result()
-                .orElse(null);
-        if (style == null) {
-            if (WARNED.add(effective.toString())) {
-                LynhanSmpRpg.LOG.warn("Skipping unresolved Obscure tooltip style: {}", effective);
-            }
-        }
-        return style;
-    }
-
-    private static String[] splitTheme(String path) {
-        for (String rarity : RARITIES) {
-            String suffix = "_" + rarity;
-            if (path.endsWith(suffix) && path.length() > suffix.length()) {
-                return new String[] {path.substring(0, path.length() - suffix.length()), rarity};
-            }
-        }
-        return null;
-    }
-
-    private static String actualTheme(ItemStack stack, String fallback) {
+        rarity = rarity.toLowerCase(Locale.ROOT);
+        String theme = RarityDefaults.styleThemeFor(rarity);
         if (ModList.get().isLoaded("irons_spellbooks")) {
             String school = IronsSpellbooksCompat.scrollSchool(stack);
-            if (school != null) return SCROLL_THEMES.getOrDefault(school, fallback);
+            if (school != null) {
+                theme = SCROLL_THEMES.getOrDefault(school, theme);
+            }
         }
-        return fallback;
+        ResourceLocation resolved = ResourceLocation.fromNamespaceAndPath(
+                LynhanSmpRpg.MOD_ID, theme + "_" + rarity);
+        TooltipStyle style = TooltipStyle.CODEC
+                .parse(JsonOps.INSTANCE, new JsonPrimitive(resolved.toString()))
+                .result().orElse(null);
+        if (style == null && WARNED.add(resolved.toString())) {
+            LynhanSmpRpg.LOG.warn("Skipping unresolved Obscure tooltip style: {}", resolved);
+        }
+        return style != null && style.panel().orElse(null) instanceof ColorRectPanel rect
+                ? withRarityAccent(style, rect, RarityDefaults.accentFor(rarity))
+                : style;
     }
 
-    private static String actualRarity(ItemStack stack) {
-        String rarity = TooltipRarity.effectiveRarity(stack);
-        return rarity == null ? null : rarity.toLowerCase();
+    private static TooltipStyle withRarityAccent(TooltipStyle style, ColorRectPanel panel, @Nullable TextColor accent) {
+        if (accent == null) {
+            return style;
+        }
+        QuadPalette border = panel.border();
+        QuadPalette tinted = new QuadPalette(
+                tint(border.topLeft(), accent),
+                tint(border.topRight(), accent),
+                tint(border.bottomLeft(), accent),
+                tint(border.bottomRight(), accent));
+        TooltipPanel recolored = new ColorRectPanel(panel.background(), tinted);
+        return new TooltipStyle(Optional.of(recolored), style.frame(), style.slot(), style.icon(), style.effects());
+    }
+
+    private static ARGB tint(ARGB alphaSource, TextColor accent) {
+        int rgb = accent.getValue();
+        return new ARGB(
+                alphaSource.getAlpha(),
+                ((rgb >> 16) & 0xFF) / 255f,
+                ((rgb >> 8) & 0xFF) / 255f,
+                (rgb & 0xFF) / 255f);
     }
 }

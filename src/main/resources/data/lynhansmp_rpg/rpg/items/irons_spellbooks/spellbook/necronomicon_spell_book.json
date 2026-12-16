@@ -1,0 +1,16 @@
+{
+  "item": "irons_spellbooks:necronomicon_spell_book",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "spellbook",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    },
+    "passive": [
+      "&7+2 level to &4Raise Dead"
+    ]
+  }
+}

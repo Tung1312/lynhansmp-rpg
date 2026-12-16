@@ -5,6 +5,8 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.lynhansmp.rpg.data.ModDataComponents;
+import com.lynhansmp.rpg.tooltip.TooltipData;
+import com.lynhansmp.rpg.tooltip.TooltipManager;
 import io.wispforest.owo.ui.base.BaseOwoScreen;
 import io.wispforest.owo.ui.component.ButtonComponent;
 import io.wispforest.owo.ui.component.Components;
@@ -102,7 +104,7 @@ public final class TooltipDebugScreen extends BaseOwoScreen<FlowLayout> {
                 .child(asComponent(button("Write to File", this::writeRarityEntry)));
         root.child(rarityRow);
 
-        statusLabel = Components.label(Component.literal("Assign rarity to the preview item or copy its rarity data entry."));
+        statusLabel = Components.label(Component.literal("Assign rarity to the preview item or copy its item definition entry."));
         root.child(statusLabel);
         refreshLabels();
     }
@@ -187,31 +189,37 @@ public final class TooltipDebugScreen extends BaseOwoScreen<FlowLayout> {
             setStatus("Invalid item id");
             return;
         }
-        Path path = raritiesPath(id.getNamespace());
+        TooltipData tooltip = TooltipManager.find(selectedStack);
+        String category = tooltip != null && tooltip.type() != null ? tooltip.type() : "item";
+        Path path = itemDefinitionPath(id, category);
         if (path == null) {
-            setStatus("Rarity data file not found (source resources only)");
+            setStatus("Item source directory not found (source resources only)");
             return;
         }
         try {
-            JsonObject root = Files.isRegularFile(path)
-                    ? JsonParser.parseString(Files.readString(path)).getAsJsonObject()
-                    : new JsonObject();
-            root.addProperty(itemId, rarity);
+            JsonObject root;
+            if (Files.isRegularFile(path)) {
+                root = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+            } else {
+                root = new JsonObject();
+                root.addProperty("item", itemId);
+            }
+            root.addProperty("rarity", rarity);
             String json = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(root) + "\n";
             Files.createDirectories(path.getParent());
             Files.writeString(path, json);
-            setStatus("Wrote " + itemId + " = " + rarity + " to " + path.getFileName());
+            setStatus("Wrote rarity '" + rarity + "' to " + path.getFileName());
         } catch (IOException | RuntimeException e) {
-            setStatus("Failed to write rarity data: " + e.getMessage());
+            setStatus("Failed to write item definition: " + e.getMessage());
         }
     }
 
-    private static Path raritiesPath(String namespace) {
-        Path relative = Path.of("src/main/resources/data/lynhansmp_rpg/rpg/rarities/" + namespace + ".json");
+    private static Path itemDefinitionPath(ResourceLocation itemId, String category) {
+        Path relative = Path.of("src/main/resources/data/lynhansmp_rpg/rpg/items/"
+                + itemId.getNamespace() + "/" + category + "/" + itemId.getPath() + ".json");
         Path dir = Path.of("").toAbsolutePath();
         for (int i = 0; i < 4 && dir != null; i++, dir = dir.getParent()) {
-            Path sourceRoot = dir.resolve("src/main/resources");
-            if (Files.isDirectory(sourceRoot)) return dir.resolve(relative);
+            if (Files.isDirectory(dir.resolve("src/main/resources"))) return dir.resolve(relative);
         }
         return null;
     }

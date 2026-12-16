@@ -1,0 +1,16 @@
+{
+  "item": "irons_spellbooks:infernal_sorcerer_chestplate",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    },
+    "passive": [
+      "&7Stacks &6Immolation &7to target when dealing &6Fire Spell Damage&7. At&6 3 &7stacks will cause an explosion that deals damage and spreads &6Immolation&7."
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 package com.lynhansmp.rpg.data;
 
-import com.lynhansmp.rpg.network.TooltipSyncPayload;
+import com.lynhansmp.rpg.network.RpgDataSyncPayload;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -9,7 +9,7 @@ public final class RpgDataSync {
     private RpgDataSync() {}
 
     public static void onDatapackSync(OnDatapackSyncEvent event) {
-        TooltipSyncPayload payload = RpgDataReloadListener.currentPayload();
+        RpgDataSyncPayload payload = RpgDataReloadListener.currentPayload();
         event.getRelevantPlayers().forEach(player -> PacketDistributor.sendToPlayer(player, payload));
     }
 }

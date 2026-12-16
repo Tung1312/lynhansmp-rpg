@@ -18,48 +18,48 @@ mới chỉ nằm trong roadmap.
 
 ## 1. Mod gốc: LynhanSMP RPG (`lynhansmp_rpg`)
 
-### 1.1 Hệ thống tooltip data-driven phía client
+### 1.1 Hệ thống item definition & tooltip data-driven phía server
 
-- **Nạp dữ liệu**: `TooltipDataReloadListener` đọc toàn bộ JSON trong
-  `assets/lynhansmp_rpg/lynhansmp_rpg/tooltips/` mỗi lần client reload tài nguyên;
-  `TooltipManager` parse, sắp xếp theo `priority` giảm dần và tìm bản ghi khớp đầu tiên theo item id hoặc `#tag`.
-- **Số lượng dữ liệu**: 107 file tooltip JSON cho spellbook, vũ khí, giáp, ring/necklace và scroll của Iron's Spellbooks.
-- **Schema JSON hiện tại** (`TooltipParser`):
-  - `items` (bắt buộc): danh sách item id hoặc tag `#namespace:path`.
-  - `priority` (mặc định `0`), `replace` (mặc định `true`), `auto_stats` (mặc định `false`).
-  - `type`: badge loại item (`spellbook`, `weapon`, `armor`, `ring`, `necklace`, `scroll`, ...).
-  - `accent`: màu nhấn dạng hex.
-  - `style`: id style Obscure `lynhansmp_rpg:<theme>_<rarity>` hoặc object style.
-  - `width`: tùy chọn override chiều rộng (mặc định bỏ trống để tự co giãn).
-  - `passive`: chuỗi/mảng/component/object `{name, description}`, hỗ trợ legacy color code `§`/`&`.
-  - `skills`, `passives`, `lore`: giữ để tương thích dữ liệu cũ; lore vẫn parse nhưng tạm ẩn khỏi render.
-- **Override nội dung**: `TooltipOverrideHandler` nhận `ItemTooltipEvent`, giữ tên item và xóa các text gốc sau tên
-  khi `replace=true`; `TooltipGatherHandler` loại bỏ các phần text gốc còn sót trong `RenderTooltipEvent.GatherComponents`.
-- **Body tùy chỉnh**: `LynhanTooltipBody` (payload) và `ClientLynhanTooltipBody` (render) thay thế phần thân tooltip:
-  - Tự động tính chiều rộng từ nội dung, có giới hạn mềm `guiScaledWidth / 3` hoặc bằng `width` khai báo trong JSON.
-  - Layout hai pass: đo nội dung không gồm `passive` trước, sau đó render `passive` wrap theo đúng chiều rộng đã tính;
-    `passive` không làm tăng chiều rộng tooltip.
-  - Hỗ trợ wrap text nhiều dòng, căn phải giá trị stats theo content width thực tế mà Obscure Tooltips cung cấp.
-- **Bố cục thân tooltip**:
-  - `auto_stats` (nếu bật) → `abilityLines` → stats hai cột (nhãn căn trái, giá trị căn phải)
-  - `passive` với bullet `✦` màu accent
-  - dòng enchantment một dòng, phân tách bằng dấu phẩy, màu xanh (`ChatFormatting.BLUE`)
-  - separator và vùng spell/imbued/ability; mỗi spellbook grid/imbued có separator riêng.
-  - `Can be Imbued (x/y)` căn giữa phía trên danh sách spell imbued.
-- **Stats sống**: `ItemStatsReader` đọc `stack.getAttributeModifiers()` thay vì khai báo cứng trong JSON:
-  - Attack Damage và Attack Speed là chỉ số flat, cộng từ base mặc định (Attack Damage 1.0) với modifiers, hiển thị số không dấu và màu xanh.
-  - Thuộc tính khác hiển thị `+`/`-` màu xanh/đỏ; operation không phải `ADD_VALUE` quy đổi phần trăm.
-- **Enchantment**: đọc `stack.getEnchantments().addToTooltip(...)`, gộp thành một dòng cách nhau bởi dấu phẩy màu xanh.
-- **Legacy color code**: parser chuyển `§` và `&` thành style Minecraft khi đọc text primitive.
-- **Debug tooltip**: `TooltipDebug.showVanilla()` kiểm tra `Screen.hasAltDown()`; giữ `Alt` để hiển thị nguyên tooltip gốc,
-  bỏ qua override, style, badge của mod.
+- **Nạp dữ liệu**: `RpgDataReloadListener` phía server đọc `data/<namespace>/rpg/items/` và
+  `data/<namespace>/rpg/rarity_definitions/` mỗi lần datapack reload; snapshot raw JSON được gửi cho client qua
+  `RpgDataSyncPayload` khi join/`/reload`.
+- **Một file definition cho mỗi item**: `data/lynhansmp_rpg/rpg/items/<mod_id>/<category>/<item_path>.json` khai báo
+  `item`, `rarity`, và block `tooltip` (nếu có); `<category>` là `tooltip.type` (`armor`, `weapon`, `spellbook`, `ring`, `necklace`, `scroll`, fallback `item`). `ItemDefinitionManager` parse, nạp default rarity vào
+  `RarityDefaults` và tooltip override vào `TooltipManager` (sắp xếp `priority` giảm dần, khớp theo item id).
+- **Số lượng dữ liệu**: 107 item definition JSON tại `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json` cho
+  spellbook, vũ khí, giáp, ring/necklace và scroll của Iron's Spellbooks.
+- **Schema item definition hiện tại** (`ItemDefinitionParser`):
+  - `item` (bắt buộc): id item duy nhất (ví dụ `irons_spellbooks:hellrazor`).
+  - `rarity`: default rarity (`common`…`unique`); `null`/bỏ trống nếu rarity động. Scroll khai báo `common`
+    làm fallback nhưng `TooltipRarity` ưu tiên rarity của spell bên trong.
+  - `tooltip` (tùy chọn):
+    - `type`: badge type (`spellbook`, `weapon`, `armor`, `ring`, `necklace`, `scroll`, ...).
+    - `priority` (mặc định `0`), `replace_vanilla` (mặc định `true`).
+    - `lore`: mảng string/component, render dạng text sau stats/passive.
+    - `passive`: mảng string/component, render bullet `✦` màu accent.
+    - `stats`: `mode` (`auto` mặc định / `manual` / `auto_and_manual`), `attribute_tooltips` (mặc định `false`),
+      `manual` là mảng stat thủ công `{ label, value, format: number|percent|flat, color? }`.
+  - Không còn `style`, `accent`, `items` array, `auto_stats`, `skills`, `passives` trong item file.
+  - Hỗ trợ legacy color code `§`/`&` cho text primitive.
+- **Override nội dung**: `TooltipOverrideHandler` giữ tên item và xóa các text gốc sau tên khi `replace_vanilla=true`;
+  `TooltipGatherHandler` gom stats auto/manual, spell, imbue, enchantment, lore/passive thành body.
+- **Body tùy chỉnh**: `LynhanTooltipBody` (payload) và `ClientLynhanTooltipBody` (render) tự co giãn:
+  - Layout single-pass, tự co giãn theo nội dung thực tế; cả passive và lore đều tham gia tính width (tối đa 1/3 chiều rộng cửa sổ GUI).
+  - Thứ tự: attribute tooltips (nếu bật) → stats hai cột → passive bullet `✦` → lore → enchantment → separator/spells.
+  - Hỗ trợ wrap text nhiều dòng, căn phải giá trị stats theo content width thực tế Obscure cung cấp.
+- **Stats**:
+  - `auto`: `ItemStatsReader` đọc attribute modifiers + `IronsSpellbooksCompat` thêm Curio/Spell Slots/ring/necklace stats.
+  - `manual`: chỉ dùng danh sách `stats.manual` (dùng khi auto stats của item không hợp lệ).
+  - `auto_and_manual`: auto cộng thêm manual.
+  - Attack Damage/Speed là flat; các stat khác hiển thị `+`/`-` màu xanh/đỏ; `format=percent` thêm `%`.
+- **Debug tooltip**: `TooltipDebug.showVanilla()` kiểm tra `Alt`; giữ `Alt` để hiện nguyên tooltip gốc, bỏ qua override/style/badge.
 
 ### 1.2 Rarity, dữ liệu mặc định và badge
 
 - **DataComponent**: `ModDataComponents.RARITY` (`lynhansmp_rpg:rarity`, kiểu `String`) gắn rarity theo từng `ItemStack`,
   cho phép modifier/nâng cấp sau này thay đổi rarity trên từng instance.
-- **Default rarity**: `DefaultRarities` đọc `assets/lynhansmp_rpg/lynhansmp_rpg/rarities.json` (106 mục hiện tại)
-  và gắn default component qua `ModifyDefaultComponentsEvent`.
+- **Default rarity**: lấy từ field `rarity` trong 107 item definitions đã sync; `RarityDefaults.effectiveRarity(stack)`
+  ưu tiên DataComponent override trên stack, fallback default item definition. Không còn gắn default component lúc startup.
 - **Badge renderer**: `TagBadgeRenderer` vẽ badge type từ `TooltipData.type` và badge rarity từ component thực tế của stack;
   cache width PNG đã đọc, bỏ qua kèm cảnh báo nếu thiếu file.
 - **Tài nguyên badge** (`assets/lynhansmp_rpg/texture/tags/`):
@@ -67,6 +67,9 @@ mới chỉ nằm trong roadmap.
   - `type/`: accessory, armor, cosmetic, firearm, item, necklace, other, ring, scroll, spellbook, tool, utility, weapon.
   - `school/`: fire, ice, lightning, holy, blood, ender, evocation, nature, eldritch.
 - **Màu rarity**: palette Mythic/Unique đã được hoán đổi theo yêu cầu; badge type dùng palette xám đồng nhất.
+- **Rarity definitions**: `data/lynhansmp_rpg/rpg/rarity_definitions/<rarity>.json` chứa `accent`, `progression`,
+  `style_theme`; tiến trình `common` 0 → `mythic` 5, `unique` null ngoài tiến trình; accent tooltip, theme và viền panel lấy theo rarity này
+  (`wimpy`, `nature`, `diamond`, `arcane`, `legendary`, `blood`, `void`).
 
 ### 1.3 Tiện ích và điều khiển
 
@@ -127,8 +130,8 @@ mới chỉ nằm trong roadmap.
   - Icon spell chuyển sang grayscale thực sự qua `GrayscaleSpellIcons` (cache `DynamicTexture` dựng từ `NativeImage`);
     vẽ đè `texture/tooltips/qmark.png` 16×16 lên icon; vẫn giữ khung icon.
   - Hàng spell imbued/scroll có thêm padding 4px bên dưới icon.
-  - Toàn bộ tooltip dùng style `lynhansmp_rpg:locked` (panel xám + duy nhất hiệu ứng `locked_shimmer` màu xám).
-- Khi spell đã học: hiển thị tên, school badge, stats, mô tả (nếu F9 bật) và style theme/rarity bình thường.
+- Chỉ phần hiển thị của spell đó bị khóa; style tooltip của item chứa spell vẫn theo rarity/school bình thường
+  (spellbook/imbued weapon không bị đổi sang style `locked`).
 
 ---
 
@@ -159,7 +162,7 @@ mới chỉ nằm trong roadmap.
 ### 3.4 Hành vi tooltip mới cho spell chưa học
 
 - Thay vì scramble, tooltip của mod tự ẩn/làm mờ như mô tả tại mục 2.4: gray name, icon grayscale + qmark, ẩn stats/school/description,
-  padding dưới icon và style `locked` chỉ có gray shimmer.
+  padding dưới icon; style tooltip của item giữ theo rarity/school.
 
 ---
 
@@ -186,7 +189,7 @@ mới chỉ nằm trong roadmap.
 - Tài nguyên sinh sẵn: 119 style theme×rarity, 119 panel riêng theo theme×rarity, bộ effect tương ứng
   (shimmer, shimmer_soft, ray_glow, inward_particle, motes, orbit) cho từng theme, thêm style `locked` + `locked_panel` + `locked_shimmer`.
 - Style của item được suy ra động từ rarity thực tế trên stack (fallback suffix trong style id); scroll lấy theme theo school
-  và rarity theo spell bên trong; item có spell chưa học dùng style `locked`.
+  và rarity theo spell bên trong; spell chưa học chỉ ảnh hưởng phần hiển thị của spell đó, không đổi style item.
 - Phân tầng hiệu ứng hiện tại:
   - common: không hiệu ứng
   - uncommon: `shimmer_soft`
@@ -195,7 +198,7 @@ mới chỉ nằm trong roadmap.
   - legendary: `shimmer` + `motes` + `orbit` + `ray_glow`
   - mythic/unique: thêm `inward_particle`
 - Icon động: `burst` (epic), `spin` (legendary/mythic/unique).
-- Style `locked`: chỉ có `locked_shimmer` màu xám và panel xám `locked_panel`.
+- Style `locked`: chỉ có `locked_shimmer` màu xám và panel xám `locked_panel` (asset cũ, hiện không tự động áp cho item).
 
 ### 4.3 Hiệu ứng tùy chỉnh của mod
 
@@ -221,8 +224,8 @@ mới chỉ nằm trong roadmap.
 - Gán rarity: nút `<`/`>` xoay vòng `common`, `uncommon`, `rare`, `epic`, `legendary`, `mythic`, `unique`.
 - `Apply to Held`: ghi trực tiếp `ModDataComponents.RARITY` lên stack đang cầm.
 - `Copy Rarity Entry`: copy đúng dòng `"itemId": "rarity"` (không kèm `{}`) vào clipboard.
-- `Write to File`: tìm file `src/main/resources/assets/lynhansmp_rpg/lynhansmp_rpg/rarities.json` trong thư mục
-  hiện tại hoặc tối đa 3 cấp cha, cập nhật/thêm entry và ghi lại JSON indent 2 space + newline; hiển thị trạng thái thành công/lỗi.
+- `Write to File`: tìm/thêm file `src/main/resources/data/lynhansmp_rpg/rpg/items/<namespace>/<category>/<item_path>.json`
+  trong thư mục repo, cập nhật field `rarity` (tạo file tối thiểu nếu chưa có) và ghi lại JSON indent 2 space; hiển thị trạng thái.
 - UI chỉ phục vụ debug/gắn rarity, không còn phần preview, width, type/accent hay copy tooltip JSON.
 
 ---

@@ -7,7 +7,7 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import org.jetbrains.annotations.Nullable;
 
-/** Client-side body payload: stats plus spells/skills/passives, rendered with our layout. */
+/** Client-side body payload: stats, lore, passive lines, spells and enchantment line. */
 public record LynhanTooltipBody(
         TooltipData data,
         List<TooltipData.Stat> stats,
@@ -18,7 +18,6 @@ public record LynhanTooltipBody(
         List<Component> imbueLines,
         TextColor accent,
         @Nullable Component enchantmentLine) implements TooltipComponent {
-
     public boolean isEmpty() {
         return stats.isEmpty()
                 && autoStats.isEmpty()
@@ -26,8 +25,7 @@ public record LynhanTooltipBody(
                 && abilityLines.isEmpty()
                 && imbueLines.isEmpty()
                 && enchantmentLine == null
-                && data.skills().isEmpty()
-                && data.passives().isEmpty()
+                && data.lore().isEmpty()
                 && data.passive().isEmpty();
     }
 }

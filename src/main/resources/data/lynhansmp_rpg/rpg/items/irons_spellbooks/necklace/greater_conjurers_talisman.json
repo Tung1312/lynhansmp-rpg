@@ -1,0 +1,16 @@
+{
+  "item": "irons_spellbooks:greater_conjurers_talisman",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "necklace",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    },
+    "passive": [
+      "&7Summon spell that time-out do not go on cooldown."
+    ]
+  }
+}

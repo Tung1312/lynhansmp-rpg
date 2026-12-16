@@ -5,7 +5,7 @@ import com.lynhansmp.rpg.compat.ObscureTooltipEffects;
 import com.lynhansmp.rpg.data.ModDataComponents;
 import com.lynhansmp.rpg.data.RpgDataReloadListener;
 import com.lynhansmp.rpg.data.RpgDataSync;
-import com.lynhansmp.rpg.network.TooltipSyncPayload;
+import com.lynhansmp.rpg.network.RpgDataSyncPayload;
 import com.mojang.logging.LogUtils;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -34,8 +34,8 @@ public final class LynhanSmpRpg {
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(TooltipSyncPayload.TYPE, TooltipSyncPayload.STREAM_CODEC,
-                TooltipSyncPayload::handle);
+        event.registrar("1").playToClient(RpgDataSyncPayload.TYPE, RpgDataSyncPayload.STREAM_CODEC,
+                RpgDataSyncPayload::handle);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

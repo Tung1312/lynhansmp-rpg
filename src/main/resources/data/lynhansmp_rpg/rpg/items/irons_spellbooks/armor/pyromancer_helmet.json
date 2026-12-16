@@ -1,0 +1,13 @@
+{
+  "item": "irons_spellbooks:pyromancer_helmet",
+  "rarity": "rare",
+  "tooltip": {
+    "type": "armor",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

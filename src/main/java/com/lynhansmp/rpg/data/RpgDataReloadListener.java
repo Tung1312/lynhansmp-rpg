@@ -2,10 +2,9 @@ package com.lynhansmp.rpg.data;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
 import com.lynhansmp.rpg.LynhanSmpRpg;
-import com.lynhansmp.rpg.network.TooltipSyncPayload;
-import com.lynhansmp.rpg.tooltip.TooltipParser;
+import com.lynhansmp.rpg.network.RpgDataSyncPayload;
+import com.lynhansmp.rpg.tooltip.ItemDefinitionManager;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -17,21 +16,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-/** Server datapack loader for rpg/tooltips and rpg/rarities JSON directories. */
+/** Server datapack loader for rpg/items and rpg/rarity_definitions JSON directories. */
 public final class RpgDataReloadListener extends SimplePreparableReloadListener<RpgDataReloadListener.Snapshot> {
-    public static final String TOOLTIP_DIRECTORY = "rpg/tooltips";
-    public static final String RARITY_DIRECTORY = "rpg/rarities";
+    public static final String ITEM_DIRECTORY = "rpg/items";
     public static final String RARITY_DEFINITION_DIRECTORY = "rpg/rarity_definitions";
     private static final Gson GSON = new Gson();
-    private static final Logger LOGGER = LoggerFactory.getLogger("lynhansmp_rpg/datapack");
-    private static volatile TooltipSyncPayload currentPayload =
-            new TooltipSyncPayload(Map.of(), Map.of(), Map.of());
+    private static volatile RpgDataSyncPayload currentPayload =
+            new RpgDataSyncPayload(Map.of(), Map.of());
 
     private RpgDataReloadListener() {}
 
@@ -39,29 +33,25 @@ public final class RpgDataReloadListener extends SimplePreparableReloadListener<
         event.addListener(new RpgDataReloadListener());
     }
 
-    public static TooltipSyncPayload currentPayload() {
+    public static RpgDataSyncPayload currentPayload() {
         return currentPayload;
     }
 
     @Override
     protected Snapshot prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
-        Map<ResourceLocation, JsonElement> tooltips = new HashMap<>();
-        SimpleJsonResourceReloadListener.scanDirectory(resourceManager, TOOLTIP_DIRECTORY, GSON, tooltips);
-        Map<ResourceLocation, JsonElement> rarities = new HashMap<>();
-        SimpleJsonResourceReloadListener.scanDirectory(resourceManager, RARITY_DIRECTORY, GSON, rarities);
+        Map<ResourceLocation, JsonElement> items = new HashMap<>();
+        SimpleJsonResourceReloadListener.scanDirectory(resourceManager, ITEM_DIRECTORY, GSON, items);
         Map<ResourceLocation, JsonElement> rarityDefinitions = new HashMap<>();
         SimpleJsonResourceReloadListener.scanDirectory(resourceManager, RARITY_DEFINITION_DIRECTORY, GSON, rarityDefinitions);
-        return new Snapshot(toRawMap(tooltips), toRawMap(rarities), toRawMap(rarityDefinitions));
+        return new Snapshot(toRawMap(items), toRawMap(rarityDefinitions));
     }
 
     @Override
     protected void apply(Snapshot snapshot, ResourceManager resourceManager, ProfilerFiller profiler) {
-        validateTooltips(snapshot.tooltips());
-        RarityDefaults.applySynced(snapshot.rarities(), snapshot.rarityDefinitions());
-        currentPayload = new TooltipSyncPayload(snapshot.tooltips(), snapshot.rarities(),
-                snapshot.rarityDefinitions());
-        LynhanSmpRpg.LOG.info("Loaded {} tooltip file(s), {} rarity file(s), {} rarity definition file(s) from server datapack",
-                snapshot.tooltips().size(), snapshot.rarities().size(), snapshot.rarityDefinitions().size());
+        ItemDefinitionManager.applySynced(snapshot.itemDefinitions(), snapshot.rarityDefinitions());
+        currentPayload = new RpgDataSyncPayload(snapshot.itemDefinitions(), snapshot.rarityDefinitions());
+        LynhanSmpRpg.LOG.info("Loaded {} item definition file(s) and {} rarity definition file(s) from server datapack",
+                snapshot.itemDefinitions().size(), snapshot.rarityDefinitions().size());
     }
 
     private static Map<String, String> toRawMap(Map<ResourceLocation, JsonElement> files) {
@@ -74,17 +64,5 @@ public final class RpgDataReloadListener extends SimplePreparableReloadListener<
         return Collections.unmodifiableMap(result);
     }
 
-    private static void validateTooltips(Map<String, String> files) {
-        for (Map.Entry<String, String> entry : files.entrySet()) {
-            try {
-                JsonElement root = JsonParser.parseString(entry.getValue());
-                TooltipParser.parse(GsonHelper.convertToJsonObject(root, entry.getKey()));
-            } catch (RuntimeException e) {
-                LOGGER.error("Skipping invalid tooltip data '{}': {}", entry.getKey(), e.getMessage());
-            }
-        }
-    }
-
-    public record Snapshot(Map<String, String> tooltips, Map<String, String> rarities,
-                           Map<String, String> rarityDefinitions) {}
+    public record Snapshot(Map<String, String> itemDefinitions, Map<String, String> rarityDefinitions) {}
 }

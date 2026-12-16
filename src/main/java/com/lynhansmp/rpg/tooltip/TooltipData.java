@@ -1,54 +1,35 @@
 package com.lynhansmp.rpg.tooltip;
 
-import com.google.gson.JsonElement;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-/** One data-driven tooltip override, synced from server datapack rpg/tooltips JSON files. */
+/** Display section of a synced item definition. */
 public record TooltipData(
+        ResourceLocation item,
         int priority,
-        List<Target> targets,
-        Options options,
+        boolean replaceVanilla,
         List<Component> lore,
-        List<Ability> skills,
-        List<Ability> passives,
-        @Nullable String type,
         List<Component> passive,
-        int width,
-        @Nullable JsonElement style) {
+        @Nullable String type,
+        StatsConfig stats) {
     public boolean matches(ItemStack stack) {
-        for (Target target : targets) {
-            if (target.matches(stack)) return true;
-        }
-        return false;
+        return item.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
-    public record Target(ResourceLocation id, @Nullable TagKey<Item> tag) {
-        static Target parse(String value) {
-            if (value.startsWith("#")) {
-                ResourceLocation id = ResourceLocation.parse(value.substring(1));
-                return new Target(id, TagKey.create(Registries.ITEM, id));
-            }
-            return new Target(ResourceLocation.parse(value), null);
-        }
-
-        public boolean matches(ItemStack stack) {
-            return tag != null ? stack.is(tag) : id.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        }
+    public enum StatsMode {
+        AUTO,
+        MANUAL,
+        AUTO_AND_MANUAL
     }
 
-    public record Options(boolean replace, boolean autoStats) {}
+    public record StatsConfig(StatsMode mode, boolean attributeTooltips, List<Stat> manual) {}
 
     public record Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat) {
         public Stat(Component label, double value, boolean percent, @Nullable TextColor color) {
@@ -60,7 +41,7 @@ public record TooltipData(
         }
 
         public Component valueComponent() {
-            String text = TooltipParser.format(value) + (percent ? "%" : "");
+            String text = format(value) + (percent ? "%" : "");
             if (flat) {
                 return Component.literal(text).withStyle(Style.EMPTY.withColor(
                         color != null ? color : TextColor.fromLegacyFormat(ChatFormatting.GREEN)));
@@ -71,17 +52,11 @@ public record TooltipData(
         }
     }
 
-    public record Ability(Component name, List<Component> description, @Nullable Component meta) {
-        public List<Component> toComponents(TextColor accent) {
-            List<Component> out = new ArrayList<>();
-            out.add(Component.literal("» ").withStyle(ChatFormatting.DARK_GRAY).append(name.copy().withStyle(Style.EMPTY.withColor(accent))));
-            for (Component line : description) {
-                out.add(Component.literal("  ").append(line.getStyle().getColor() == null ? line.copy().withStyle(ChatFormatting.GRAY) : line));
-            }
-            if (meta != null) {
-                out.add(Component.literal("  ").append(meta.copy().withStyle(ChatFormatting.DARK_GRAY)));
-            }
-            return out;
+    private static String format(double value) {
+        if (value == Math.rint(value) && Math.abs(value) < 1.0E15) {
+            return Long.toString((long) value);
         }
+        String text = String.format(java.util.Locale.ROOT, "%.2f", value);
+        return text.endsWith("0") ? text.substring(0, text.length() - 1) : text;
     }
 }

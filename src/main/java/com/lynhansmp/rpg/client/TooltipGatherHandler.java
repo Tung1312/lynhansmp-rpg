@@ -46,7 +46,7 @@ public final class TooltipGatherHandler {
 
         ObscureTooltipCenter.setContentWidth(0);
 
-        if (data.options().replace()) {
+        if (data.replaceVanilla()) {
             var iterator = event.getTooltipElements().iterator();
             boolean titleKept = false;
             while (iterator.hasNext()) {
@@ -60,7 +60,7 @@ public final class TooltipGatherHandler {
             }
         }
 
-        List<SpellEntry> spells = collectSpells(stack, data);
+        List<SpellEntry> spells = collectSpells(stack);
         int selectedSpell = -1;
         if (!"spellbook".equals(data.type()) || spells.isEmpty()) {
             SpellTooltipState.clear();
@@ -74,7 +74,7 @@ public final class TooltipGatherHandler {
         }
     }
 
-    static List<SpellEntry> collectSpells(ItemStack stack, TooltipData data) {
+    static List<SpellEntry> collectSpells(ItemStack stack) {
         if (ModList.get().isLoaded("irons_spellbooks")) {
             return IronsSpellbooksCompat.collectSpells(stack, Minecraft.getInstance().player);
         }
@@ -82,8 +82,12 @@ public final class TooltipGatherHandler {
     }
 
     static LynhanTooltipBody buildBody(ItemStack stack, TooltipData data, List<SpellEntry> spells, int selectedSpell) {
+        TooltipData.StatsConfig statsConfig = data.stats();
+        boolean useLiveStats = statsConfig.mode() != TooltipData.StatsMode.MANUAL;
+        boolean useManualStats = statsConfig.mode() != TooltipData.StatsMode.AUTO;
+
         List<Component> autoStats = List.of();
-        if (data.options().autoStats()) {
+        if (statsConfig.attributeTooltips()) {
             List<Component> lines = new ArrayList<>();
             Minecraft mc = Minecraft.getInstance();
             Player player = mc.player;
@@ -92,17 +96,25 @@ public final class TooltipGatherHandler {
             autoStats = List.copyOf(lines);
         }
 
-        List<TooltipData.Stat> stats = new ArrayList<>(ItemStatsReader.read(stack));
+        List<TooltipData.Stat> stats = new ArrayList<>();
+        if (useLiveStats) {
+            stats.addAll(ItemStatsReader.read(stack));
+        }
         List<Component> abilityLines = new ArrayList<>();
         List<Component> imbueLines = List.of();
         if (ModList.get().isLoaded("irons_spellbooks")) {
             imbueLines = IronsSpellbooksCompat.collectImbueLine(stack);
-            String type = data.type();
-            if ("spellbook".equals(type)) {
-                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, "spellbook"));
-            } else if ("ring".equals(type) || "necklace".equals(type)) {
-                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, type));
+            if (useLiveStats) {
+                String type = data.type();
+                if ("spellbook".equals(type)) {
+                    stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, "spellbook"));
+                } else if ("ring".equals(type) || "necklace".equals(type)) {
+                    stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, type));
+                }
             }
+        }
+        if (useManualStats) {
+            stats.addAll(statsConfig.manual());
         }
         TextColor accent = TooltipRarity.accent(stack);
         return new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, List.copyOf(abilityLines),

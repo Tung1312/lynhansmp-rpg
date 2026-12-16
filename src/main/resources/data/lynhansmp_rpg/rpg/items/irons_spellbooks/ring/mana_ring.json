@@ -1,0 +1,13 @@
+{
+  "item": "irons_spellbooks:mana_ring",
+  "rarity": "rare",
+  "tooltip": {
+    "type": "ring",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}
