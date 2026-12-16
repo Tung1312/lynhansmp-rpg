@@ -11,6 +11,7 @@ Khi có thay đổi lớn, cập nhật tài liệu trước hoặc cùng lúc v
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Kiến trúc hiện tại và thiết kế server-authoritative cho item data |
 | [ROADMAP.md](ROADMAP.md) | Milestone, trạng thái, task đang làm và backlog |
 | [WORKLOG.md](WORKLOG.md) | Nhật ký công việc đã hoàn thành |
+| [FEATURES.md](FEATURES.md) | Đặc tả toàn bộ tính năng đã thêm, phân nhóm theo mod mục tiêu |
 
 ## Quy ước
 

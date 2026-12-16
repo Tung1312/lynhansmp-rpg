@@ -6,6 +6,7 @@
   "plugin": "com.lynhansmp.rpg.mixin.ObscureMixinPlugin",
   "mixins": [
     "ImbuedSpellMixin",
+    "ScrollNameMixin",
     "UnravelingSpellsMixin"
   ],
   "client": [

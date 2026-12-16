@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
@@ -39,6 +40,13 @@ public final class ObscureTooltipsCompat {
     public static TooltipStyle styleFor(ItemStack stack) {
         TooltipData data = TooltipManager.find(stack);
         if (data == null || data.style() == null) return null;
+        if (ModList.get().isLoaded("irons_spellbooks")
+                && IronsSpellbooksCompat.hasUnlearnedSpell(stack, Minecraft.getInstance().player)) {
+            TooltipStyle locked = TooltipStyle.CODEC
+                    .parse(JsonOps.INSTANCE, new JsonPrimitive(LynhanSmpRpg.MOD_ID + ":locked"))
+                    .result().orElse(null);
+            if (locked != null) return locked;
+        }
         JsonElement configured = data.style();
         JsonElement effective = configured;
         if (configured.isJsonPrimitive()) {

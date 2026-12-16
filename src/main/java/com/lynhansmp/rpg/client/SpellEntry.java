@@ -11,6 +11,7 @@ public record SpellEntry(
         Component title,
         @Nullable Component description,
         List<Stat> stats,
-        @Nullable String school) {
+        @Nullable String school,
+        boolean unlearned) {
     public record Stat(Component label, @Nullable Component value) {}
 }

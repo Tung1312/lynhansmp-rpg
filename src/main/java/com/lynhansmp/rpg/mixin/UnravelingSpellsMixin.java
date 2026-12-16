@@ -32,4 +32,11 @@ public abstract class UnravelingSpellsMixin {
             cir.setReturnValue(true);
         }
     }
+
+    /** Removes Unraveling Spells' name scrambling/obfuscation for all spells and scrolls. */
+    @Inject(method = "shouldObfuscate", at = @At("HEAD"), cancellable = true, remap = false)
+    private static void lynhansmp$disableNameScrambling(AbstractSpell spell, Player player,
+                                                         CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(false);
+    }
 }
