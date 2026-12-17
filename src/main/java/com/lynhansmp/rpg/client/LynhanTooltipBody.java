@@ -17,6 +17,7 @@ public record LynhanTooltipBody(
         List<SpellEntry> spells,
         int selectedSpell,
         List<Component> abilityLines,
+        List<Component> orbTooltipLines,
         List<Component> imbueLines,
         TextColor accent,
         @Nullable Component enchantmentLine) implements TooltipComponent {
@@ -26,6 +27,7 @@ public record LynhanTooltipBody(
                 && slotLines.isEmpty()
                 && spells.isEmpty()
                 && abilityLines.isEmpty()
+                && orbTooltipLines.isEmpty()
                 && imbueLines.isEmpty()
                 && enchantmentLine == null
                 && data.lore().isEmpty()

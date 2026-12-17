@@ -4,6 +4,7 @@ import com.lynhansmp.rpg.client.SpellEntry;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import io.redspace.ironsspellbooks.api.item.IScroll;
 import io.redspace.ironsspellbooks.api.item.ISpellbook;
+import io.redspace.ironsspellbooks.api.item.UpgradeData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -12,15 +13,26 @@ import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
 import io.redspace.ironsspellbooks.api.spells.SpellData;
 import io.redspace.ironsspellbooks.api.spells.SpellSlot;
+import io.redspace.ironsspellbooks.item.armor.UpgradeOrbType;
 import io.redspace.ironsspellbooks.item.SpellBook;
 import io.redspace.ironsspellbooks.item.UniqueSpellBook;
 import io.redspace.ironsspellbooks.api.util.Utils;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.resources.ResourceKey;
+import io.redspace.ironsspellbooks.registries.UpgradeOrbTypeRegistry;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.ironsspellbooks.item.UpgradeOrbItem;
+import io.redspace.ironsspellbooks.util.UpgradeUtils;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.Holder;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -194,8 +206,13 @@ public final class IronsSpellbooksCompat {
             slots = book.getMaxSpellSlots();
         }
         if (slots > 0) {
+            int baseRaw = stack.getItem() instanceof SpellBook book ? book.getMaxSpellSlots() : slots;
+            if (baseRaw < 0) baseRaw = 0;
+            if (baseRaw > slots) baseRaw = slots;
+            int slotUpgrade = slots - baseRaw;
             stats.add(new TooltipData.Stat(Component.literal("Spell Slots"), slots, false,
-                    TextColor.fromLegacyFormat(ChatFormatting.YELLOW), true));
+                    TextColor.fromLegacyFormat(ChatFormatting.YELLOW), true,
+                    new TooltipData.Breakdown(baseRaw, 0, slotUpgrade)));
         }
         return List.copyOf(stats);
     }
@@ -218,5 +235,48 @@ public final class IronsSpellbooksCompat {
         if (data == null || data == SpellData.EMPTY) return false;
         AbstractSpell spell = data.getSpell();
         return spell != null && spell != SpellRegistry.none();
+    }
+
+    public record UpgradeBonus(Holder<Attribute> attribute, double amount,
+                               AttributeModifier.Operation operation) {}
+
+    @Nullable
+    public static String upgradedSlot(ItemStack stack) {
+        if (!UpgradeData.hasUpgradeData(stack)) return null;
+        String slot = UpgradeData.getUpgradeData(stack).getUpgradedSlot();
+        return slot == null || slot.isBlank() ? null : slot;
+    }
+
+    public static boolean isEquipmentUpgrade(ItemStack stack) {
+        String slot = upgradedSlot(stack);
+        return slot != null && UpgradeUtils.SLOTS_BY_NAME.containsKey(slot);
+    }
+
+    public static List<UpgradeBonus> collectUpgradeBonuses(ItemStack stack) {
+        if (!UpgradeData.hasUpgradeData(stack)) return List.of();
+        UpgradeData data = UpgradeData.getUpgradeData(stack);
+        List<UpgradeBonus> bonuses = new ArrayList<>();
+        for (Map.Entry<Holder<UpgradeOrbType>, Integer> entry : data.upgrades().entrySet()) {
+            Integer count = entry.getValue();
+            if (entry.getKey() == null || count == null || count <= 0) continue;
+            UpgradeOrbType type = entry.getKey().value();
+            bonuses.add(new UpgradeBonus(type.attribute(), type.amount() * count, type.operation()));
+        }
+        return List.copyOf(bonuses);
+    }
+
+    public static List<Component> collectUpgradeOrbLines(ItemStack stack, LocalPlayer player) {
+        if (player == null) return List.of();
+        ResourceKey<UpgradeOrbType> key = stack.get(ComponentRegistry.UPGRADE_ORB_TYPE);
+        if (key == null) return List.of();
+        UpgradeOrbType type = UpgradeOrbTypeRegistry.upgradeTypeRegistry(player.registryAccess()).get(key.location());
+        if (type == null) return List.of();
+        double amount = type.amount() * (type.operation() == AttributeModifier.Operation.ADD_VALUE ? 1.0 : 100.0);
+        Component statLine = Component.literal("").append(Component.translatable(
+                "attribute.modifier.plus." + type.operation().id(),
+                ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(amount),
+                Component.translatable(type.attribute().value().getDescriptionId()))
+                .withStyle(ChatFormatting.BLUE));
+        return List.of(Component.empty(), UpgradeOrbItem.TOOLTIP_HEADER, statLine);
     }
 }

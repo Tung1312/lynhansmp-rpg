@@ -115,16 +115,18 @@ public final class TooltipGatherHandler {
             slotLines.addAll(CuriosCompat.collectSlotLines(stack, Minecraft.getInstance().player));
         }
         List<Component> abilityLines = new ArrayList<>();
+        List<Component> orbTooltipLines = List.of();
         List<Component> imbueLines = List.of();
         if (ModList.get().isLoaded("irons_spellbooks")) {
             imbueLines = IronsSpellbooksCompat.collectImbueLine(stack);
+            orbTooltipLines = IronsSpellbooksCompat.collectUpgradeOrbLines(stack, Minecraft.getInstance().player);
         }
         if (useManualStats) {
             stats.addAll(statsConfig.manual());
         }
         TextColor accent = TooltipRarity.accent(stack);
         return new LynhanTooltipBody(data, stats, autoStats, List.copyOf(slotLines), spellbook, spells, selectedSpell,
-                List.copyOf(abilityLines), imbueLines, accent, enchantmentLine(stack));
+                List.copyOf(abilityLines), orbTooltipLines, imbueLines, accent, enchantmentLine(stack));
     }
 
     @Nullable

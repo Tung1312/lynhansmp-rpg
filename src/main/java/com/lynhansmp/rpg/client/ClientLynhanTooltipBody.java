@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
@@ -38,6 +39,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     private final LynhanTooltipBody body;
     private Layout layout;
     private Font layoutFont;
+    private boolean layoutShift;
 
     public ClientLynhanTooltipBody(LynhanTooltipBody body) {
         this.body = body;
@@ -158,13 +160,15 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     }
 
     private Layout layout(Font font) {
-        if (layout != null && layoutFont == font) return layout;
-        layout = buildLayout(font);
+        boolean shift = Screen.hasShiftDown();
+        if (layout != null && layoutFont == font && layoutShift == shift) return layout;
+        layout = buildLayout(font, shift);
         layoutFont = font;
+        layoutShift = shift;
         return layout;
     }
 
-    private Layout buildLayout(Font font) {
+    private Layout buildLayout(Font font, boolean shift) {
         Layout built = new Layout();
         TooltipData data = body.data();
         int maxWidth = maxContentWidth(data);
@@ -186,7 +190,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
         for (TooltipData.Stat stat : body.stats()) {
             Component label = stat.labelComponent();
-            FormattedCharSequence value = sequence(stat.valueComponent());
+            FormattedCharSequence value = sequence(stat.valueComponent(shift));
             int valueWidth = font.width(value);
             int availableLabel = Math.max(1, maxWidth - STAT_GAP - valueWidth);
             List<FormattedCharSequence> labels = font.width(sequence(label)) <= availableLabel
@@ -195,6 +199,13 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.addStat(labels, value, statRowWidth(font, labels, valueWidth, maxWidth));
         }
         if (!body.stats().isEmpty()) {
+            built.y += SECTION_PADDING;
+        }
+
+        if (!body.orbTooltipLines().isEmpty()) {
+            for (Component line : body.orbTooltipLines()) {
+                built.addText(font, line.copy(), 0, maxWidth);
+            }
             built.y += SECTION_PADDING;
         }
 
