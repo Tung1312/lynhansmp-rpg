@@ -19,6 +19,6 @@ public abstract class ManaBarOverlayMixin {
     @Inject(method = "getBarY", at = @At("RETURN"), cancellable = true, remap = false)
     private static void lynhansmp$lowerManaBar(ManaBarOverlay.Anchor anchor, int screenHeight, Gui gui,
                                                CallbackInfoReturnable<Integer> cir) {
-        cir.setReturnValue(cir.getReturnValue() + 2);
+        cir.setReturnValue(cir.getReturnValue() + 6);
     }
 }
