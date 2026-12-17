@@ -1,9 +1,7 @@
 package com.lynhansmp.rpg.compat;
 
-import com.lynhansmp.rpg.client.ItemStatsReader;
 import com.lynhansmp.rpg.client.SpellEntry;
 import com.lynhansmp.rpg.tooltip.TooltipData;
-import com.google.common.collect.Multimap;
 import io.redspace.ironsspellbooks.api.item.IScroll;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
@@ -19,20 +17,14 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
-import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /** Reads spells from any Iron's Spellbooks spellbook (including addons). Caller guards with ModList. */
 public final class IronsSpellbooksCompat {
@@ -180,10 +172,6 @@ public final class IronsSpellbooksCompat {
     }
 
     public static List<TooltipData.Stat> collectStats(ItemStack stack, LocalPlayer player) {
-        return collectStats(stack, player, "spellbook");
-    }
-
-    public static List<TooltipData.Stat> collectStats(ItemStack stack, LocalPlayer player, String slot) {
         List<TooltipData.Stat> stats = new ArrayList<>();
         int slots = -1;
         if (ISpellContainer.isSpellContainer(stack)) {
@@ -196,16 +184,6 @@ public final class IronsSpellbooksCompat {
         if (slots > 0) {
             stats.add(new TooltipData.Stat(Component.literal("Spell Slots"), slots, false,
                     TextColor.fromLegacyFormat(ChatFormatting.YELLOW), true));
-        }
-        if (stack.getItem() instanceof ICurioItem curio) {
-            SlotContext context = new SlotContext(slot, player, 0, false, true);
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "stats");
-            Multimap<Holder<Attribute>, AttributeModifier> modifiers = curio.getAttributeModifiers(context, id, stack);
-            for (Map.Entry<Holder<Attribute>, AttributeModifier> entry : modifiers.entries()) {
-                if (entry.getValue().amount() != 0) {
-                    stats.add(ItemStatsReader.stat(entry.getKey(), entry.getValue()));
-                }
-            }
         }
         return List.copyOf(stats);
     }

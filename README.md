@@ -1,8 +1,8 @@
 # LynhanSMP RPG (`lynhansmp_rpg`)
 
 Mod NeoForge 1.21.1 cung cấp lớp RPG data-driven và tooltip tùy chỉnh cho modpack LynhanSMP.
-Hiện tại mod tập trung vào tooltip/spellbook/equipment của Iron's Spellbooks, rarity theo từng item instance,
-style/hiệu ứng Obscure Tooltips và công cụ debug rarity trong game.
+Hiện tại mod tập trung vào tooltip/equipment của Iron's Spellbooks và L_Ender's Cataclysm, rarity theo từng item
+instance, style/hiệu ứng Obscure Tooltips và công cụ debug rarity trong game.
 
 - NeoForge `21.1.268`, Minecraft `1.21.1`, Java 21
 - ModDevGradle `2.0.150`, Gradle 9.8.2 (wrapper có sẵn)
@@ -21,7 +21,8 @@ Các jar mod đích đặt trong `libs/` (đã ignore, không commit) và đư�
 - Obscure Tooltips `4.2.5` + Fragmentum (optional dependency `obscure_tooltips`)
 - owo-lib `0.12.15.6-beta.1+1.21` (optional dependency `owo`, dùng cho UI debug rarity)
 - Iron's Spellbooks `1.21.1-3.16.4`, Iron's Lib, GeckoLib, Curios, Player Animator
-  (compat được bảo vệ bằng `ModList.isLoaded("irons_spellbooks")`)
+  (compat được bảo vệ bằng `ModList.isLoaded("irons_spellbooks")`, `ModList.isLoaded("curios")`)
+- L_Ender's Cataclysm `1.21.1-3.33` (chỉ cần cho dữ liệu/tooltip item Cataclysm, không inject Java)
 
 ## Lệnh
 
@@ -35,18 +36,26 @@ Gradle tự tải JDK 21 nếu máy chưa có (foojay resolver trong `settings.g
 
 ## Tính năng chính
 
-- Tooltip JSON client-side trong `assets/lynhansmp_rpg/lynhansmp_rpg/tooltips/*.json`:
-  override nội dung tooltip gốc, giữ tên item; hỗ trợ `replace`, `auto_stats`, `type`, `accent`,
-  `style`, `width`, `passive`, `skills`, `passives`, `lore` (parser vẫn đọc, render tạm ẩn).
-- `LynhanTooltipBody` / `ClientLynhanTooltipBody`: body tự co giãn, stats 2 cột (label trái, value phải),
-  passive bullet `✦`, dòng enchantment màu xanh, imbued/scroll spell icon bên trái + mô tả bên phải,
-  spellbook grid icon spell + Ctrl để chọn spell.
-- Rarity gắn theo DataComponent `lynhansmp_rpg:rarity` trên từng ItemStack; mặc định đọc từ
-  `assets/lynhansmp_rpg/lynhansmp_rpg/rarities.json` và được đăng ký qua `ModifyDefaultComponentsEvent`.
-- Stats đọc trực tiếp từ thuộc tính item/Curios của Iron's Spellbooks; Attack Damage/Speed là chỉ số flat màu xanh.
-- Tích hợp Obscure Tooltips: header name/separator/tag badges, style theo theme + rarity, hiệu ứng tùy chỉnh
+- **Item definition server datapack**: `data/lynhansmp_rpg/rpg/items/<mod_id>/<category>/<item>.json`
+  khai báo `item`, `enabled` (mặc định `true`), `rarity`, `tooltip`; category khớp `tooltip.type`
+  (`weapon`, `armor`, `shield`, `accessory`, `spellbook`, `ring`, `necklace`, `scroll`, ...).
+  Definition `enabled: false` vẫn được parse/validate nhưng chưa áp dụng rarity/tooltip.
+- **Rarity definitions**: `data/lynhansmp_rpg/rpg/rarity_definitions/<rarity>.json` chứa `accent`,
+  `progression`, `style_theme`; rarity trên từng stack ưu tiên DataComponent `lynhansmp_rpg:rarity`.
+- **Tooltip body** (`LynhanTooltipBody` / `ClientLynhanTooltipBody`): body tự co giãn, stats 2 cột
+  (label trái, value phải), passive bullet `✦`, lore, dòng enchantment màu xanh, imbued/scroll spell icon
+  bên trái + mô tả bên phải, spellbook grid icon spell + `Ctrl` để chọn spell.
+- **Stats**: `ItemStatsReader` đọc attribute modifiers của item (Attack Damage/Speed dạng flat màu xanh);
+  `CuriosCompat` đọc thêm `ICurioItem` attributes theo slot Curios (gồm slot modifier và phần trăm);
+  `IronsSpellbooksCompat` đọc Spell Slots/imbue/spell và scroll rarity/school.
+- **Rarity gắn theo DataComponent** `lynhansmp_rpg:rarity` trên từng `ItemStack`.
+- **Tích hợp Obscure Tooltips**: header name/separator/tag badges, style theo theme + rarity, hiệu ứng tùy chỉnh
   `lynhansmp_rpg:motes` và `lynhansmp_rpg:orbit`.
-- Debug UI rarity bằng owo-lib (F8): chọn item, gán rarity, copy entry hoặc ghi trực tiếp vào `rarities.json`.
+- **Iron's Spellbooks**: 107 item definition (spellbook, vũ khí, giáp, ring/necklace, scroll).
+- **L_Ender's Cataclysm**: 51 item definition cho vũ khí/khiên/giáp/Curios (25 weapon, 13 armor, 3 shield,
+  7 accessory, 2 necklace, 1 ring), tất cả đang bật; category `tool` đã được bỏ.
+- **Debug UI rarity** bằng owo-lib (`F8`): chọn item, gán rarity, copy entry hoặc ghi trực tiếp vào field `rarity`
+  của item definition nguồn.
 
 ## Điều khiển trong game
 
@@ -63,49 +72,52 @@ Gradle tự tải JDK 21 nếu máy chưa có (foojay resolver trong `settings.g
 src/main/java/com/lynhansmp/rpg/
   LynhanSmpRpg.java              # @Mod entrypoint, đăng ký data components + compat
   client/                        # Tooltip render, keybinds, debug UI, effect classes
-  compat/                        # Iron's Spellbooks / Obscure Tooltips compat
-  data/                          # ModDataComponents, DefaultRarities
+  compat/                        # Iron's Spellbooks / Curios / Obscure Tooltips compat
+  data/                          # ModDataComponents, RarityDefaults, RpgDataReloadListener
   mixin/                         # Mixin vào Obscure Tooltips, plugin optional guard
-  tooltip/                       # TooltipData, TooltipParser, TooltipManager
+  tooltip/                       # ItemDefinition*, TooltipData, TooltipManager, parser
 src/main/resources/
   META-INF/neoforge.mods.toml
   lynhansmp_rpg.mixins.json
+  data/lynhansmp_rpg/rpg/
+    items/<mod_id>/<category>/<item>.json
+    rarity_definitions/<rarity>.json
   assets/lynhansmp_rpg/
     lang/                        # en_us, vi_vn
-    lynhansmp_rpg/
-      rarities.json              # default rarity theo item id
-      tooltips/*.json            # data tooltip
     texture/tags/                # badge type/rarity/school
-    tooltips/
-      style/                     # style theme_rarity
-      element/{panel,effect,icon}/
+    tooltips/style/{theme}_{rarity}.json
+    tooltips/element/{panel,effect,icon}/
 ```
 
 ## Thêm item tooltip mới
 
-Tạo file JSON trong `src/main/resources/assets/lynhansmp_rpg/lynhansmp_rpg/tooltips/`:
+Tạo file JSON trong `src/main/resources/data/lynhansmp_rpg/rpg/items/<namespace>/<category>/<item>.json`:
 
 ```json
 {
-  "items": ["irons_spellbooks:some_item"],
-  "priority": 10,
-  "replace": true,
-  "auto_stats": false,
-  "type": "weapon",
-  "accent": "#ff7a2f",
-  "style": "lynhansmp_rpg:flame_rare"
+  "item": "irons_spellbooks:some_item",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "priority": 10,
+    "replace_vanilla": true,
+    "lore": "&7Mô tả tùy chọn\n&7Dòng thứ hai",
+    "passive": "&7Passive text...",
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
 }
 ```
 
-- `style` có dạng `lynhansmp_rpg:<theme>_<rarity>`; khi render, rarity thực tế của stack sẽ tự thay suffix
-  (scroll dùng school/rarity của spell bên trong). Theme hiện có: `flame`, `frost`, `lightning`, `holy`,
-  `blood`, `void`, `arcane`, `nature`, `eldritch`, `gold`, `diamond`, `netherite`, `legendary`, `copper`,
-  `iron`, `rotten`, `wimpy`.
-- Rarity mặc định khai báo trong `rarities.json`; rarity trên từng instance có thể đổi bằng debug UI hoặc modifier sau này.
-- `width` là tùy chọn; bỏ trống để auto theo nội dung, hoặc đặt số pixel để override.
+- `lore`/`passive` nhận string hoặc mảng string/component; `\n` tách thành từng dòng tooltip.
+- `stats.mode`: `auto` (mặc định), `manual` (chỉ dùng `stats.manual`), hoặc `auto_and_manual`.
+- Thêm `"enabled": false` để staging definition mà chưa áp dụng.
+- Style được resolve theo rarity hiệu lực + `style_theme` trong rarity definition; không khai báo `style` trong item file.
 
 ## Ghi chú
 
 - Không bundle jar mod khác vào jar này; modpack chịu trách nhiệm cài dependency.
-- Chưa có test tự động; kiểm tra hiện tại dựa trên `./gradlew build` và thử nghiệm thủ công trong game.
-- Tooltip data hiện vẫn load từ client assets; lộ trình chuyển sang server-authoritative nằm trong `docs/ROADMAP.md`.
+- Chưa có test tự động; kiểm tra dựa trên `./gradlew build --console=plain` và thử nghiệm thủ công trong game.
+- Sau khi sửa Java/parser, cần khởi động lại client hoàn toàn; `/reload` chỉ nạp lại datapack JSON.

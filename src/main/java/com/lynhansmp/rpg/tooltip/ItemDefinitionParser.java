@@ -31,6 +31,7 @@ public final class ItemDefinitionParser {
         if (item == null) {
             throw new JsonParseException("Invalid item id '" + rawItem + "'");
         }
+        boolean enabled = GsonHelper.getAsBoolean(json, "enabled", true);
 
         String rarity = null;
         JsonElement rarityElement = json.get("rarity");
@@ -52,7 +53,7 @@ public final class ItemDefinitionParser {
             }
             tooltip = parseTooltip(item, tooltipElement.getAsJsonObject());
         }
-        return new ItemDefinition(item, rarity, tooltip);
+        return new ItemDefinition(item, rarity, tooltip, enabled);
     }
 
     private static TooltipData parseTooltip(ResourceLocation item, JsonObject json) {
@@ -146,41 +147,54 @@ public final class ItemDefinitionParser {
         if (element == null || element.isJsonNull()) {
             return List.of();
         }
-        if (!element.isJsonArray()) {
-            throw new JsonParseException("'" + key + "' must be an array");
-        }
         List<Component> out = new ArrayList<>();
-        for (JsonElement line : element.getAsJsonArray()) {
-            out.add(component(line));
+        if (element.isJsonArray()) {
+            for (JsonElement line : element.getAsJsonArray()) {
+                out.addAll(componentLines(line));
+            }
+        } else {
+            out.addAll(componentLines(element));
         }
         return List.copyOf(out);
     }
 
-    /** A JSON string is literal text (supporting §/& color codes); a JSON object is a vanilla text component. */
-    private static Component component(JsonElement element) {
+    /**
+     * A string is literal text (supporting §/& color codes and newline line breaks); an object is a
+     * vanilla text component. Arrays are accepted as well, and each entry may itself contain newlines.
+     */
+    private static List<Component> componentLines(JsonElement element) {
         if (element.isJsonPrimitive()) {
-            return legacy(element.getAsString());
+            if (!element.getAsJsonPrimitive().isString()) {
+                throw new JsonParseException("Tooltip text entries must be strings or text components");
+            }
+            return legacyLines(element.getAsString());
         }
-        return ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, element).result()
+        if (!element.isJsonObject()) {
+            throw new JsonParseException("Tooltip text entries must be strings or text components");
+        }
+        Component parsed = ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, element).result()
                 .orElseThrow(() -> new JsonParseException("Invalid text component: " + element));
+        return List.of(parsed);
     }
 
-    private static Component legacy(String text) {
-        if (text.indexOf(ChatFormatting.PREFIX_CODE) < 0 && text.indexOf('&') < 0) {
-            return Component.literal(text);
-        }
-        MutableComponent out = Component.empty();
+    private static List<Component> legacyLines(String text) {
+        List<Component> lines = new ArrayList<>();
         Style style = Style.EMPTY;
         StringBuilder buffer = new StringBuilder();
+        MutableComponent line = Component.empty();
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
+            if (c == '\r') continue;
+            if (c == '\n') {
+                flush(buffer, style, line);
+                lines.add(line);
+                line = Component.empty();
+                continue;
+            }
             if ((c == ChatFormatting.PREFIX_CODE || c == '&') && i + 1 < text.length()) {
                 ChatFormatting formatting = ChatFormatting.getByCode(text.charAt(i + 1));
                 if (formatting != null) {
-                    if (!buffer.isEmpty()) {
-                        out.append(Component.literal(buffer.toString()).setStyle(style));
-                        buffer.setLength(0);
-                    }
+                    flush(buffer, style, line);
                     style = style.applyLegacyFormat(formatting);
                     i++;
                     continue;
@@ -188,9 +202,37 @@ public final class ItemDefinitionParser {
             }
             buffer.append(c);
         }
+        flush(buffer, style, line);
+        lines.add(line);
+        return lines;
+    }
+
+    private static void flush(StringBuilder buffer, Style style, MutableComponent line) {
         if (!buffer.isEmpty()) {
-            out.append(Component.literal(buffer.toString()).setStyle(style));
+            line.append(Component.literal(buffer.toString()).setStyle(style));
+            buffer.setLength(0);
         }
-        return out;
+    }
+
+    /** Single-line component for labels: a string uses legacy codes, an object is a vanilla text component. */
+    private static Component component(JsonElement element) {
+        if (element.isJsonPrimitive()) {
+            if (!element.getAsJsonPrimitive().isString()) {
+                throw new JsonParseException("Text must be a string or text component");
+            }
+            List<Component> lines = legacyLines(element.getAsString());
+            if (lines.size() == 1) return lines.get(0);
+            MutableComponent joined = Component.empty();
+            for (int i = 0; i < lines.size(); i++) {
+                if (i > 0) joined.append(Component.literal(" "));
+                joined.append(lines.get(i));
+            }
+            return joined;
+        }
+        if (!element.isJsonObject()) {
+            throw new JsonParseException("Text must be a string or text component");
+        }
+        return ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, element).result()
+                .orElseThrow(() -> new JsonParseException("Invalid text component: " + element));
     }
 }

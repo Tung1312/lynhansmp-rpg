@@ -7,4 +7,5 @@ import org.jetbrains.annotations.Nullable;
 public record ItemDefinition(
         ResourceLocation item,
         @Nullable String rarity,
-        @Nullable TooltipData tooltip) {}
+        @Nullable TooltipData tooltip,
+        boolean enabled) {}

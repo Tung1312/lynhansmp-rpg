@@ -1,6 +1,7 @@
 package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.compat.CuriosCompat;
 import com.lynhansmp.rpg.compat.IronsSpellbooksCompat;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.lynhansmp.rpg.tooltip.TooltipManager;
@@ -99,18 +100,16 @@ public final class TooltipGatherHandler {
         List<TooltipData.Stat> stats = new ArrayList<>();
         if (useLiveStats) {
             stats.addAll(ItemStatsReader.read(stack));
+            if (ModList.get().isLoaded("curios")) {
+                stats.addAll(CuriosCompat.collectStats(stack, Minecraft.getInstance().player));
+            }
         }
         List<Component> abilityLines = new ArrayList<>();
         List<Component> imbueLines = List.of();
         if (ModList.get().isLoaded("irons_spellbooks")) {
             imbueLines = IronsSpellbooksCompat.collectImbueLine(stack);
-            if (useLiveStats) {
-                String type = data.type();
-                if ("spellbook".equals(type)) {
-                    stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, "spellbook"));
-                } else if ("ring".equals(type) || "necklace".equals(type)) {
-                    stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player, type));
-                }
+            if (useLiveStats && "spellbook".equals(data.type())) {
+                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
             }
         }
         if (useManualStats) {

@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:sticky_gloves",
+  "rarity": "common",
+  "tooltip": {
+    "type": "accessory",
+    "passive": "&7Block the looting of Koboleton",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "item": "cataclysm:ignitium_elytra_chestplate",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "armor",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

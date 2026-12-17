@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:gauntlet_of_maelstrom",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Right-click to summon a Void Vortex",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

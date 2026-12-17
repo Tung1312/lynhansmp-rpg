@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:cursed_bow",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Shoots 3 Phantom Arrows\nShoots 2 if using special arrow",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

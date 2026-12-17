@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:ancient_spear",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Left-click to shoot a Sandstorm",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

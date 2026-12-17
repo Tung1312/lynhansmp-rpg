@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:bloom_stone_pauldrons",
+  "rarity": "uncommon",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Press Y to fire Amethyst Clusters around you that damage entities",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

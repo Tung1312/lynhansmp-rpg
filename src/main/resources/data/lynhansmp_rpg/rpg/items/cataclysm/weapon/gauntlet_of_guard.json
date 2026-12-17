@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:gauntlet_of_guard",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7When in main hand, right-click to pull entities",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

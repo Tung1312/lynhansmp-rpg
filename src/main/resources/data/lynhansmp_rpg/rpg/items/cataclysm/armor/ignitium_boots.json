@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:ignitium_boots",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Lava Walker",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

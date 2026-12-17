@@ -1,0 +1,13 @@
+{
+  "item": "cataclysm:azure_sea_shield",
+  "rarity": "common",
+  "tooltip": {
+    "type": "shield",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}
