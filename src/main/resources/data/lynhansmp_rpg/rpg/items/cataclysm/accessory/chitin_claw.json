@@ -1,0 +1,13 @@
+{
+  "item": "cataclysm:chitin_claw",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "accessory",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

@@ -1,3 +1,30 @@
+# Worklog
+
+## 2026-12-17 — Cataclysm equipment definitions + `enabled` staging + Curios stats chung
+
+- Thêm field `enabled` (mặc định `true`) vào `ItemDefinition`/`ItemDefinitionParser`; `ItemDefinitionManager`
+  chỉ đưa definition đang bật vào `RarityDefaults` và `TooltipManager`, vẫn parse/validate và log số definition tắt.
+- Tạo 51 item definition Cataclysm dưới `data/lynhansmp_rpg/rpg/items/cataclysm/<category>/`:
+  17 file đang bật (vũ khí/khiên/giáp không có tooltip gốc + Curios không có mô tả riêng) và
+  34 file `"enabled": false` cho equipment có tooltip gốc Cataclysm chờ duyệt. Không tạo file cho
+  `necklace_of_the_desert` (summon/utility item, không phải trang bị/Curios).
+- Rarity Cataclysm theo rarity gốc, nâng gear boss/endgame lên `legendary`/`mythic`; `coral_spear`/`cursed_bow`
+  giữ nguyên definition đang bật.
+- Thêm `compat/CuriosCompat`: đọc `ICurioItem.getAttributeModifiers(...)` theo các slot từ
+  `CuriosApi.getItemStackSlots(stack, player)` cho mọi item Curios (Cataclysm lẫn Iron's), chuyển slot modifier
+  thành nhãn `<Slot> Slots +N` và operation nhân thành phần trăm. `IronsSpellbooksCompat` chỉ còn đọc Spell Slots
+  cho spellbook; `TooltipGatherHandler` gọi `CuriosCompat` khi Curios có mặt.
+- `TooltipDebugScreen` lấy category từ `ItemDefinitionManager.find` (kể cả definition tắt) khi ghi rarity.
+- Cập nhật `README.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`; `./gradlew build --console=plain` thành công
+  (cần khởi động lại client hoàn toàn để thử parser/curios mới).
+- Theo phản hồi sau kiểm tra: xóa category `tool` của Cataclysm (4 file black steel axe/hoe/pickaxe/shovel), còn 51
+  definition; giữ nguyên `armorPreviewEnabled = false` trong config Obscure của môi trường `run/`.
+- Thêm tooltip type/badge `shield`: tạo `assets/lynhansmp_rpg/texture/tags/type/shield.png`; chuyển 3 definition khiên
+  Cataclysm (`azure_sea_shield`, `black_steel_targe`, `bulwark_of_the_flame`) sang `cataclysm/shield/` với
+  `tooltip.type = "shield"`. Tổng 51 file: 25 weapon, 13 armor, 3 shield, 7 accessory, 2 necklace, 1 ring.
+- Sau khi review hoàn tất, bỏ `"enabled": false` khỏi toàn bộ item Cataclysm; cả 51 definition đang bật và được áp dụng
+  rarity/tooltip (field `enabled` vẫn được parser hỗ trợ cho staging sau này).
+
 ## 2026-12-16 — Gộp item definition + stats manual + style theo rarity
 
 - Gộp tooltip + rarity thành một file item duy nhất: `data/lynhansmp_rpg/rpg/items/<mod>/<item_path>.json`

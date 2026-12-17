@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:cursium_leggings",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Has a low chance to ignore an attack\nThe chance increases if the attack is a projectile",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

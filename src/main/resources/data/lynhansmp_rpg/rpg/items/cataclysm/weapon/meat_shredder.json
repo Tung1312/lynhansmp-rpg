@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:meat_shredder",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Right-click damages entities in front (ignore i-frame)",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

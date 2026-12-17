@@ -2,7 +2,7 @@
   "item": "irons_spellbooks:wicked_bone_ring",
   "rarity": "epic",
   "tooltip": {
-    "type": "ring",
+    "type": "accessory",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

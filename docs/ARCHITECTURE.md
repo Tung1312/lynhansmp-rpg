@@ -16,6 +16,7 @@ RpgDataSync → RpgDataSyncPayload (playToClient, raw item + rarity definition m
         │ client enqueueWork
         ▼
 ItemDefinitionManager.applySynced
+        ├── lọc definition `enabled != false`
         ├── RarityDefaults.applySynced (item default rarity + rarity accent/progression/style_theme)
         └── TooltipManager.applyDefinitions (priority sort, find by exact item id)
         │
@@ -56,9 +57,9 @@ ItemDefinitionManager.applySynced
 
 | Thành phần | Vai trò |
 | --- | --- |
-| `tooltip/ItemDefinition` | Record dữ liệu item đã parse: `item` id, `rarity` default (nullable), `tooltip` (nullable) |
-| `tooltip/ItemDefinitionParser` | Parse schema item file mới; hỗ trợ legacy `§`/`&` cho text primitive |
-| `tooltip/ItemDefinitionManager` | Parse toàn bộ item files đã sync, feed `RarityDefaults` + `TooltipManager`, giữ map definition theo item |
+| `tooltip/ItemDefinition` | Record dữ liệu item đã parse: `item` id, `rarity` default (nullable), `tooltip` (nullable), `enabled` |
+| `tooltip/ItemDefinitionParser` | Parse schema item file; hỗ trợ legacy `§`/`&` cho text primitive, `\n` chia dòng lore/passive, field `enabled` (mặc định `true`) |
+| `tooltip/ItemDefinitionManager` | Parse toàn bộ item files đã sync; chỉ definition `enabled != false` được feed vào `RarityDefaults` + `TooltipManager`; giữ map definition theo item |
 | `tooltip/TooltipData` | Phần hiển thị tooltip: item, priority, replace_vanilla, lore, passive, type, stats config |
 | `tooltip/TooltipManager` | Sort các tooltip theo priority, `find(ItemStack)` theo đúng item id |
 | `client/TooltipOverrideHandler` | Xóa line vanilla sau title khi `replace_vanilla` |
@@ -66,7 +67,8 @@ ItemDefinitionManager.applySynced
 | `client/LynhanTooltipBody` | Record dữ liệu render body (stats, auto stats, spells, selected spell, imbue lines, accent, enchantment line) |
 | `client/ClientLynhanTooltipBody` | Render body tự co giãn single-pass (passive/lore tham gia width): stats 2 cột, passive `✦`, lore, enchantment xanh, spellbook grid, imbued/scroll spell rows, icon, badge |
 | `client/ItemStatsReader` | Đọc attribute modifiers từ item thành `TooltipData.Stat`; Attack Damage/Speed là flat |
-| `compat/IronsSpellbooksCompat` | Đọc spell từ `ISpellContainer`/`UniqueSpellBook`, stats Curio/Spell Slots, imbue line, scroll school/rarity |
+| `compat/IronsSpellbooksCompat` | Đọc spell từ `ISpellContainer`/`UniqueSpellBook`, Spell Slots, imbue line, scroll school/rarity |
+| `compat/CuriosCompat` | Đọc `ICurioItem.getAttributeModifiers(...)` theo slot hợp lệ từ `CuriosApi.getItemStackSlots`; hiển thị slot modifier và phần trăm Curios |
 | `client/SpellTooltipState` + `SpellKeyHandler` | Chọn spell spellbook (mặc định spell đầu), `Ctrl` để cycle; `F9` toggle mô tả |
 | `client/TagBadgeRenderer` | Vẽ badge ảnh type/rarity/school, cache width PNG |
 | `client/TooltipDebug` | Giữ `Alt` để hiển thị tooltip gốc |
@@ -95,8 +97,7 @@ data/lynhansmp_rpg/rpg/
 │   └── <mod_id>/<category>/<item_path>.json  # một file định nghĩa đầy đủ cho item; category = tooltip.type
 ├── rarity_definitions/
 │   └── <rarity>.json                      # accent, progression, style_theme
-└── items_disabled/
-    └── <mod_id>/<category>/<item_path>.json  # không được loader quét
+└── (definition tạm tắt đặt ngay trong items/<mod_id>/<category>/ với "enabled": false)
 ```
 
 Ví dụ item file:
@@ -104,6 +105,7 @@ Ví dụ item file:
 ```json
 {
   "item": "irons_spellbooks:hellrazor",
+  "enabled": true,
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
@@ -123,13 +125,15 @@ Ví dụ item file:
 ```
 
 - `item`: bắt buộc, id item duy nhất mà file quản lý.
+- `enabled`: tùy chọn, mặc định `true`; `false` giữ file để review nhưng loại definition khỏi `RarityDefaults` và
+  `TooltipManager`.
 - `rarity`: rarity default của item (ví dụ `rare`, `epic`); `null`/bỏ trống nếu rarity động, như scroll (`scroll` hiện khai báo `common` làm fallback vì `TooltipRarity` ưu tiên rarity của spell).
 - `tooltip`: tùy chọn; nếu có thì override tooltip và có các field:
-  - `type`: badge type và category thư mục (`spellbook`, `weapon`, `armor`, `ring`, `necklace`, `scroll`, ...).
+  - `type`: badge type và category thư mục (`spellbook`, `weapon`, `armor`, `shield`, `accessory`, `ring`, `necklace`, `scroll`, ...).
   - `priority`: mặc định `0` (cao hơn thắng).
   - `replace_vanilla`: mặc định `true` — xóa line vanilla sau tên item.
-  - `lore`: mảng string/component; render text thường sau stats/passive.
-  - `passive`: mảng string/component; render bullet `✦` màu accent.
+  - `lore`: string hoặc mảng string/component; render text thường sau stats/passive; hỗ trợ xuống dòng bằng `\n`.
+  - `passive`: string hoặc mảng string/component; render bullet `✦` màu accent; hỗ trợ xuống dòng bằng `\n`.
   - `stats`: cấu hình stats:
     - `mode`: `"auto"` (mặc định — đọc attribute/Curios + Iron's stats), `"manual"` (chỉ dùng `manual`), hoặc `"auto_and_manual"` (auto + manual).
     - `attribute_tooltips`: mặc định `false` — bật để thêm dòng `AttributeUtil.applyModifierTooltips`.

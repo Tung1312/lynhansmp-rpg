@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:void_forge",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7When in main hand, right-click at a block to summon Void Runes in a fan shape\n(Still a pickaxe)",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

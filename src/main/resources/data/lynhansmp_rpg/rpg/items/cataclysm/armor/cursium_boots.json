@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:cursium_boots",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Reduce fall damage\nPress V to launch yourself backward",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

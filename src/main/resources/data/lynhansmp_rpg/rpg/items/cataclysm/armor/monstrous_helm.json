@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:monstrous_helm",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7While worn, if you fall below half health, knock back nearby entities and increases defense, knockback resistance and regeneration",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

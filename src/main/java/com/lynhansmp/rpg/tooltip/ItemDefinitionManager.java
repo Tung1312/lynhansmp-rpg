@@ -24,10 +24,15 @@ public final class ItemDefinitionManager {
 
     public static void applySynced(Map<String, String> rawItemFiles, Map<String, String> rawRarityDefinitions) {
         Map<ResourceLocation, ItemDefinition> parsed = parseFiles(rawItemFiles);
+        Map<ResourceLocation, ItemDefinition> enabled = new LinkedHashMap<>();
+        for (ItemDefinition definition : parsed.values()) {
+            if (definition.enabled()) enabled.put(definition.item(), definition);
+        }
         definitions = parsed;
-        RarityDefaults.applySynced(parsed, rawRarityDefinitions);
-        TooltipManager.applyDefinitions(parsed.values());
-        LynhanSmpRpg.LOG.info("Loaded {} item definition(s) from server datapack", parsed.size());
+        RarityDefaults.applySynced(enabled, rawRarityDefinitions);
+        TooltipManager.applyDefinitions(enabled.values());
+        LynhanSmpRpg.LOG.info("Loaded {} item definition(s) from server datapack ({} disabled)",
+                parsed.size(), parsed.size() - enabled.size());
     }
 
     public static Map<ResourceLocation, ItemDefinition> parseFiles(Map<String, String> rawItemFiles) {
