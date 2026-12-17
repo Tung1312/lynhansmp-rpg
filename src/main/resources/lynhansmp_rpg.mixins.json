@@ -12,6 +12,7 @@
   ],
   "client": [
     "HeaderComponentMixin",
+    "ManaBarOverlayMixin",
     "TooltipDefinitionMixin",
     "TooltipRendererMixin"
   ],
