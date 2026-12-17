@@ -34,8 +34,8 @@ neoForge {
 }
 
 dependencies {
-    compileOnly fileTree('libs') { include '*.jar' }
-    runtimeOnly fileTree('libs') { include '*.jar' }
+    compileOnly fileTree('libs') { include '**/*.jar' }
+    runtimeOnly fileTree('libs') { include '**/*.jar' }
 }
 
 def expandProps = [

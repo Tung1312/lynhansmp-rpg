@@ -6,5 +6,10 @@
   "tooltip.lynhansmp_rpg.trigger": "Trigger: %s",
   "tooltip.lynhansmp_rpg.cooldown": "Cooldown: %s",
   "tooltip.lynhansmp_rpg.cost": "Cost: %s",
-  "rarity.irons_spellbooks_rarity_cinderous.name": "Cinderous"
+  "rarity.irons_spellbooks_rarity_cinderous.name": "Cinderous",
+  "entity.lynhansmp_rpg.test_dragon": "Test Dragon",
+  "item.lynhansmp_rpg.test_dragon_spawn_egg": "Test Dragon Spawn Egg",
+  "entity.lynhansmp_rpg.void_dragon": "Void Dragon",
+  "item.lynhansmp_rpg.void_dragon_spawn_egg": "Void Dragon Spawn Egg",
+  "item.lynhansmp_rpg.laser_wand": "Laser Wand"
 }

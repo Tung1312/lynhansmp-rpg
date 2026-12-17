@@ -5,5 +5,10 @@
   "tooltip.lynhansmp_rpg.passives": "Nội tại",
   "tooltip.lynhansmp_rpg.trigger": "Kích hoạt: %s",
   "tooltip.lynhansmp_rpg.cooldown": "Hồi chiêu: %s",
-  "tooltip.lynhansmp_rpg.cost": "Tiêu hao: %s"
+  "tooltip.lynhansmp_rpg.cost": "Tiêu hao: %s",
+  "entity.lynhansmp_rpg.test_dragon": "Rồng Thử Nghiệm",
+  "item.lynhansmp_rpg.test_dragon_spawn_egg": "Trứng Sinh Rồng Thử Nghiệm",
+  "entity.lynhansmp_rpg.void_dragon": "Rồng Hư Không",
+  "item.lynhansmp_rpg.void_dragon_spawn_egg": "Trứng Sinh Rồng Hư Không",
+  "item.lynhansmp_rpg.laser_wand": "Đũa Laser"
 }

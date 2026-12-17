@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lynhansmp_rpg:item/laser_wand"
+  }
+}
