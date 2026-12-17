@@ -2,7 +2,7 @@
   "item": "irons_spellbooks:amethyst_resonance_charm",
   "rarity": "uncommon",
   "tooltip": {
-    "type": "necklace",
+    "type": "accessory",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

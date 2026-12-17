@@ -2,7 +2,7 @@
   "item": "irons_spellbooks:betrayer_signet",
   "rarity": "unique",
   "tooltip": {
-    "type": "necklace",
+    "type": "accessory",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
@@ -10,7 +10,7 @@
       "attribute_tooltips": false
     },
     "passive": [
-      "&7Deals extra damage to targets based on their maximum mana. &8(5s cooldown)"
+      "&7Deals extra damage to targets \nbased on their maximum mana. \n&8(5s cooldown)"
     ]
   }
 }

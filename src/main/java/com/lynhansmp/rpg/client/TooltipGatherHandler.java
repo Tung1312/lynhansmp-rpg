@@ -62,14 +62,16 @@ public final class TooltipGatherHandler {
         }
 
         List<SpellEntry> spells = collectSpells(stack);
+        boolean spellbook = ModList.get().isLoaded("irons_spellbooks")
+                && IronsSpellbooksCompat.isSpellBook(stack);
         int selectedSpell = -1;
-        if (!"spellbook".equals(data.type()) || spells.isEmpty()) {
+        if (!spellbook || spells.isEmpty()) {
             SpellTooltipState.clear();
         } else {
             selectedSpell = SpellTooltipState.update(stack, spells.size());
         }
 
-        LynhanTooltipBody body = buildBody(stack, data, spells, selectedSpell);
+        LynhanTooltipBody body = buildBody(stack, data, spells, selectedSpell, spellbook);
         if (!body.isEmpty()) {
             event.getTooltipElements().add(Either.right(body));
         }
@@ -82,7 +84,8 @@ public final class TooltipGatherHandler {
         return List.of();
     }
 
-    static LynhanTooltipBody buildBody(ItemStack stack, TooltipData data, List<SpellEntry> spells, int selectedSpell) {
+    static LynhanTooltipBody buildBody(ItemStack stack, TooltipData data, List<SpellEntry> spells, int selectedSpell,
+                                       boolean spellbook) {
         TooltipData.StatsConfig statsConfig = data.stats();
         boolean useLiveStats = statsConfig.mode() != TooltipData.StatsMode.MANUAL;
         boolean useManualStats = statsConfig.mode() != TooltipData.StatsMode.AUTO;
@@ -99,25 +102,29 @@ public final class TooltipGatherHandler {
 
         List<TooltipData.Stat> stats = new ArrayList<>();
         if (useLiveStats) {
+            if (spellbook && ModList.get().isLoaded("irons_spellbooks")) {
+                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
+            }
             stats.addAll(ItemStatsReader.read(stack));
             if (ModList.get().isLoaded("curios")) {
                 stats.addAll(CuriosCompat.collectStats(stack, Minecraft.getInstance().player));
             }
         }
+        List<Component> slotLines = new ArrayList<>();
+        if ("accessory".equals(data.type()) && ModList.get().isLoaded("curios")) {
+            slotLines.addAll(CuriosCompat.collectSlotLines(stack, Minecraft.getInstance().player));
+        }
         List<Component> abilityLines = new ArrayList<>();
         List<Component> imbueLines = List.of();
         if (ModList.get().isLoaded("irons_spellbooks")) {
             imbueLines = IronsSpellbooksCompat.collectImbueLine(stack);
-            if (useLiveStats && "spellbook".equals(data.type())) {
-                stats.addAll(IronsSpellbooksCompat.collectStats(stack, Minecraft.getInstance().player));
-            }
         }
         if (useManualStats) {
             stats.addAll(statsConfig.manual());
         }
         TextColor accent = TooltipRarity.accent(stack);
-        return new LynhanTooltipBody(data, stats, autoStats, spells, selectedSpell, List.copyOf(abilityLines),
-                imbueLines, accent, enchantmentLine(stack));
+        return new LynhanTooltipBody(data, stats, autoStats, List.copyOf(slotLines), spellbook, spells, selectedSpell,
+                List.copyOf(abilityLines), imbueLines, accent, enchantmentLine(stack));
     }
 
     @Nullable

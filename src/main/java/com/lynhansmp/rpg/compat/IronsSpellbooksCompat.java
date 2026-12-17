@@ -3,6 +3,7 @@ package com.lynhansmp.rpg.compat;
 import com.lynhansmp.rpg.client.SpellEntry;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import io.redspace.ironsspellbooks.api.item.IScroll;
+import io.redspace.ironsspellbooks.api.item.ISpellbook;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -77,10 +78,11 @@ public final class IronsSpellbooksCompat {
 
         List<SpellData> dataList = readSpellData(stack);
         List<SpellEntry> entries = new ArrayList<>();
+        boolean imbued = isImbuedItem(stack);
         for (SpellData data : dataList) {
             AbstractSpell spell = data.getSpell();
             int effectiveLevel = spell.getLevelFor(data.getLevel(), player);
-            boolean unlearned = !isLearned(spell, data, player);
+            boolean unlearned = !imbued && !isLearned(spell, data, player);
             Component rawTitle = TooltipsUtils.getTitleComponent(data, player);
             Component title = unlearned
                     ? Component.literal(rawTitle.getString()).withStyle(ChatFormatting.GRAY)
@@ -137,6 +139,12 @@ public final class IronsSpellbooksCompat {
         return List.copyOf(entries);
     }
 
+    private static boolean isImbuedItem(ItemStack stack) {
+        return ISpellContainer.isSpellContainer(stack)
+                && !(stack.getItem() instanceof ISpellbook)
+                && !(stack.getItem() instanceof IScroll);
+    }
+
     private static boolean isLearned(AbstractSpell spell, SpellData data, LocalPlayer player) {
         int level = spell.getLevelFor(data.getLevel(), player);
         return ModList.get().isLoaded("unraveling_spells")
@@ -169,6 +177,10 @@ public final class IronsSpellbooksCompat {
             }
         }
         return new SpellEntry.Stat(Component.literal(text).withStyle(ChatFormatting.GRAY), null);
+    }
+
+    public static boolean isSpellBook(ItemStack stack) {
+        return stack.getItem() instanceof ISpellbook;
     }
 
     public static List<TooltipData.Stat> collectStats(ItemStack stack, LocalPlayer player) {

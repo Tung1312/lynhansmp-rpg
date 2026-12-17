@@ -12,6 +12,8 @@ public record LynhanTooltipBody(
         TooltipData data,
         List<TooltipData.Stat> stats,
         List<Component> autoStats,
+        List<Component> slotLines,
+        boolean spellbook,
         List<SpellEntry> spells,
         int selectedSpell,
         List<Component> abilityLines,
@@ -21,6 +23,7 @@ public record LynhanTooltipBody(
     public boolean isEmpty() {
         return stats.isEmpty()
                 && autoStats.isEmpty()
+                && slotLines.isEmpty()
                 && spells.isEmpty()
                 && abilityLines.isEmpty()
                 && imbueLines.isEmpty()

@@ -39,7 +39,7 @@ public final class ItemStatsReader {
                         case ADD_MULTIPLIED_TOTAL -> amount * total;
                     };
                 }
-                stats.add(new TooltipData.Stat(Component.translatable(attribute.value().getDescriptionId()),
+                stats.add(new TooltipData.Stat(attributeLabel(attribute).label(),
                         total, false, null, true));
             } else {
                 handled[i] = true;
@@ -58,12 +58,28 @@ public final class ItemStatsReader {
                 case ADD_MULTIPLIED_BASE -> base + amount * base;
                 case ADD_MULTIPLIED_TOTAL -> base + amount * base;
             };
-            return new TooltipData.Stat(Component.translatable(attribute.value().getDescriptionId()),
+            return new TooltipData.Stat(attributeLabel(attribute).label(),
                     total, false, null, true);
         }
-        boolean percent = modifier.operation() != AttributeModifier.Operation.ADD_VALUE;
-        double value = percent ? modifier.amount() * 100.0 : modifier.amount();
-        return new TooltipData.Stat(Component.translatable(attribute.value().getDescriptionId()), value, percent, null);
+        AttributeLabel attrLabel = attributeLabel(attribute);
+        boolean scalingPercent = modifier.operation() != AttributeModifier.Operation.ADD_VALUE;
+        boolean percent = attrLabel.percent() || scalingPercent;
+        double value = scalingPercent ? modifier.amount() * 100.0 : modifier.amount();
+        return new TooltipData.Stat(attrLabel.label(), value, percent, null);
+    }
+
+    private record AttributeLabel(Component label, boolean percent) {}
+
+    private static AttributeLabel attributeLabel(Holder<Attribute> attribute) {
+        if (attribute.is(Attributes.ENTITY_INTERACTION_RANGE)) {
+            return new AttributeLabel(Component.literal("Attack Range"), false);
+        }
+        Component label = Component.translatable(attribute.value().getDescriptionId());
+        String text = label.getString();
+        if (text.startsWith("% ")) {
+            return new AttributeLabel(Component.literal(text.substring(2)), true);
+        }
+        return new AttributeLabel(label, false);
     }
 
     private static boolean isFlat(Holder<Attribute> attribute) {

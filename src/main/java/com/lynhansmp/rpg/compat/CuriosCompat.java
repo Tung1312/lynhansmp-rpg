@@ -6,9 +6,13 @@ import com.lynhansmp.rpg.tooltip.TooltipData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -44,5 +48,22 @@ public final class CuriosCompat {
             if (!stats.isEmpty()) return List.copyOf(stats);
         }
         return List.of();
+    }
+
+    public static List<Component> collectSlotLines(ItemStack stack, LocalPlayer player) {
+        if (player == null) return List.of();
+        Set<String> slots = new TreeSet<>(CuriosApi.getItemStackSlots(stack, player).keySet());
+        if (slots.isEmpty()) return List.of();
+        MutableComponent names = Component.empty();
+        boolean first = true;
+        for (String slot : slots) {
+            if (!first) names.append(Component.literal(", ").withStyle(ChatFormatting.YELLOW));
+            names.append(Component.translatable("curios.identifier." + slot).withStyle(ChatFormatting.YELLOW));
+            first = false;
+        }
+        MutableComponent line = Component.translatable("curios.tooltip.slot").withStyle(ChatFormatting.GOLD)
+                .append(" ")
+                .append(names);
+        return List.of(line);
     }
 }

@@ -177,6 +177,13 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.addText(font, note.copy(), 0, maxWidth);
         }
 
+        if (!body.slotLines().isEmpty()) {
+            for (Component line : body.slotLines()) {
+                built.addText(font, line.copy(), 0, maxWidth);
+            }
+            built.y += SECTION_PADDING;
+        }
+
         for (TooltipData.Stat stat : body.stats()) {
             Component label = stat.labelComponent();
             FormattedCharSequence value = sequence(stat.valueComponent());
@@ -193,9 +200,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
         if (!data.passive().isEmpty()) {
             for (Component line : data.passive()) {
-                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent))
-                        .append(line.copy());
-                built.addText(font, bullet, 0, maxWidth);
+                built.addText(font, line.copy(), 0, maxWidth);
             }
             built.y += SECTION_PADDING;
         }
@@ -214,7 +219,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
         boolean hasSpells = !body.spells().isEmpty();
         boolean hasImbue = !body.imbueLines().isEmpty();
-        boolean spellbookGrid = hasSpells && "spellbook".equals(data.type());
+        boolean spellbookGrid = hasSpells && body.spellbook();
         boolean hasImbuedSection = !spellbookGrid && (hasSpells || hasImbue);
         if (spellbookGrid || hasImbuedSection) {
             built.separator(built.y + 2);
