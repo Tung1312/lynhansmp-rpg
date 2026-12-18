@@ -1,0 +1,14 @@
+{
+  "item": "irons_artifice:tricorne",
+  "rarity": "common",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7First Shot from a Full Magazine does +25% Damage",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

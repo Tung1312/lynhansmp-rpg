@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:chorus_mask",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Protects the wearer from Chorus Infection",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

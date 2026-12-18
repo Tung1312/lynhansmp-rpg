@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Higher Critical Damage\nIf held in both hands, it can be charged for 2 seconds to deal AOE damage",
+    "passive": "&7Higher Critical Damage\nIf held in both hands, it can be charged for 2s to deal AOE damage",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

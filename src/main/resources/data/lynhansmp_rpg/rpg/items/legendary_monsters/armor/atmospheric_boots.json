@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:atmospheric_boots",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Reduces fall damage by 50%",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

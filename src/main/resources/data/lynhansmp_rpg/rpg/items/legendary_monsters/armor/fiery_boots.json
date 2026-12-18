@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:fiery_boots",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Press X while walking to spread fire at your position",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

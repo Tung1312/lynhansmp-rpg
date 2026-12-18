@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:annihilator_chestplate",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7At half health or lower, an Annihilation Supernova explodes at your position and grants 3s of invulnerability",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # LynhanSMP RPG (`lynhansmp_rpg`)
 
 Mod NeoForge 1.21.1 cung cấp lớp RPG data-driven và tooltip tùy chỉnh cho modpack LynhanSMP.
-Hiện tại mod tập trung vào tooltip/equipment của Iron's Spellbooks và L_Ender's Cataclysm, rarity theo từng item
+Hiện tại mod tập trung vào tooltip/equipment của Iron's Spellbooks, L_Ender's Cataclysm và Legendary Monsters, rarity theo từng item
 instance, style/hiệu ứng Obscure Tooltips và công cụ debug rarity trong game.
 
 - NeoForge `21.1.268`, Minecraft `1.21.1`, Java 21

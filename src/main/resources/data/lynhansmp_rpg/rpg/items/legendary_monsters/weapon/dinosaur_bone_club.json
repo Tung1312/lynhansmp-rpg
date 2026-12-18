@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:dinosaur_bone_club",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Right-click on a block to spawn circular shockwaves",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}
