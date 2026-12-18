@@ -88,7 +88,7 @@ public final class HealthBarOverlay implements LayeredDraw.Layer {
         String armorText = Integer.toString(player.getArmorValue());
         int armorTextX = armorX + ARMOR_ICON_WIDTH + ARMOR_ICON_GAP;
         int armorTextY = armorY + 1;
-        graphics.drawString(minecraft.font, armorText, armorTextX, armorTextY, ChatFormatting.WHITE.getColor(), true);
+        graphics.drawString(minecraft.font, armorText, armorTextX, armorTextY, ChatFormatting.GRAY.getColor(), true);
 
         int healthPx = Mth.clamp((int) Math.ceil(BAR_WIDTH * Math.max(0f, health) / capacity), 0, BAR_WIDTH);
         int totalPx = Mth.clamp((int) Math.ceil(BAR_WIDTH * Math.max(0f, health + absorption) / capacity), 0, BAR_WIDTH);

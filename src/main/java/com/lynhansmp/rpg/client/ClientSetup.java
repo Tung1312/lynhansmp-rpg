@@ -47,11 +47,18 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiLayers.ARMOR_LEVEL,
                 ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "health_bar"),
                 HealthBarOverlay.instance);
+        event.wrapLayer(VanillaGuiLayers.SELECTED_ITEM_NAME, layer -> (graphics, partialTick) -> {
+            graphics.pose().pushPose();
+            graphics.pose().translate(0.0F, -10.0F, 0.0F);
+            layer.render(graphics, partialTick);
+            graphics.pose().popPose();
+        });
     }
 
     @SubscribeEvent
     public static void hideVanillaHealthAndHunger(RenderGuiLayerEvent.Pre event) {
-        if (VanillaGuiLayers.PLAYER_HEALTH.equals(event.getName())) {
+        if (VanillaGuiLayers.PLAYER_HEALTH.equals(event.getName())
+                || VanillaGuiLayers.ARMOR_LEVEL.equals(event.getName())) {
             event.setCanceled(true);
         } else if (VanillaGuiLayers.FOOD_LEVEL.equals(event.getName())) {
             event.setCanceled(true);
