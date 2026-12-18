@@ -1,25 +1,27 @@
 # Roadmap và tiến độ
 
-Cập nhật lần cuối: 2026-12-15
+Cập nhật lần cuối: 2026-12-18
 
 ## Tổng quan
 
 | Milestone | Trạng thái | Ghi chú |
 | --- | --- | --- |
-| M0. Scaffold NeoForge | ✅ Đã xong | Build và chạy client được |
-| M1. Tooltip data-driven + RPG UI | ✅ Đã xong | 107 tooltip data, rarity component, spellbook/imbued spell, style/effect Obscure, debug UI |
-| M2. Tài liệu hóa kiến trúc | ✅ Đã xong | Bộ tài liệu trong `docs/` cập nhật theo trạng thái hiện tại |
+| M0. Scaffold NeoForge | ✅ Đã xong | Build/chạy client; dependency tải từ Modrinth Maven, không dùng `libs/` |
+| M1. Tooltip data-driven + RPG UI | ✅ Đã xong | 209 item definition (5 namespace), rarity component, spellbook/imbued spell, style/effect Obscure, HUD, debug UI |
+| M2. Tài liệu hóa kiến trúc | ✅ Đã xong | Bộ tài liệu trong `docs/` + `AGENTS.md` cho AI Agent |
+| M2.5. Tích hợp & can thiệp mod đích | 🟡 Đang làm | Đã có mixin cho Iron's/Unraveling/Obscure/vanilla HUD; mở rộng dần theo nhu cầu modpack |
 | M3. Server-authoritative item data | 🟡 Đang làm | Tooltip/rarity definition đã ở datapack + sync; còn instance data/modifier |
-| M4. Modifier/nâng cấp theo instance | ⬜ Backlog | Phụ thuộc M3; đã có nền DataComponent rarity |
+| M4. Modifier/nâng cấp theo instance | ⬜ Backlog | Phụ thuộc M3; đã có nền DataComponent rarity và breakdown upgrade/enchant |
 | M5. Gameplay stats/skills | ⬜ Backlog | Chưa thiết kế |
 
 ## M0 — Scaffold
 
 - [x] NeoForge 21.1.268, Minecraft 1.21.1, Java 21.
 - [x] Mod id `lynhansmp_rpg`, version `0.1.0`.
-- [x] Compat loader optional theo mod đích.
+- [x] Compat loader optional theo mod đích (extension point; các compat hiện gọi static có guard).
 - [x] `./gradlew build` thành công.
 - [x] `./gradlew runClient` load mod thành công.
+- [x] Chuyển dependency mod từ `libs/` sang Modrinth Maven, pin version ID trong `gradle.properties`.
 
 ## M1 — Tooltip
 
@@ -88,7 +90,38 @@ Cập nhật lần cuối: 2026-12-15
 - [x] Kiến trúc hiện tại và kiến trúc đích.
 - [x] Roadmap, trạng thái, backlog.
 - [x] Worklog cập nhật theo các mốc tooltip/rarity/style/debug UI.
+- [x] `AGENTS.md` làm điểm vào cho AI Agent (bản đồ repo, quy ước, mixin, gotchas, quy trình).
+- [x] Cập nhật toàn bộ tài liệu theo định vị "mod tích hợp/gắn kết + hệ RPG dùng chung".
 - [ ] Chốt các quyết định trong `ARCHITECTURE.md` trước khi code M3.
+
+## M2.5 — Tích hợp & can thiệp mod đích
+
+### Mục tiêu
+
+Gắn kết các mod trong modpack thành hành vi thống nhất bằng Mixin/event hook có kiểm soát, đồng thời giữ
+an toàn khi thiếu mod (`ModList` guard hoặc mixin plugin). Tooltip/rarity chỉ là một phần của lớp này.
+
+### Đã xong
+
+- [x] `ImbuedSpellMixin` + `UnravelingSpellsMixin` + `ImbuedSpellContext`: cast từ item imbued (`SWORD`) bỏ qua
+  điều kiện học spell của Iron's/Unraveling; `SCROLL`/`SPELLBOOK` vẫn phải học.
+- [x] Tắt scramble/obfuscation tên spell/scroll của Unraveling (`shouldObfuscate=false`).
+- [x] `ScrollNameMixin`: mọi spell scroll Iron's thành "Magic Scroll".
+- [x] `ItemNameMixin`: ẩn hậu tố `+N` upgrade trên tên item (chỉ apply khi có Iron's).
+- [x] `ManaBarOverlayMixin`: mana bar Iron's luôn hiện và hạ vị trí khớp health bar mới.
+- [x] HUD client: health/armor/absorption riêng, ẩn health/armor/food vanilla, giữ `rightHeight`, dịch tên item
+  đang chọn lên 10px.
+- [x] Obscure Tooltips: header offset/badge/separator, style động theme×rarity/school, tint viền panel theo
+  accent rarity, hiệu ứng riêng `motes`/`orbit`.
+- [x] Optional-safe: `ObscureMixinPlugin` bỏ qua mixin đích khi thiếu mod; compat guard `ModList.isLoaded`.
+
+### Backlog / mở rộng
+
+- [ ] Chuẩn hóa các module tích hợp vào `CompatLoader`/`CompatModule` khi cần setup sớm.
+- [ ] Rà soát `ItemNameMixin` để tránh ảnh hưởng custom name/rename toàn cục (chỉ target hành vi Iron's nếu khả thi).
+- [ ] Bổ sung mixin/hook cho các tương tác modpack mới khi có yêu cầu (Cataclysm/Legendary Monsters/Artifice/EMI/...).
+- [ ] Test thiếu từng mod đích (chỉ Iron's, không Obscure, không Unraveling, không Curios) để xác nhận không crash.
+- [ ] Ghi danh sách mixin + version mod đích tương thích vào tài liệu khi nâng cấp dependency.
 
 ## M3 — Server-authoritative item data
 
@@ -145,6 +178,8 @@ Chuyển nguồn dữ liệu item sang server, client chỉ nhận và render.
 - [ ] Datagen cho definition.
 - [ ] CI build.
 - [ ] Kiểm tra tự động parser/rarity/style.
+- [x] Gộp 2 thư mục texture (`texture/` + `textures/`) về `textures/` chuẩn Minecraft.
+- [x] Tự động tải mod dependency từ Modrinth Maven (không cần commit jar vào `libs/`).
 
 ## Câu hỏi mở
 

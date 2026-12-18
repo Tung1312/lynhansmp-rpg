@@ -2,55 +2,97 @@
 
 ## Tầm nhìn
 
-Xây dựng lớp RPG data-driven cho modpack LynhanSMP trên NeoForge 1.21.1:
+Xây dựng **lớp tích hợp/gắn kết (integration layer)** cho modpack LynhanSMP trên NeoForge 1.21.1:
+kết nối các mod rời rạc thành một trải nghiệm RPG thống nhất, đồng thời bổ sung hệ thống RPG dùng chung
+do server quyết định.
 
-- Dữ liệu gameplay do server quyết định và lưu trữ.
-- Client chỉ đọc dữ liệu đã được đồng bộ rồi hiển thị.
-- Nội dung (tooltip, chỉ số, kỹ năng, modifier, nâng cấp) cấu hình bằng JSON/datapack, không hard-code từng item.
-- Tương thích tăng dần với các mod có sẵn trong modpack, không làm sập pack nếu thiếu mod phụ.
+- **Điều phối & sửa đổi hành vi mod khác**: dùng Mixin, event hook, override logic/render để các mod
+  (Iron's Spellbooks, Unraveling Spells, Obscure Tooltips, Curios, Cataclysm, Legendary Monsters,
+  Iron's Artifice, owo-lib, ...) hoạt động ăn ý theo luật của modpack thay vì mỗi mod một kiểu.
+- **Hệ RPG dùng chung**: item definition, rarity, tooltip, HUD, chỉ số, modifier, nâng cấp, kỹ năng —
+  cấu hình bằng JSON/datapack, không hard-code từng item.
+- **Server-authoritative**: dữ liệu gameplay do server quyết định và lưu trữ; client chỉ nhận dữ liệu đã
+  đồng bộ rồi hiển thị.
+- **Optional-safe**: mod vẫn hoạt động và không làm sập pack khi thiếu mod đích; mọi can thiệp mod ngoài
+  đều có guard (`ModList.isLoaded` hoặc mixin plugin).
 
-## Trạng thái hiện tại (2026-12-15)
+Tooltip/rarity/badge là **một phần tính năng chính** đã hoàn thiện, không phải toàn bộ phạm vi của mod.
 
-Đã có nền tảng tooltip/spellbook/equipment hoàn chỉnh ở phía client:
+## Trạng thái hiện tại (2026-12-18)
 
-- Tooltip JSON cho 107 item/spellbook/weapon/armor/accessory/scroll của Iron's Spellbooks.
-- Rarity gắn theo từng ItemStack qua DataComponent `lynhansmp_rpg:rarity`, có default theo item trong datapack `rpg/items/<mod>/<category>/<item>.json` (sync từ server).
-- Stats đọc trực tiếp từ thuộc tính item/Curios; spell đọc từ `ISpellContainer` của Iron's Spellbooks (kể cả spellbook addon và item được imbue).
-- Tooltip tự co giãn, stats 2 cột, passive, enchantment, spellbook grid + Ctrl cycle, imbued spell icon trái/mô tả phải.
-- Style/effect Obscure Tooltips theo 17 theme × 7 rarity, mixin vào Obscure để resolve style động theo school/rarity của stack.
-- Hai hiệu ứng tùy chỉnh của mod đăng ký vào Obscure: `lynhansmp_rpg:motes`, `lynhansmp_rpg:orbit`.
-- UI debug rarity bằng owo-lib (F8): gán rarity cho item đang cầm, copy entry hoặc ghi trực tiếp field `rarity` trong item definition nguồn `data/lynhansmp_rpg/rpg/items/`.
-- Debug tooltip: giữ `Alt` để xem tooltip gốc; `F9` bật/tắt mô tả spell.
+### Lớp tích hợp / can thiệp mod khác
+
+- Iron's Spellbooks + Unraveling Spells:
+  - Cho phép cast spell từ item imbued (`CastSource.SWORD`) bỏ qua điều kiện đã học qua
+    `ImbuedSpellMixin` + `UnravelingSpellsMixin` + `ImbuedSpellContext`.
+  - Tắt scramble/obfuscation tên spell và scroll của Unraveling.
+  - Đổi mọi spell scroll của Iron's thành tên chung "Magic Scroll"; ẩn hậu tố `+N` trên tên item.
+- Iron's Spellbooks HUD: mana bar luôn hiển thị (trừ spectator) và hạ vị trí để khớp health bar của mod.
+- Obscure Tooltips + Fragmentum: header offset/badge/separator, style động theo rarity/theme/school,
+  viền panel theo accent rarity, đăng ký hiệu ứng riêng `lynhansmp_rpg:motes`, `lynhansmp_rpg:orbit`.
+- HUD client: health/armor bar riêng thay health/armor/food vanilla, giữ chiều cao food row để mana bar
+  Iron's thẳng hàng, dịch tên item đang chọn lên 10px.
+
+### Hệ thống RPG data-driven
+
+- 209 item definition từ server datapack: `irons_spellbooks` 107, `cataclysm` 51,
+  `legendary_monsters` 39, `irons_artifice` 9, `artifice_heavy_artillery` 3.
+- 7 rarity definition (`common`, `uncommon`, `rare`, `epic`, `legendary`, `mythic`, `unique`) chứa
+  accent, progression, style_theme.
+- Rarity gắn theo từng `ItemStack` qua DataComponent `lynhansmp_rpg:rarity`, default theo item sync từ server.
+- Stats đọc trực tiếp từ attribute item/Curios/Iron's (kể cả upgrade orb, enchantment breakdown);
+  spell đọc từ `ISpellContainer` (kể cả spellbook addon và item được imbue).
+- Tooltip tự co giãn, stats 2 cột, passive, lore, enchantment, spellbook grid + `Ctrl` cycle,
+  imbued/scroll spell rows, spell chưa học grayscale + qmark.
+- Style/effect Obscure theo 17 theme × 7 rarity.
+- Debug UI rarity bằng owo-lib (`F8`): gán rarity cho item đang cầm, copy entry hoặc ghi trực tiếp field
+  `rarity` trong item definition nguồn.
+- Debug tooltip: giữ `Alt` xem tooltip gốc; `F9` bật/tắt mô tả spell.
+- Dependency mod được Gradle tải từ Modrinth Maven (không commit jar, không dùng `libs/`).
+
+### Chưa có
+
+- Gameplay stat/modifier/skill áp thực sự vào gameplay (hiện chủ yếu phục vụ hiển thị/tooltip).
+- Dữ liệu instance ngoài rarity; hệ modifier/nâng cấp hoàn chỉnh.
+- Test tự động.
 
 ## Mục tiêu ngắn hạn
 
-1. **Server-authoritative item data**
-   - Định nghĩa item tĩnh nằm ở server datapack.
-   - Dữ liệu riêng của từng ItemStack nằm trong DataComponent và được vanilla đồng bộ sang client.
+1. **Mở rộng lớp tích hợp mod (trọng tâm)**
+   - Tiếp tục điều phối luật chơi/hiển thị giữa các mod đích (Iron's/Unraveling/Curios/Obscure/Cataclysm/
+     Legendary Monsters/Artifice...) bằng mixin/event hook có kiểm soát.
+   - Chuẩn hóa `CompatLoader`/`CompatModule` cho các module cần setup lúc common setup.
+   - Giữ mọi can thiệp optional-safe và ghi rõ phạm vi ảnh hưởng khi thêm mixin.
+
+2. **Server-authoritative item data**
+   - Định nghĩa item tĩnh nằm ở server datapack (đã có).
+   - Dữ liệu riêng của từng `ItemStack` nằm trong DataComponent và được vanilla đồng bộ sang client.
    - Client không tự quyết định chỉ số, modifier hay nâng cấp.
 
-2. **Tooltip là lớp render**
+3. **Tooltip là lớp render**
    - Tooltip hiện tại tiếp tục hoạt động trong lúc chuyển đổi.
    - Tooltip mới đọc definition đã đồng bộ + dữ liệu instance trên stack.
    - Không đưa logic gameplay vào client resource pack.
 
-3. **Nền tảng cho modifier và nâng cấp**
+4. **Nền tảng cho modifier và nâng cấp**
    - Mỗi item instance có thể có chỉ số roll, modifier, cấp nâng cấp riêng.
    - Cùng một loại item nhưng hai instance có thể hiển thị và hoạt động khác nhau.
 
 ## Mục tiêu dài hạn
 
+- Bộ tích hợp hoàn chỉnh cho toàn modpack: các mod tương tác theo luật thống nhất, có tài liệu hành vi.
 - Hệ thống modifier/nâng cấp có validation và migration dữ liệu.
 - Kỹ năng/chỉ số có hiệu lực gameplay thật, không chỉ hiển thị tooltip.
 - API nội bộ cho datapack và các mod compat khác đăng ký nội dung.
-- Có kiểm thử cho parser, data component và đồng bộ client/server.
+- Có kiểm thử cho parser, data component, mixin guard và đồng bộ client/server.
 
 ## Non-goals hiện tại
 
-- Chưa làm hệ thống chiến đấu hoàn chỉnh.
+- Chưa làm hệ thống chiến đấu hoàn chỉnh từ đầu.
 - Chưa làm GUI nâng cấp/modifier (UI hiện tại chỉ là debug rarity).
 - Chưa hỗ trợ sửa dữ liệu item từ phía client.
-- Chưa bundle mod khác vào jar; modpack chịu trách nhiệm cài dependency.
+- Không bundle mod khác vào jar; modpack chịu trách nhiệm cài dependency runtime (Gradle chỉ tải dependency
+  cho môi trường dev/build).
 
 ## Tiêu chí thành công của giai đoạn kế tiếp
 
@@ -58,4 +100,5 @@ Xây dựng lớp RPG data-driven cho modpack LynhanSMP trên NeoForge 1.21.1:
 - ItemStack có thể mang dữ liệu instance riêng và dữ liệu đó đến được client.
 - Tooltip hiển thị đúng dữ liệu đã sync, kể cả khi client không có file datapack gốc.
 - Không còn đường nào để client tự tạo hoặc sửa dữ liệu gameplay.
+- Mỗi mod đích có ít nhất một hành vi tích hợp được ghi rõ trong `FEATURES.md` và có guard khi thiếu mod.
 - Build sạch lỗi; có ít nhất một kiểm tra tự động cho parser/codec mới.

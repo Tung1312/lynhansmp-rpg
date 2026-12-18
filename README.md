@@ -1,17 +1,23 @@
 # LynhanSMP RPG (`lynhansmp_rpg`)
 
-Mod NeoForge 1.21.1 cung cấp lớp RPG data-driven và tooltip tùy chỉnh cho modpack LynhanSMP.
-Hiện tại mod tập trung vào tooltip/equipment của Iron's Spellbooks, L_Ender's Cataclysm và Legendary Monsters, rarity theo từng item
-instance, style/hiệu ứng Obscure Tooltips và công cụ debug rarity trong game.
+Mod NeoForge 1.21.1 đóng vai trò làm **integration layer** cho modpack LynhanSMP:
+điều phối và sửa đổi hành vi các mod khác qua Mixin/event hook, đồng thời cung cấp hệ thống RPG dùng chung
+(item definition từ datapack, rarity theo từng item instance, tooltip, HUD, đồng bộ server → client).
+
+## Yêu cầu & dependency
 
 - NeoForge `21.1.268`, Minecraft `1.21.1`, Java 21
 - ModDevGradle `2.0.150`, Gradle 9.8.2 (wrapper có sẵn)
 - Mod id: `lynhansmp_rpg`
 
-## Tài liệu
+Các mod phụ thuộc (Iron's Spellbooks, Curios, Obscure Tooltips, Fragmentum, owo-lib, Unraveling Spells,
+Cataclysm, Legendary Monsters, Iron's Artifice, EMI, và dependency runtime) được khai báo trong `build.gradle`
+và tự tải từ **Modrinth Maven** theo version ID trong `gradle.properties`. Không cần đặt jar vào `libs/`;
+Gradle cache lại file đã tải nên các lần build/chạy sau không phải tải lại.
 
-Mục tiêu, kiến trúc, roadmap và worklog nằm trong [`docs/`](docs/README.md).
-Đọc `docs/ARCHITECTURE.md` trước khi triển khai server-authoritative item data.
+## Tài liệu
+  schema dữ liệu, điểm dễ sai và quy trình sửa code.
+- [`docs/`](docs/README.md): mục tiêu, kiến trúc, roadmap và worklog.
 
 ## Lệnh
 
@@ -19,6 +25,7 @@ Mục tiêu, kiến trúc, roadmap và worklog nằm trong [`docs/`](docs/README
 ./gradlew build --console=plain   # ra build/libs/lynhansmp_rpg-0.1.0.jar
 ./gradlew runClient              # chạy thử client với mod
 ./gradlew runServer              # chạy thử server (cần đồng ý EULA ở runs/server/eula.txt)
+./gradlew build --offline        # dùng cache local, không gọi mạng
 ```
 
 Gradle tự tải JDK 21 nếu máy chưa có (foojay resolver trong `settings.gradle`).

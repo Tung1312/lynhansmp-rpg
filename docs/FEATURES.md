@@ -7,6 +7,12 @@ Tài liệu này tổng hợp toàn bộ tính năng đã triển khai trong mod
 trạng thái mã nguồn hiện tại (NeoForge 1.21.1, Minecraft 1.21.1, Java 21), không bao gồm các hạng mục
 mới chỉ nằm trong roadmap.
 
+**Định vị dự án:** `lynhansmp_rpg` là **mod tích hợp/gắn kết (integration layer)** cho modpack LynhanSMP:
+mod điều phối và sửa đổi hành vi các mod khác qua Mixin/event hook (Unraveling learn gate, tên scroll/item,
+mana bar Iron's, Obscure header/style, HUD...), đồng thời bổ sung hệ thống RPG dùng chung (item definition,
+rarity, tooltip, HUD). Tooltip/rarity/badge là **một phần tính năng chính**, không phải toàn bộ phạm vi mod.
+Cập nhật lần cuối: 2026-12-18.
+
 ### Phạm vi và phương pháp
 
 - Đối tượng khảo sát: mã nguồn Java, mixin, tài nguyên JSON/PNG trong `src/main/java` và `src/main/resources`.
@@ -28,9 +34,14 @@ mới chỉ nằm trong roadmap.
   (`armor`, `weapon`, `shield`, `accessory`, `spellbook`, `ring`, `necklace`, `scroll`, fallback `item`).
   `ItemDefinitionManager` parse tất cả file, chỉ đưa definition `enabled != false` vào `RarityDefaults` và
   `TooltipManager` (sắp xếp `priority` giảm dần, khớp theo item id); definition tắt vẫn được parse/validate và log số lượng.
-- **Số lượng dữ liệu**: 107 item definition JSON cho Iron's Spellbooks tại
-  `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json` và 51 file Cataclysm tại
-  `data/lynhansmp_rpg/rpg/items/cataclysm/<category>/*.json` (tất cả đang bật).
+- **Số lượng dữ liệu**: tổng 209 item definition JSON (tất cả đang bật):
+  - 107 file Iron's Spellbooks tại `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json`
+    (armor 53, weapon 17, spellbook 16, ring 13, necklace 7, scroll 1).
+  - 51 file Cataclysm tại `data/lynhansmp_rpg/rpg/items/cataclysm/<category>/*.json`.
+  - 39 file Legendary Monsters tại `data/lynhansmp_rpg/rpg/items/legendary_monsters/<category>/*.json`.
+  - 9 file Iron's Artifice tại `data/lynhansmp_rpg/rpg/items/irons_artifice/<category>/*.json`.
+  - 3 file Artifice Heavy Artillery tại `data/lynhansmp_rpg/rpg/items/artifice_heavy_artillery/firearm/*.json`.
+  Không còn dùng `libs/`; dependency mod được Gradle tải từ Modrinth Maven (xem `README.md`/`AGENTS.md`).
 - **Schema item definition hiện tại** (`ItemDefinitionParser`):
   - `item` (bắt buộc): id item duy nhất (ví dụ `irons_spellbooks:hellrazor`).
   - `enabled` (tùy chọn, mặc định `true`): đặt `false` để giữ file definition nhưng không áp dụng rarity/tooltip cho tới khi duyệt.
@@ -65,8 +76,9 @@ mới chỉ nằm trong roadmap.
 
 - **DataComponent**: `ModDataComponents.RARITY` (`lynhansmp_rpg:rarity`, kiểu `String`) gắn rarity theo từng `ItemStack`,
   cho phép modifier/nâng cấp sau này thay đổi rarity trên từng instance.
-- **Default rarity**: lấy từ field `rarity` trong các item definitions đang bật (107 Iron's + 17 Cataclysm); `RarityDefaults.effectiveRarity(stack)`
-  ưu tiên DataComponent override trên stack, fallback default item definition. Không còn gắn default component lúc startup.
+- **Default rarity**: lấy từ field `rarity` trong các item definitions đang bật (209 file thuộc 5 namespace);
+  `RarityDefaults.effectiveRarity(stack)` ưu tiên DataComponent override trên stack, fallback default item
+  definition. Không còn gắn default component lúc startup.
 - **Badge renderer**: `TagBadgeRenderer` vẽ badge type từ `TooltipData.type` và badge rarity từ component thực tế của stack;
   cache width PNG đã đọc, bỏ qua kèm cảnh báo nếu thiếu file.
 - **Tài nguyên badge** (`assets/lynhansmp_rpg/textures/tags/`):
@@ -84,6 +96,24 @@ mới chỉ nằm trong roadmap.
 - `F9`: bật/tắt mô tả spell trong tooltip (mặc định tắt).
 - `Ctrl` trái/phải: chuyển spell đang chọn của spellbook đang hover.
 - `Alt`: giữ để xem tooltip gốc.
+
+### 1.4 HUD và can thiệp giao diện client
+
+- **Health bar riêng** (`HealthBarOverlay`, đăng ký layer `lynhansmp_rpg:health_bar` trên `ARMOR_LEVEL`):
+  - Thay thế thanh máu/giáp vanilla: `ClientSetup` ẩn `PLAYER_HEALTH`, `ARMOR_LEVEL`, `FOOD_LEVEL`; cộng bù
+    `rightHeight += 10` để mana bar Iron's (neo theo food row) giữ đúng hàng.
+  - Vẽ thanh máu + absorption theo capacity (`max(health, health + absorption)`), icon giáp + số giáp, text
+    `health/maxHealth`; đổi màu/texture theo poison (ưu tiên cao nhất), wither, frozen, absorption.
+  - Tự dịch lên 10px khi đang ở dưới nước/thiếu air; vị trí khớp với mana bar Iron's đã hạ trong mixin.
+  - Texture: `assets/lynhansmp_rpg/textures/gui/health_bar.png`, `armor_icon.png`.
+- **Tên item đang chọn**: `ClientSetup` wrap layer `SELECTED_ITEM_NAME` và dịch lên 10px.
+- **Mana bar Iron's** (`ManaBarOverlayMixin`): luôn hiển thị khi không phải spectator (kể cả khi không dùng
+  spellbook) và hạ `getBarY` +6px để thẳng hàng với health bar của mod.
+- **Tên item** (`ItemNameMixin`, chỉ apply khi có Iron's): trả về tên gốc từ `descriptionId`, ẩn hậu tố `+N`
+  (số upgrade) của Iron's khỏi tên item. Lưu ý hành vi hiện tại can thiệp `Item#getName` toàn cục nên cũng
+  bỏ custom name/rename của mọi item khi mod Iron's được cài.
+- **Tên scroll** (`ScrollNameMixin`): mọi spell scroll của Iron's đổi thành "Magic Scroll"
+  (`item.lynhansmp_rpg.magic_scroll`).
 
 ---
 
@@ -116,6 +146,12 @@ mới chỉ nằm trong roadmap.
 - **Spell Slots**: đọc `ISpellContainer.getMaxSpellCount()` hoặc `SpellBook.getMaxSpellSlots()`, hiển thị stat màu vàng.
 - **Curios**: với mọi item `ICurioItem` (ring/necklace/hands/feet/talisman/waist/...), `CuriosCompat` đọc
   `getAttributeModifiers(...)` theo đúng slot từ `CuriosApi.getItemStackSlots(stack, player)`; Spell Slots chỉ đọc cho spellbook.
+- **Upgrade stats Iron's**:
+  - `IronsSpellbooksCompat.collectUpgradeBonuses` đọc `UpgradeData` (upgrade orb) để tách phần bonus khỏi
+    attribute gốc; `ItemStatsReader` và `CuriosCompat` gộp breakdown base/enchant/upgrade (tooltip hiển thị
+    base + bonus enchant màu xanh + bonus upgrade màu vàng khi mở rộng).
+  - Item cầm trên tay có component `UPGRADE_ORB_TYPE` hiển thị thêm block header + dòng attribute của orb.
+  - `ItemNameMixin` ẩn hậu tố `+N` trên tên item (xem mục 1.4).
 - **Spell stats**:
   - Tách numeric value khỏi unique info; giá trị dương màu xanh, âm màu đỏ.
   - Cast time, mana cost, cooldown màu xanh.
@@ -251,13 +287,17 @@ mới chỉ nằm trong roadmap.
 
 - Trạng thái build: các thay đổi đều được kiểm tra bằng `./gradlew build --console=plain` và build thành công;
   không có bộ unit test tự động trong repo.
-- Kiểm thử trong game được thực hiện thủ công bởi người dùng; một số thay đổi UI mới nhất (grayscale icon, locked style,
-  layout passive, tên Magic Scroll) và 51 item definition Cataclysm (`enabled` + `CuriosCompat`) chưa có ảnh/log
-  kiểm chứng đầy đủ trong tài liệu này. Cần khởi động lại client hoàn toàn sau khi sửa Java; `/reload` chỉ nạp lại datapack JSON.
+- Kiểm thử trong game được thực hiện thủ công bởi người dùng; cần khởi động lại client hoàn toàn sau khi sửa
+  Java/mixin; `/reload` chỉ nạp lại datapack JSON.
 - Tooltip data nạp từ server datapack (`rpg/items`, `rpg/rarity_definitions`) và sync qua `RpgDataSyncPayload`;
   kiến trúc instance/modifier đầy đủ hơn vẫn đang ở roadmap.
-- Mixin phụ thuộc phiên bản mod đích; `ObscureMixinPlugin` chỉ kiểm tra sự hiện diện của class, không kiểm tra compatibility API.
+- Mixin phụ thuộc phiên bản mod đích; `ObscureMixinPlugin` chỉ kiểm tra sự hiện diện của class, không kiểm tra
+  compatibility API. Nâng version dependency phải build và test lại trong client.
+- `ItemNameMixin` can thiệp `Item#getName` toàn cục khi có Iron's (có thể bỏ custom name/rename của mọi item).
+- `CompatLoader`/`CompatModule` là extension point hiện chưa đăng ký module nào (`MODULES` rỗng); các compat
+  đang được gọi trực tiếp từ handler có guard `ModList.isLoaded`.
 - Một số chi tiết phụ thuộc cấu hình Unraveling/Iron's (ví dụ `studying_by_levels`, danh sách school blacklist).
+- Dependency mod được quản lý qua Modrinth Maven trong `build.gradle`/`gradle.properties` (xem `AGENTS.md`).
 
 ---
 
@@ -322,3 +362,34 @@ mới chỉ nằm trong roadmap.
   giữ câu flavor trong `lore`.
 - Rarity theo rarity gốc của mod: 31 `epic`, `golden_halbert` `rare`, còn lại `common`.
 - Tất cả dùng `stats.mode = "auto"` và `attribute_tooltips = false`.
+
+---
+
+## 10. Iron's Arms 'n Artifice (`irons_artifice`) & Artifice: Heavy Artillery (`artifice_heavy_artillery`)
+
+### 10.1 Phạm vi và trạng thái definition
+
+- 9 item definition cho `irons_artifice` tại
+  `data/lynhansmp_rpg/rpg/items/irons_artifice/<category>/*.json`: 7 `firearm` (`arquebus`,
+  `blackpowder_revolver`, `blunderbuss`, `clockwork_rifle`, `flintlock`, `musket`, `six_shooter`) và 2 `armor`
+  (`cowboy_hat`, `tricorne`).
+- 3 item definition cho `artifice_heavy_artillery` tại
+  `data/lynhansmp_rpg/rpg/items/artifice_heavy_artillery/firearm/*.json`:
+  `gunsteel_congreve`, `gunsteel_crucible`, `gunsteel_gatling`.
+- Tất cả đang bật, dùng badge type `firearm`/`armor`, stats auto từ attribute/Curios (không có code Java riêng
+  cho hai namespace này; chúng được xử lý bởi hệ thống item definition/tooltip chung).
+- Iron's Artifice là mod addon của Iron's Spellbooks; dependency runtime được khai báo trong `build.gradle`.
+- `artifice_heavy_artillery` hiện là namespace dữ liệu definition, không phải mod dependency riêng trong
+  `build.gradle` (chỉ cần khi test tương thích trong dev nếu mod có mặt).
+
+---
+
+## 11. Tổng hợp điểm tích hợp mã nguồn (dành cho AI Agent)
+
+- Điểm vào & đăng ký: `LynhanSmpRpg`, `ClientSetup`, `lynhansmp_rpg.mixins.json`, `ObscureMixinPlugin`.
+- Luồng dữ liệu: `RpgDataReloadListener` → `RpgDataSync` → `RpgDataSyncPayload` →
+  `ItemDefinitionManager` → `RarityDefaults` / `TooltipManager`.
+- Render tooltip: `TooltipOverrideHandler`, `TooltipGatherHandler`, `LynhanTooltipBody`,
+  `ClientLynhanTooltipBody`, `TagBadgeRenderer`.
+- Tích hợp mod đích: `compat/*` + `mixin/*` (bảng đầy đủ trong `docs/ARCHITECTURE.md` và `AGENTS.md`).
+- Hướng dẫn thao tác, quy ước, gotchas và quy trình kiểm tra: [`../AGENTS.md`](../AGENTS.md).
