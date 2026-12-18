@@ -34,7 +34,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     private static final int UNLEARNED_ICON_BOTTOM_PADDING = 4;
     private static final int SECTION_PADDING = 4;
     private static final ResourceLocation LOCK_ICON =
-            ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "texture/tooltips/qmark.png");
+            ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "textures/tooltips/qmark.png");
 
     private final LynhanTooltipBody body;
     private Layout layout;
