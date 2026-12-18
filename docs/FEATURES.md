@@ -69,7 +69,7 @@ mới chỉ nằm trong roadmap.
   ưu tiên DataComponent override trên stack, fallback default item definition. Không còn gắn default component lúc startup.
 - **Badge renderer**: `TagBadgeRenderer` vẽ badge type từ `TooltipData.type` và badge rarity từ component thực tế của stack;
   cache width PNG đã đọc, bỏ qua kèm cảnh báo nếu thiếu file.
-- **Tài nguyên badge** (`assets/lynhansmp_rpg/texture/tags/`):
+- **Tài nguyên badge** (`assets/lynhansmp_rpg/textures/tags/`):
   - `rarity/`: common, uncommon, rare, epic, legendary, mythic, unique.
   - `type/`: accessory, armor, cosmetic, firearm, item, necklace, other, ring, scroll, shield, spellbook, tool, utility, weapon.
   - `school/`: fire, ice, lightning, holy, blood, ender, evocation, nature, eldritch.
@@ -136,7 +136,7 @@ mới chỉ nằm trong roadmap.
   - Không tạo stats, không lấy school/không render tag school, không tạo description; các phần này không tham gia layout tooltip.
   - Tên spell render màu xám (`ChatFormatting.GRAY`), không bị scramble.
   - Icon spell chuyển sang grayscale thực sự qua `GrayscaleSpellIcons` (cache `DynamicTexture` dựng từ `NativeImage`);
-    vẽ đè `texture/tooltips/qmark.png` 16×16 lên icon; vẫn giữ khung icon.
+    vẽ đè `textures/tooltips/qmark.png` 16×16 lên icon; vẫn giữ khung icon.
   - Hàng spell imbued/scroll có thêm padding 4px bên dưới icon.
 - Chỉ phần hiển thị của spell đó bị khóa; style tooltip của item chứa spell vẫn theo rarity/school bình thường
   (spellbook/imbued weapon không bị đổi sang style `locked`).
@@ -242,8 +242,8 @@ mới chỉ nằm trong roadmap.
 
 - **Curios**: `CuriosCompat` đọc attribute modifier của mọi item `ICurioItem` (ring/necklace/spellbook, hands/feet/talisman/waist và Curios Cataclysm) qua `ICurioItem.getAttributeModifiers(...)` với đúng `SlotContext`; slot modifier hiển thị dạng `<Slot> Slots +N`.
 - **Fragmentum**: nền tảng registry của Obscure Tooltips; mod đăng ký effect type qua registry của Obscure.
-- **Iron's Lib / GeckoLib / Player Animator**: chỉ là dependency runtime của Iron's Spellbooks trong `libs/`, không bị sửa hay inject.
-- **EMI**: có trong `libs/` runtime, không có tính năng nào của mod can thiệp vào EMI.
+- **Iron's Lib / GeckoLib / Player Animator**: chỉ là dependency runtime của Iron's Spellbooks, được Gradle tải từ Modrinth Maven, không bị sửa hay inject.
+- **EMI**: là dependency runtime được Gradle tải từ Modrinth Maven, không có tính năng nào của mod can thiệp vào EMI.
 
 ---
 
@@ -280,7 +280,7 @@ mới chỉ nằm trong roadmap.
 - Các item không có tooltip gốc (vũ khí/khiên black steel, `athame`, `azure_sea_shield`, `black_steel_targe`,
   `coral_bardiche`, `khopesh`, `bone_reptile_*`, `ignitium_elytra_chestplate`, `ring_of_grudged`, `berserker_soul_amulet`,
   `vitality_ankh`, `chitin_claw`, `belt_of_*`) dùng `stats.mode = "auto"`.
-- Khiên Cataclysm dùng `tooltip.type = "shield"` và badge `assets/lynhansmp_rpg/texture/tags/type/shield.png`
+- Khiên Cataclysm dùng `tooltip.type = "shield"` và badge `assets/lynhansmp_rpg/textures/tags/type/shield.png`
   (9px, cùng palette xám với các badge type khác); `bulwark_of_the_flame` nằm trong nhóm boss có tooltip gốc đang bật.
 - Rarity theo rarity gốc Cataclysm, nâng gear boss/endgame: boss/endgame lên `legendary`/`mythic`; giáp boss/mythic
   `cursium_*`/`ignitium_*`/`monstrous_helm` lên `legendary`; `berserker_soul_amulet`/`vitality_ankh`/`ring_of_grudged`/

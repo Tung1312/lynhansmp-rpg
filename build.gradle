@@ -33,9 +33,31 @@ neoForge {
 
 }
 
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+}
+
 dependencies {
-    compileOnly fileTree('libs') { include '*.jar' }
-    runtimeOnly fileTree('libs') { include '*.jar' }
+    // Mod APIs referenced directly in source code (compile + dev runtime).
+    implementation "maven.modrinth:irons-spells-n-spellbooks:${irons_spellbooks_version}"
+    implementation "maven.modrinth:curios:${curios_version}"
+    implementation "maven.modrinth:owo-lib:${owo_lib_version}"
+    implementation "maven.modrinth:obscure-tooltips:${obscure_tooltips_version}"
+    implementation "maven.modrinth:fragmentum:${fragmentum_version}"
+    implementation "maven.modrinth:unraveling-the-spells:${unraveling_spells_version}"
+
+    // Runtime dependencies and mods used to test compatibility in dev.
+    runtimeOnly "maven.modrinth:geckolib:${geckolib_version}"
+    runtimeOnly "maven.modrinth:playeranimator:${playeranimator_version}"
+    runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
+    runtimeOnly "maven.modrinth:l_enders-cataclysm:${cataclysm_version}"
+    runtimeOnly "maven.modrinth:lionfish-api:${lionfish_api_version}"
+    runtimeOnly "maven.modrinth:legendary-monsters:${legendary_monsters_version}"
+    runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
+    runtimeOnly "maven.modrinth:emi:${emi_version}"
 }
 
 def expandProps = [

@@ -19,7 +19,7 @@
   (cần khởi động lại client hoàn toàn để thử parser/curios mới).
 - Theo phản hồi sau kiểm tra: xóa category `tool` của Cataclysm (4 file black steel axe/hoe/pickaxe/shovel), còn 51
   definition; giữ nguyên `armorPreviewEnabled = false` trong config Obscure của môi trường `run/`.
-- Thêm tooltip type/badge `shield`: tạo `assets/lynhansmp_rpg/texture/tags/type/shield.png`; chuyển 3 definition khiên
+- Thêm tooltip type/badge `shield`: tạo `assets/lynhansmp_rpg/textures/tags/type/shield.png`; chuyển 3 definition khiên
   Cataclysm (`azure_sea_shield`, `black_steel_targe`, `bulwark_of_the_flame`) sang `cataclysm/shield/` với
   `tooltip.type = "shield"`. Tổng 51 file: 25 weapon, 13 armor, 3 shield, 7 accessory, 2 necklace, 1 ring.
 - Sau khi review hoàn tất, bỏ `"enabled": false` khỏi toàn bộ item Cataclysm; cả 51 definition đang bật và được áp dụng
