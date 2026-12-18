@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:blastproof_helmet",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Reduces explosion damage by 35%",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

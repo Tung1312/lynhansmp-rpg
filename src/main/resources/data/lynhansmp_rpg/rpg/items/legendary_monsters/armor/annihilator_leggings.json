@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:annihilator_leggings",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Critical hits have a 25% chance to trigger a bypass-armor AOE dealing half your weapon damage",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

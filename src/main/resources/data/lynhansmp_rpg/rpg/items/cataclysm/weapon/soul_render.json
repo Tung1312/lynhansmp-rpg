@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:soul_render",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Hold and release right-click to charge forward, summoning Phantom Halberds from the ground along your path\nWhen released while sneaking, summons Phantom Halberds in a spiral pattern",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

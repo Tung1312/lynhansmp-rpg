@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:withered_ribcage",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Grants immunity to the Wither effect\nApplies Wither to entities that damage you",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

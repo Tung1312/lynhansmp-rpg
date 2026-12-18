@@ -12,17 +12,22 @@ public record LynhanTooltipBody(
         TooltipData data,
         List<TooltipData.Stat> stats,
         List<Component> autoStats,
+        List<Component> slotLines,
+        boolean spellbook,
         List<SpellEntry> spells,
         int selectedSpell,
         List<Component> abilityLines,
+        List<Component> orbTooltipLines,
         List<Component> imbueLines,
         TextColor accent,
         @Nullable Component enchantmentLine) implements TooltipComponent {
     public boolean isEmpty() {
         return stats.isEmpty()
                 && autoStats.isEmpty()
+                && slotLines.isEmpty()
                 && spells.isEmpty()
                 && abilityLines.isEmpty()
+                && orbTooltipLines.isEmpty()
                 && imbueLines.isEmpty()
                 && enchantmentLine == null
                 && data.lore().isEmpty()

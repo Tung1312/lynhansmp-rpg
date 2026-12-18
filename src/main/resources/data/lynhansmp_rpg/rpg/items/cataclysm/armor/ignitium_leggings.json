@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:ignitium_leggings",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Flame Reflex",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

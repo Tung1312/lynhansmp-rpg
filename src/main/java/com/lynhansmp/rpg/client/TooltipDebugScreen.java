@@ -5,8 +5,9 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.lynhansmp.rpg.data.ModDataComponents;
+import com.lynhansmp.rpg.tooltip.ItemDefinition;
+import com.lynhansmp.rpg.tooltip.ItemDefinitionManager;
 import com.lynhansmp.rpg.tooltip.TooltipData;
-import com.lynhansmp.rpg.tooltip.TooltipManager;
 import io.wispforest.owo.ui.base.BaseOwoScreen;
 import io.wispforest.owo.ui.component.ButtonComponent;
 import io.wispforest.owo.ui.component.Components;
@@ -189,7 +190,8 @@ public final class TooltipDebugScreen extends BaseOwoScreen<FlowLayout> {
             setStatus("Invalid item id");
             return;
         }
-        TooltipData tooltip = TooltipManager.find(selectedStack);
+        ItemDefinition definition = ItemDefinitionManager.find(selectedStack);
+        TooltipData tooltip = definition != null ? definition.tooltip() : null;
         String category = tooltip != null && tooltip.type() != null ? tooltip.type() : "item";
         Path path = itemDefinitionPath(id, category);
         if (path == null) {

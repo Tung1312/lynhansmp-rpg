@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:annihilator_helmet",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Endermen do not aggro when you look at them\nPress C to teleport to the block you are looking at within 15 blocks",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

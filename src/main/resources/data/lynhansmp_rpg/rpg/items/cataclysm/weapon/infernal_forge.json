@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:infernal_forge",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7When in main hand, right-click at a block to deal AOE damage\n(FYI, this is a pickaxe)",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

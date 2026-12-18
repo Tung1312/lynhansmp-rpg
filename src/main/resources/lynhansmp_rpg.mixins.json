@@ -5,12 +5,14 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.lynhansmp.rpg.mixin.ObscureMixinPlugin",
   "mixins": [
+    "ItemNameMixin",
     "ImbuedSpellMixin",
     "ScrollNameMixin",
     "UnravelingSpellsMixin"
   ],
   "client": [
     "HeaderComponentMixin",
+    "ManaBarOverlayMixin",
     "TooltipDefinitionMixin",
     "TooltipRendererMixin"
   ],

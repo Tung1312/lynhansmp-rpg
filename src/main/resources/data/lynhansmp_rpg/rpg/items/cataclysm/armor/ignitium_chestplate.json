@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:ignitium_chestplate",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Can be combined with an elytra",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

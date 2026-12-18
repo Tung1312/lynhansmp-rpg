@@ -1,0 +1,14 @@
+{
+  "item": "cataclysm:ceraunus",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Can be thrown\nWhile sneaking, right-click summons Waves in a fan pattern",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

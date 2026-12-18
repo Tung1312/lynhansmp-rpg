@@ -24,19 +24,23 @@ mới chỉ nằm trong roadmap.
   `data/<namespace>/rpg/rarity_definitions/` mỗi lần datapack reload; snapshot raw JSON được gửi cho client qua
   `RpgDataSyncPayload` khi join/`/reload`.
 - **Một file definition cho mỗi item**: `data/lynhansmp_rpg/rpg/items/<mod_id>/<category>/<item_path>.json` khai báo
-  `item`, `rarity`, và block `tooltip` (nếu có); `<category>` là `tooltip.type` (`armor`, `weapon`, `spellbook`, `ring`, `necklace`, `scroll`, fallback `item`). `ItemDefinitionManager` parse, nạp default rarity vào
-  `RarityDefaults` và tooltip override vào `TooltipManager` (sắp xếp `priority` giảm dần, khớp theo item id).
-- **Số lượng dữ liệu**: 107 item definition JSON tại `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json` cho
-  spellbook, vũ khí, giáp, ring/necklace và scroll của Iron's Spellbooks.
+  `item`, `enabled` (mặc định `true`), `rarity`, và block `tooltip` (nếu có); `<category>` là `tooltip.type`
+  (`armor`, `weapon`, `shield`, `accessory`, `spellbook`, `ring`, `necklace`, `scroll`, fallback `item`).
+  `ItemDefinitionManager` parse tất cả file, chỉ đưa definition `enabled != false` vào `RarityDefaults` và
+  `TooltipManager` (sắp xếp `priority` giảm dần, khớp theo item id); definition tắt vẫn được parse/validate và log số lượng.
+- **Số lượng dữ liệu**: 107 item definition JSON cho Iron's Spellbooks tại
+  `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json` và 51 file Cataclysm tại
+  `data/lynhansmp_rpg/rpg/items/cataclysm/<category>/*.json` (tất cả đang bật).
 - **Schema item definition hiện tại** (`ItemDefinitionParser`):
   - `item` (bắt buộc): id item duy nhất (ví dụ `irons_spellbooks:hellrazor`).
+  - `enabled` (tùy chọn, mặc định `true`): đặt `false` để giữ file definition nhưng không áp dụng rarity/tooltip cho tới khi duyệt.
   - `rarity`: default rarity (`common`…`unique`); `null`/bỏ trống nếu rarity động. Scroll khai báo `common`
     làm fallback nhưng `TooltipRarity` ưu tiên rarity của spell bên trong.
   - `tooltip` (tùy chọn):
-    - `type`: badge type (`spellbook`, `weapon`, `armor`, `ring`, `necklace`, `scroll`, ...).
+    - `type`: badge type (`spellbook`, `weapon`, `armor`, `shield`, `ring`, `necklace`, `scroll`, ...).
     - `priority` (mặc định `0`), `replace_vanilla` (mặc định `true`).
-    - `lore`: mảng string/component, render dạng text sau stats/passive.
-    - `passive`: mảng string/component, render bullet `✦` màu accent.
+    - `lore`: string hoặc mảng string/component, render dạng text sau stats/passive; xuống dòng bằng `\n` (mỗi dòng thành một line tooltip).
+    - `passive`: string hoặc mảng string/component, render bullet `✦` màu accent; xuống dòng bằng `\n`.
     - `stats`: `mode` (`auto` mặc định / `manual` / `auto_and_manual`), `attribute_tooltips` (mặc định `false`),
       `manual` là mảng stat thủ công `{ label, value, format: number|percent|flat, color? }`.
   - Không còn `style`, `accent`, `items` array, `auto_stats`, `skills`, `passives` trong item file.
@@ -48,23 +52,26 @@ mới chỉ nằm trong roadmap.
   - Thứ tự: attribute tooltips (nếu bật) → stats hai cột → passive bullet `✦` → lore → enchantment → separator/spells.
   - Hỗ trợ wrap text nhiều dòng, căn phải giá trị stats theo content width thực tế Obscure cung cấp.
 - **Stats**:
-  - `auto`: `ItemStatsReader` đọc attribute modifiers + `IronsSpellbooksCompat` thêm Curio/Spell Slots/ring/necklace stats.
+  - `auto`: `ItemStatsReader` đọc attribute modifiers của item; nếu Curios có mặt, `CuriosCompat` đọc thêm
+    `ICurioItem.getAttributeModifiers(...)` theo các slot mà item thuộc về; `IronsSpellbooksCompat` bổ sung Spell Slots
+    và imbue cho spellbook. Slot modifier Curios hiển thị dạng `<Slot> Slots +N`.
   - `manual`: chỉ dùng danh sách `stats.manual` (dùng khi auto stats của item không hợp lệ).
   - `auto_and_manual`: auto cộng thêm manual.
-  - Attack Damage/Speed là flat; các stat khác hiển thị `+`/`-` màu xanh/đỏ; `format=percent` thêm `%`.
+  - Attack Damage/Speed là flat; các stat khác hiển thị `+`/`-` màu xanh/đỏ; `format=percent` thêm `%`; operation
+    `ADD_MULTIPLIED_*` của Curios tự chuyển thành phần trăm.
 - **Debug tooltip**: `TooltipDebug.showVanilla()` kiểm tra `Alt`; giữ `Alt` để hiện nguyên tooltip gốc, bỏ qua override/style/badge.
 
 ### 1.2 Rarity, dữ liệu mặc định và badge
 
 - **DataComponent**: `ModDataComponents.RARITY` (`lynhansmp_rpg:rarity`, kiểu `String`) gắn rarity theo từng `ItemStack`,
   cho phép modifier/nâng cấp sau này thay đổi rarity trên từng instance.
-- **Default rarity**: lấy từ field `rarity` trong 107 item definitions đã sync; `RarityDefaults.effectiveRarity(stack)`
+- **Default rarity**: lấy từ field `rarity` trong các item definitions đang bật (107 Iron's + 17 Cataclysm); `RarityDefaults.effectiveRarity(stack)`
   ưu tiên DataComponent override trên stack, fallback default item definition. Không còn gắn default component lúc startup.
 - **Badge renderer**: `TagBadgeRenderer` vẽ badge type từ `TooltipData.type` và badge rarity từ component thực tế của stack;
   cache width PNG đã đọc, bỏ qua kèm cảnh báo nếu thiếu file.
 - **Tài nguyên badge** (`assets/lynhansmp_rpg/texture/tags/`):
   - `rarity/`: common, uncommon, rare, epic, legendary, mythic, unique.
-  - `type/`: accessory, armor, cosmetic, firearm, item, necklace, other, ring, scroll, spellbook, tool, utility, weapon.
+  - `type/`: accessory, armor, cosmetic, firearm, item, necklace, other, ring, scroll, shield, spellbook, tool, utility, weapon.
   - `school/`: fire, ice, lightning, holy, blood, ender, evocation, nature, eldritch.
 - **Màu rarity**: palette Mythic/Unique đã được hoán đổi theo yêu cầu; badge type dùng palette xám đồng nhất.
 - **Rarity definitions**: `data/lynhansmp_rpg/rpg/rarity_definitions/<rarity>.json` chứa `accent`, `progression`,
@@ -84,9 +91,10 @@ mới chỉ nằm trong roadmap.
 
 ### 2.1 Tích hợp dữ liệu tooltip cho toàn bộ item
 
-- Toàn bộ spellbook, vũ khí, giáp, ring/necklace và scroll được gắn tooltip data riêng.
-- Rarity mặc định trong `rarities.json` bao gồm: 16 spellbook, vũ khí, các bộ giáp (wandering magician/pumpkin common,
-  wizard uncommon, các bộ pháp sư theo hệ rare, netherite battlemage rare, các mảnh giáp đặc biệt), ring/necklace và scroll.
+- Toàn bộ 107 item (spellbook, vũ khí, giáp, ring/necklace và scroll) có item definition riêng tại
+  `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json`; rarity default lấy từ field `rarity` của các
+  definition đang bật, gồm: 16 spellbook, vũ khí, các bộ giáp (wandering magician/pumpkin common, wizard uncommon,
+  các bộ pháp sư theo hệ rare, netherite battlemage rare, các mảnh giáp đặc biệt), ring/necklace và scroll.
 - `ScrollNameMixin` inject vào `io.redspace.ironsspellbooks.item.Scroll#getName(ItemStack)` để mọi spell scroll đều có tên
   chung **"Magic Scroll"** qua key `item.lynhansmp_rpg.magic_scroll` (en_us/vi_vn).
 - Tooltip dùng `type: "scroll"` cho scroll; accent/rarity của scroll được suy ra động từ spell chứa bên trong.
@@ -106,8 +114,8 @@ mới chỉ nằm trong roadmap.
 ### 2.3 Thống kê item, spell và ability đặc thù
 
 - **Spell Slots**: đọc `ISpellContainer.getMaxSpellCount()` hoặc `SpellBook.getMaxSpellSlots()`, hiển thị stat màu vàng.
-- **Curios**: với ring/necklace dùng `ICurioItem.getAttributeModifiers(...)` đúng slot (`ring`/`necklace`);
-  spellbook đọc attribute modifier ở slot `spellbook`.
+- **Curios**: với mọi item `ICurioItem` (ring/necklace/hands/feet/talisman/waist/...), `CuriosCompat` đọc
+  `getAttributeModifiers(...)` theo đúng slot từ `CuriosApi.getItemStackSlots(stack, player)`; Spell Slots chỉ đọc cho spellbook.
 - **Spell stats**:
   - Tách numeric value khỏi unique info; giá trị dương màu xanh, âm màu đỏ.
   - Cast time, mana cost, cooldown màu xanh.
@@ -232,7 +240,7 @@ mới chỉ nằm trong roadmap.
 
 ## 6. Các thư viện/mod phụ trợ khác
 
-- **Curios**: attribute modifier của ring/necklace/spellbook được đọc qua `ICurioItem` với đúng `SlotContext`.
+- **Curios**: `CuriosCompat` đọc attribute modifier của mọi item `ICurioItem` (ring/necklace/spellbook, hands/feet/talisman/waist và Curios Cataclysm) qua `ICurioItem.getAttributeModifiers(...)` với đúng `SlotContext`; slot modifier hiển thị dạng `<Slot> Slots +N`.
 - **Fragmentum**: nền tảng registry của Obscure Tooltips; mod đăng ký effect type qua registry của Obscure.
 - **Iron's Lib / GeckoLib / Player Animator**: chỉ là dependency runtime của Iron's Spellbooks trong `libs/`, không bị sửa hay inject.
 - **EMI**: có trong `libs/` runtime, không có tính năng nào của mod can thiệp vào EMI.
@@ -244,7 +252,73 @@ mới chỉ nằm trong roadmap.
 - Trạng thái build: các thay đổi đều được kiểm tra bằng `./gradlew build --console=plain` và build thành công;
   không có bộ unit test tự động trong repo.
 - Kiểm thử trong game được thực hiện thủ công bởi người dùng; một số thay đổi UI mới nhất (grayscale icon, locked style,
-  layout passive, tên Magic Scroll) chưa có ảnh/log kiểm chứng đầy đủ trong tài liệu này.
-- Tooltip data vẫn được nạp từ client assets; kiến trúc server-authoritative item data (M3) chưa được triển khai.
+  layout passive, tên Magic Scroll) và 51 item definition Cataclysm (`enabled` + `CuriosCompat`) chưa có ảnh/log
+  kiểm chứng đầy đủ trong tài liệu này. Cần khởi động lại client hoàn toàn sau khi sửa Java; `/reload` chỉ nạp lại datapack JSON.
+- Tooltip data nạp từ server datapack (`rpg/items`, `rpg/rarity_definitions`) và sync qua `RpgDataSyncPayload`;
+  kiến trúc instance/modifier đầy đủ hơn vẫn đang ở roadmap.
 - Mixin phụ thuộc phiên bản mod đích; `ObscureMixinPlugin` chỉ kiểm tra sự hiện diện của class, không kiểm tra compatibility API.
 - Một số chi tiết phụ thuộc cấu hình Unraveling/Iron's (ví dụ `studying_by_levels`, danh sách school blacklist).
+
+---
+
+## 8. L_Ender's Cataclysm (`cataclysm`)
+
+### 8.1 Phạm vi và trạng thái definition
+
+- Scope: vũ khí, khiên, giáp, ring/necklace và Curios/accessory của Cataclysm; bỏ qua công cụ (`tool`), block, nguyên liệu,
+  đồ ăn, spawn egg, summon/utility item, đạn dược và các skull block không có thuộc tính.
+- 51 item definition tại
+  `data/lynhansmp_rpg/rpg/items/cataclysm/<weapon|armor|shield|ring|necklace|accessory>/*.json`
+  (25 weapon, 13 armor, 3 shield, 7 accessory, 2 necklace, 1 ring), tất cả đang bật (mặc định `enabled` không khai báo).
+- Toàn bộ equipment có tooltip gốc Cataclysm (`appendHoverText` riêng hoặc kế thừa) đã được duyệt và bật:
+  vũ khí/khiên boss (`ancient_spear`, `astrape`, `brontes`, `bulwark_of_the_flame`, `ceraunus`, `gauntlet_of_*`,
+  `infernal_forge`, `laser_gatling`, `meat_shredder`, `soul_render`, `the_*`, `tidal_claws`,
+  `void_assault_shoulder_weapon`, `void_forge`, `wither_assault_shoulder_weapon`, `wrath_of_the_desert`),
+  toàn bộ `cursium_*` và `ignitium_*` (trừ `ignitium_elytra_chestplate` không có tooltip riêng), `bloom_stone_pauldrons`,
+  `monstrous_helm`, `blazing_grips`, `sticky_gloves`, `sturdy_boots`, `unbreakable_skull`.
+- `coral_spear` và `cursed_bow` được giữ nguyên định dạng/nội dung hiện có.
+- Các item không có tooltip gốc (vũ khí/khiên black steel, `athame`, `azure_sea_shield`, `black_steel_targe`,
+  `coral_bardiche`, `khopesh`, `bone_reptile_*`, `ignitium_elytra_chestplate`, `ring_of_grudged`, `berserker_soul_amulet`,
+  `vitality_ankh`, `chitin_claw`, `belt_of_*`) dùng `stats.mode = "auto"`.
+- Khiên Cataclysm dùng `tooltip.type = "shield"` và badge `assets/lynhansmp_rpg/texture/tags/type/shield.png`
+  (9px, cùng palette xám với các badge type khác); `bulwark_of_the_flame` nằm trong nhóm boss có tooltip gốc đang bật.
+- Rarity theo rarity gốc Cataclysm, nâng gear boss/endgame: boss/endgame lên `legendary`/`mythic`; giáp boss/mythic
+  `cursium_*`/`ignitium_*`/`monstrous_helm` lên `legendary`; `berserker_soul_amulet`/`vitality_ankh`/`ring_of_grudged`/
+  `chitin_claw` giữ `epic`; `bloom_stone_pauldrons`/`sturdy_boots` `uncommon`; còn lại `common`.
+- Không tạo definition cho `necklace_of_the_desert` vì đây là item summon/utility, không phải trang bị hay Curios.
+- Không tạo definition cho nhóm công cụ Cataclysm (`black_steel_axe`, `black_steel_hoe`, `black_steel_pickaxe`,
+  `black_steel_shovel`) vì hiện chỉ cần tooltip cho vũ khí/trang bị.
+
+### 8.2 Stats Curios Cataclysm
+
+- Các curio Cataclysm (`ring_of_grudged`, `berserker_soul_amulet`, `vitality_ankh`, `chitin_claw`, `sturdy_boots`,
+  `belt_of_*`, ...) khai báo attribute qua `ICurioItem.getAttributeModifiers(...)` thay vì `Item.Properties.attributes`,
+  nên được đọc bởi `CuriosCompat` (guard `ModList.isLoaded("curios")`).
+- `CuriosCompat` lấy danh sách slot hợp lệ từ `CuriosApi.getItemStackSlots(stack, player)`, tạo `SlotContext` cho slot đó,
+  đọc modifiers và map sang `TooltipData.Stat`; `SlotAttribute` (ví dụ `belt_of_*` +2 talisman slot) đổi thành nhãn
+  `<Tên slot> Slots`; attribute `ADD_MULTIPLIED_TOTAL` (ví dụ `+10% Attack Damage`, `-25% Armor`) hiển thị dạng phần trăm.
+- Các item Cataclysm không phải Curios vẫn dùng `ItemStatsReader` từ attribute modifiers trên item.
+
+---
+
+## 9. Legendary Monsters (`legendary_monsters`)
+
+### 9.1 Phạm vi và trạng thái definition
+
+- Scope: vũ khí, súng, giáp và khiên của Legendary Monsters 2.2.4 MC 1.21.1; bỏ qua công cụ, nguyên liệu, đạn dược,
+  rune, eye, summoner, spawn egg, sách, đĩa nhạc, smithing template và item tiện ích.
+- 39 item definition tại
+  `data/lynhansmp_rpg/rpg/items/legendary_monsters/<weapon|firearm|armor|shield>/*.json`
+  (20 weapon, 3 firearm, 11 armor, 5 shield), tất cả đang bật (mặc định `enabled` không khai báo).
+- `chorus_cannon`, `sand_cannon` và `atom_splitter` dùng `tooltip.type = "firearm"` với badge `firearm.png`;
+  `the_tesseract` vẫn là `weapon`.
+- `anchor_handle` và `somber_key` là `SwordItem` có chỉ số chiến đấu nên nằm trong nhóm weapon; `mossy_hammer` và
+  `sharp_battle_axe` cũng là weapon; `enderitium_hoe`, `enderitium_shovel`, `enderitium_axe`, `enderitium_pickaxe`
+  bị bỏ qua vì là công cụ.
+- Các item có tooltip kỹ năng/khả năng đặc biệt của mod vẫn bật (không dùng `enabled: false`); mô tả được tóm tắt
+  lại thành các dòng `passive` tiếng Anh theo phong cách Cataclysm (xuống dòng bằng `\n` khi có nhiều ý).
+- Các item chỉ có mô tả bị động/miễn nhiễm giữ passive tóm tắt (`shulker_helmet`, `chorus_mask`, `atmospheric_boots`,
+  `blastproof_helmet`, `annihilator_boots`, `dinosaur_bone_shield`); `shattered_greatsword` và `resurrected_javelin`
+  giữ câu flavor trong `lore`.
+- Rarity theo rarity gốc của mod: 31 `epic`, `golden_halbert` `rare`, còn lại `common`.
+- Tất cả dùng `stats.mode = "auto"` và `attribute_tooltips = false`.

@@ -34,6 +34,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
         if (targetClassName.startsWith("dev.obscuria.tooltips.")) return obscurePresent;
         if (targetClassName.startsWith("io.redspace.ironsspellbooks.")) return ironsPresent;
         if (targetClassName.startsWith("org.holy.unraveling_spells.")) return unravelingPresent;
+        if (mixinClassName.endsWith(".ItemNameMixin")) return ironsPresent;
         return true;
     }
 

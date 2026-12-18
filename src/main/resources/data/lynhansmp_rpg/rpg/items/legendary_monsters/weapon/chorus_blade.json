@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:chorus_blade",
+  "rarity": "common",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Right-click to teleport to a random nearby location, useful for dodging attacks",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}
