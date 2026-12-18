@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Hold right-click for 3 seconds to charge\nWhen released, summons a Flame Strike in the direction you are facing\n&c&oWARNING: &7&oItems may be lost when the Flame Strike explodes",
+    "passive": "&7Hold right-click for 3s to charge\nWhen released, summons a Flame Strike in the direction you are facing\n&c&oWARNING: &7&oItems may be lost when the Flame Strike explodes",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Revives you with 5 HP upon death and grants 5 seconds of invincibility. Afterwards, you are debuffed for 6 minutes and cannot be revived during that time",
+    "passive": "&7Revives you with 5 HP upon death and grants 5s of invincibility. Afterwards, you are debuffed for 6 minutes and cannot be revived during that time",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Hold right-click for 1 second to push nearby entities and inflict Blazing Brand\nRelease to charge forward",
+    "passive": "&7Hold right-click for 1s to push nearby entities and inflict Blazing Brand\nRelease to charge forward",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
