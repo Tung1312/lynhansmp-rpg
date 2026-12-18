@@ -66,7 +66,7 @@ public final class TagBadgeRenderer {
     @Nullable
     private static ResourceLocation badge(@Nullable String name, String kind) {
         if (name == null) return null;
-        return ResourceLocation.tryBuild(LynhanSmpRpg.MOD_ID, "texture/tags/" + kind + "/" + name + ".png");
+        return ResourceLocation.tryBuild(LynhanSmpRpg.MOD_ID, "textures/tags/" + kind + "/" + name + ".png");
     }
 
     private static void blit(GuiGraphics graphics, ResourceLocation id, int x, int y, int width) {

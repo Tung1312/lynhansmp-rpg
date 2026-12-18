@@ -1,5 +1,22 @@
 # Worklog
 
+## 2026-12-18 — Gộp texture, dependency Modrinth Maven, tài liệu cho AI Agent
+
+- Gộp hai thư mục texture trong `assets/lynhansmp_rpg/`: chuyển `texture/tags/**` và `texture/tooltips/qmark.png`
+  sang `textures/` (chuẩn Minecraft), xóa thư mục `texture/` cũ; cập nhật `TagBadgeRenderer`,
+  `ClientLynhanTooltipBody`, `README.md`, `docs/FEATURES.md`, `docs/WORKLOG.md`.
+- Bỏ cơ chế `libs/*.jar` trong `build.gradle`; thêm repo Modrinth Maven và khai báo 14 dependency bằng
+  version ID trong `gradle.properties` (Iron's Spellbooks, Curios, owo-lib, Obscure Tooltips, Fragmentum,
+  Unraveling Spells, GeckoLib, Player Animator, Iron's Lib, Cataclysm, Lionfish API, Legendary Monsters,
+  Iron's Artifice, EMI). Xóa thư mục `libs/` rỗng; cập nhật `README.md` ghi chú cache/offline.
+- Tạo `AGENTS.md`: định vị dự án là mod tích hợp/gắn kết các mod (mixin/event hook + hệ RPG dùng chung,
+  tooltip chỉ là một phần), bản đồ repo, bảng mixin/hook, schema datapack, quy ước và gotchas cho AI Agent.
+- Cập nhật toàn bộ `README.md`, `docs/README.md`, `docs/GOALS.md`, `docs/ARCHITECTURE.md`,
+  `docs/FEATURES.md`, `docs/ROADMAP.md` theo định vị trên; bổ sung tài liệu HUD client, `ItemNameMixin`,
+  `ManaBarOverlayMixin`, upgrade stats Iron's và 2 namespace `irons_artifice`/`artifice_heavy_artillery`
+  (tổng 209 item definition, 5 namespace).
+- `./gradlew build --console=plain` thành công sau thay đổi texture và dependency mới.
+
 ## 2026-12-17 — Cataclysm equipment definitions + `enabled` staging + Curios stats chung
 
 - Thêm field `enabled` (mặc định `true`) vào `ItemDefinition`/`ItemDefinitionParser`; `ItemDefinitionManager`
@@ -19,7 +36,7 @@
   (cần khởi động lại client hoàn toàn để thử parser/curios mới).
 - Theo phản hồi sau kiểm tra: xóa category `tool` của Cataclysm (4 file black steel axe/hoe/pickaxe/shovel), còn 51
   definition; giữ nguyên `armorPreviewEnabled = false` trong config Obscure của môi trường `run/`.
-- Thêm tooltip type/badge `shield`: tạo `assets/lynhansmp_rpg/texture/tags/type/shield.png`; chuyển 3 definition khiên
+- Thêm tooltip type/badge `shield`: tạo `assets/lynhansmp_rpg/textures/tags/type/shield.png`; chuyển 3 definition khiên
   Cataclysm (`azure_sea_shield`, `black_steel_targe`, `bulwark_of_the_flame`) sang `cataclysm/shield/` với
   `tooltip.type = "shield"`. Tổng 51 file: 25 weapon, 13 armor, 3 shield, 7 accessory, 2 necklace, 1 ring.
 - Sau khi review hoàn tất, bỏ `"enabled": false` khỏi toàn bộ item Cataclysm; cả 51 definition đang bật và được áp dụng
@@ -57,8 +74,6 @@
   no-op với rarity ngoài tiến trình và dừng ở mythic.
   resolve rarity hiệu lực (gồm scroll rarity) và accent theo rarity; sync thêm map rarity definitions qua payload.
 - `./gradlew build --console=plain` thành công.
-
-# Worklog
 
 ## 2026-12-16 — Gom nhóm item theo category + passive/lore ảnh hưởng width
 

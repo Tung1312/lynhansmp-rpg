@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
@@ -33,11 +34,12 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     private static final int UNLEARNED_ICON_BOTTOM_PADDING = 4;
     private static final int SECTION_PADDING = 4;
     private static final ResourceLocation LOCK_ICON =
-            ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "texture/tooltips/qmark.png");
+            ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "textures/tooltips/qmark.png");
 
     private final LynhanTooltipBody body;
     private Layout layout;
     private Font layoutFont;
+    private boolean layoutShift;
 
     public ClientLynhanTooltipBody(LynhanTooltipBody body) {
         this.body = body;
@@ -158,13 +160,15 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     }
 
     private Layout layout(Font font) {
-        if (layout != null && layoutFont == font) return layout;
-        layout = buildLayout(font);
+        boolean shift = Screen.hasShiftDown();
+        if (layout != null && layoutFont == font && layoutShift == shift) return layout;
+        layout = buildLayout(font, shift);
         layoutFont = font;
+        layoutShift = shift;
         return layout;
     }
 
-    private Layout buildLayout(Font font) {
+    private Layout buildLayout(Font font, boolean shift) {
         Layout built = new Layout();
         TooltipData data = body.data();
         int maxWidth = maxContentWidth(data);
@@ -177,9 +181,16 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.addText(font, note.copy(), 0, maxWidth);
         }
 
+        if (!body.slotLines().isEmpty()) {
+            for (Component line : body.slotLines()) {
+                built.addText(font, line.copy(), 0, maxWidth);
+            }
+            built.y += SECTION_PADDING;
+        }
+
         for (TooltipData.Stat stat : body.stats()) {
             Component label = stat.labelComponent();
-            FormattedCharSequence value = sequence(stat.valueComponent());
+            FormattedCharSequence value = sequence(stat.valueComponent(shift));
             int valueWidth = font.width(value);
             int availableLabel = Math.max(1, maxWidth - STAT_GAP - valueWidth);
             List<FormattedCharSequence> labels = font.width(sequence(label)) <= availableLabel
@@ -191,11 +202,16 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             built.y += SECTION_PADDING;
         }
 
+        if (!body.orbTooltipLines().isEmpty()) {
+            for (Component line : body.orbTooltipLines()) {
+                built.addText(font, line.copy(), 0, maxWidth);
+            }
+            built.y += SECTION_PADDING;
+        }
+
         if (!data.passive().isEmpty()) {
             for (Component line : data.passive()) {
-                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent))
-                        .append(line.copy());
-                built.addText(font, bullet, 0, maxWidth);
+                built.addText(font, line.copy(), 0, maxWidth);
             }
             built.y += SECTION_PADDING;
         }
@@ -214,7 +230,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
         boolean hasSpells = !body.spells().isEmpty();
         boolean hasImbue = !body.imbueLines().isEmpty();
-        boolean spellbookGrid = hasSpells && "spellbook".equals(data.type());
+        boolean spellbookGrid = hasSpells && body.spellbook();
         boolean hasImbuedSection = !spellbookGrid && (hasSpells || hasImbue);
         if (spellbookGrid || hasImbuedSection) {
             built.separator(built.y + 2);
