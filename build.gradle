@@ -58,6 +58,10 @@ dependencies {
     runtimeOnly "maven.modrinth:legendary-monsters:${legendary_monsters_version}"
     runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
     runtimeOnly "maven.modrinth:emi:${emi_version}"
+
+    // Local jars kept in libs/ (Archaion + its required AAA Particles dependency).
+    runtimeOnly files('libs/aaa_particles-neoforge-1.21.1-2.3.4.jar')
+    runtimeOnly files('libs/archaion-1.21.1-1.4.5.jar')
 }
 
 def expandProps = [
