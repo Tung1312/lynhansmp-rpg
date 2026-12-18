@@ -2,7 +2,7 @@
   "item": "irons_spellbooks:netherite_spell_book",
   "rarity": "epic",
   "tooltip": {
-    "type": "spellbook",
+    "type": "accessory",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

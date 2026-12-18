@@ -3,6 +3,7 @@ package com.lynhansmp.rpg.mixin;
 import com.lynhansmp.rpg.client.ObscureTooltipCenter;
 import com.lynhansmp.rpg.client.TagBadgeRenderer;
 import com.lynhansmp.rpg.client.TooltipDebug;
+import com.lynhansmp.rpg.client.TooltipSeparator;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.lynhansmp.rpg.tooltip.TooltipManager;
 import dev.obscuria.tooltips.client.TooltipState;
@@ -54,7 +55,7 @@ public abstract class HeaderComponentMixin {
         if (TooltipDebug.showVanilla()) return;
         TooltipData data = TooltipManager.find(state.stack);
         if (data != null && TagBadgeRenderer.hasTags(data, state.stack)) {
-            int tagBottom = (drawDelimiter() ? 26 : 24) + TagBadgeRenderer.HEIGHT + TAG_BOTTOM_PADDING;
+            int tagBottom = 26 + TagBadgeRenderer.HEIGHT + TAG_BOTTOM_PADDING;
             cir.setReturnValue(Math.max(cir.getReturnValue(), tagBottom));
         }
     }
@@ -66,7 +67,10 @@ public abstract class HeaderComponentMixin {
         if (data == null || !TagBadgeRenderer.hasTags(data, state.stack)) return;
         int width = ObscureTooltipCenter.contentWidth();
         if (width <= 0) return;
-        int tagY = y + (drawDelimiter() ? 26 : 24);
+        if (!drawDelimiter()) {
+            TooltipSeparator.draw(graphics, x, y + 22, width);
+        }
+        int tagY = y + 26;
         TagBadgeRenderer.render(data, state.stack, graphics, x, tagY, width);
     }
 

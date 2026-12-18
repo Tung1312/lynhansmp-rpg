@@ -2,7 +2,7 @@
   "item": "irons_spellbooks:heavy_chain_necklace",
   "rarity": "rare",
   "tooltip": {
-    "type": "necklace",
+    "type": "accessory",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

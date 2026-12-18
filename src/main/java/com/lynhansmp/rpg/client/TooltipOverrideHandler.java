@@ -4,6 +4,7 @@ import com.lynhansmp.rpg.LynhanSmpRpg;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import com.lynhansmp.rpg.tooltip.TooltipManager;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -24,6 +25,11 @@ public final class TooltipOverrideHandler {
 
         List<Component> lines = event.getToolTip();
         if (lines.isEmpty()) return;
+
+        ChatFormatting nameColor = TooltipRarity.nameColor(TooltipRarity.effectiveRarity(stack));
+        if (nameColor != null) {
+            lines.set(0, lines.get(0).copy().withStyle(nameColor));
+        }
 
         if (data.replaceVanilla()) {
             lines.subList(1, lines.size()).clear();

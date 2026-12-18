@@ -2,13 +2,17 @@ package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
@@ -36,5 +40,30 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerTooltipFactories(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(LynhanTooltipBody.class, ClientLynhanTooltipBody::new);
+    }
+
+    @SubscribeEvent
+    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.ARMOR_LEVEL,
+                ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "health_bar"),
+                HealthBarOverlay.instance);
+        event.wrapLayer(VanillaGuiLayers.SELECTED_ITEM_NAME, layer -> (graphics, partialTick) -> {
+            graphics.pose().pushPose();
+            graphics.pose().translate(0.0F, -10.0F, 0.0F);
+            layer.render(graphics, partialTick);
+            graphics.pose().popPose();
+        });
+    }
+
+    @SubscribeEvent
+    public static void hideVanillaHealthAndHunger(RenderGuiLayerEvent.Pre event) {
+        if (VanillaGuiLayers.PLAYER_HEALTH.equals(event.getName())
+                || VanillaGuiLayers.ARMOR_LEVEL.equals(event.getName())) {
+            event.setCanceled(true);
+        } else if (VanillaGuiLayers.FOOD_LEVEL.equals(event.getName())) {
+            event.setCanceled(true);
+            // Preserve the food row's height so Iron's Hunger-anchored mana bar stays level with our health bar.
+            Minecraft.getInstance().gui.rightHeight += 10;
+        }
     }
 }

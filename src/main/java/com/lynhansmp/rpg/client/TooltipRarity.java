@@ -2,6 +2,7 @@ package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.compat.IronsSpellbooksCompat;
 import com.lynhansmp.rpg.data.RarityDefaults;
+import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
@@ -25,5 +26,23 @@ public final class TooltipRarity {
     public static TextColor accent(ItemStack stack) {
         TextColor accent = RarityDefaults.accentFor(effectiveRarity(stack));
         return accent != null ? accent : TextColor.fromLegacyFormat(ChatFormatting.AQUA);
+    }
+
+    /**
+     * Minecraft base color used for the tooltip title by rarity.
+     * Rarities without an explicit mapping keep their default tooltip color.
+     */
+    @Nullable
+    public static ChatFormatting nameColor(@Nullable String rarity) {
+        if (rarity == null || rarity.isBlank()) return null;
+        return switch (rarity.toLowerCase(Locale.ROOT)) {
+            case "common" -> ChatFormatting.WHITE;
+            case "uncommon" -> ChatFormatting.GREEN;
+            case "rare" -> ChatFormatting.AQUA;
+            case "epic" -> ChatFormatting.LIGHT_PURPLE;
+            case "legendary" -> ChatFormatting.GOLD;
+            case "mythic" -> ChatFormatting.RED;
+            default -> null;
+        };
     }
 }
