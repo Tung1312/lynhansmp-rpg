@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Flame Reflex",
+    "passive": "&6Flame Reflex",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

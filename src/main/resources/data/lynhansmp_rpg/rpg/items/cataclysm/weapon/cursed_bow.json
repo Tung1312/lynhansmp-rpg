@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Shoots 3 Phantom Arrows\nShoots 2 if using special arrow",
+    "passive": "&7Shoots 3 &bPhantom Arrows&7\nShoots 2 if using special arrow",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

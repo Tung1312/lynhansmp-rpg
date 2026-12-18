@@ -3,7 +3,7 @@
   "rarity": "common",
   "tooltip": {
     "type": "accessory",
-    "passive": "&7Block the looting of Koboleton",
+    "passive": "&7Block the looting of &fKoboleton",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

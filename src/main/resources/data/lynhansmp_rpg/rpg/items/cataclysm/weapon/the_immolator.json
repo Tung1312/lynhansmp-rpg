@@ -3,7 +3,7 @@
   "rarity": "mythic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Higher Critical Damage\nDeals Critical Damage to targets afflicted with Blazing Brand\nIf held in both hands, it can be charged for 2s to summon Flame Strike",
+    "passive": "&7Higher Critical Damage\nDeals Critical Damage to targets afflicted with &cBlazing Brand&7\nIf held in both hands, it can be charged for 2s to summon &6Flame Strike",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

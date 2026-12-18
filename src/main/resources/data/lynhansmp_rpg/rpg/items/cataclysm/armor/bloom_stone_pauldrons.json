@@ -3,7 +3,7 @@
   "rarity": "uncommon",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Press Y to fire Amethyst Clusters around you that damage entities",
+    "passive": "&7Press Y to fire &dAmethyst Clusters&7 around you that damage entities",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

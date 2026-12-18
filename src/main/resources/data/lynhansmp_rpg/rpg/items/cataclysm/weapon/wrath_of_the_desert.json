@@ -3,7 +3,7 @@
   "rarity": "mythic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Shoots 3 Cursed Sandstorms",
+    "passive": "&7Shoots 3 &bCursed Sandstorms",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Right-click to summon a Void Vortex",
+    "passive": "&7Right-click to summon a &5Void Vortex",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

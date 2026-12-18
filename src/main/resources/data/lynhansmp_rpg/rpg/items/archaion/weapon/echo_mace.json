@@ -1,0 +1,14 @@
+{
+  "item": "archaion:echo_mace",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Launches an &bEcho Mace &7that ricochets off terrain and mobs up to 4 times, growing stronger with each hit\nAllows off-hand items to be used while sneaking",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

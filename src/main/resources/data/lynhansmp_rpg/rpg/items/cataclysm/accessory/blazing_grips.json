@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "accessory",
-    "passive": "&7On hit, there is a chance to inflict Blazing Brand",
+    "passive": "&7On hit, there is a chance to inflict &cBlazing Brand",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
