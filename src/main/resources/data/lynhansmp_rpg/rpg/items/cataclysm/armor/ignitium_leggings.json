@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "armor",
-    "passive": "&6Flame Reflex",
+    "passive": "&7When attacked, has a 50% chance to burn the attacker and inflicting &cBlazing Brand&7 for 5s",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
