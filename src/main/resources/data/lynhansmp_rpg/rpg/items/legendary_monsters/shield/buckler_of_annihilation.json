@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "shield",
-    "passive": "&7",
+    "passive": "&7Hold right-click + shift for 0.5s to perform an area attack and fire 3 small Annihilation Bombs (8 bypass-armor damage)\nArea attacks trigger a cooldown on hit",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

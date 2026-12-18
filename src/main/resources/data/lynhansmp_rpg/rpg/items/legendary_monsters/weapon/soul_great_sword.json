@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7",
+    "passive": "&7Right-click to Parry, dealing weapon damage plus 30% of reflected damage and healing you for 20% of your max HP\nCannot parry damage that bypasses armor\nShift + right-click while looking at an entity within 10 blocks for 1s to release homing Phantom Daggers",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

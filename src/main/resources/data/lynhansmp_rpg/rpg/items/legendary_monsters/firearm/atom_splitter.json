@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "firearm",
-    "passive": "&7",
+    "passive": "&7Hold right-click for 1.5s to fire an Annihilation Beam\nShift + hold right-click for 1.5s to fire a Cluster Annihilation Bomb\nUnbreakable; reloads automatically from Bottles of Annihilation in your inventory",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

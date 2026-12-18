@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "shield",
-    "passive": "&7",
+    "passive": "&7Blocking has a 60% chance to inflict Levitation on attackers",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

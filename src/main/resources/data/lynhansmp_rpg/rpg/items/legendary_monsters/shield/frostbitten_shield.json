@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "shield",
-    "passive": "&7",
+    "passive": "&7Blocking freezes attackers for 3 seconds",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

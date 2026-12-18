@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "armor",
-    "passive": "&7",
+    "passive": "&7Critical hits have a 25% chance to trigger a bypass-armor AOE dealing half your weapon damage",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

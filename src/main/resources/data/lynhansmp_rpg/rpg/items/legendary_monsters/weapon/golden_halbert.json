@@ -3,7 +3,7 @@
   "rarity": "rare",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7",
+    "passive": "&7Critical hits have a 25% chance to inflict Bleeding",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

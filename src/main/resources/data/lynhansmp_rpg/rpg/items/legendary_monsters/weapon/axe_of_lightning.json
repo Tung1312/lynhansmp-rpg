@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7",
+    "passive": "&7Right-click to summon a Lightning Strike (9 damage per tick, bypasses armor)\nRight-click a block to send an Electric Burst shockwave in the direction you are looking",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

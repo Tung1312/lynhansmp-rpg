@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "armor",
-    "passive": "&7",
+    "passive": "&7Press R to spawn poison clouds around you that damage mobs and heal you",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

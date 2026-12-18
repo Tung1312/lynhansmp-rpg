@@ -3,7 +3,7 @@
   "rarity": "common",
   "tooltip": {
     "type": "firearm",
-    "passive": "&7",
+    "passive": "&7Hold right-click for 1.5s to fire a Chorus Bomb that inflicts Chorus Infection",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

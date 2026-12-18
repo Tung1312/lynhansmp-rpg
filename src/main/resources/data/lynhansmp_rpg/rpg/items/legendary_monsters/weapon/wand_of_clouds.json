@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7",
+    "passive": "&7Right-click an entity to summon one large explosive cloud (14 damage) and three small explosive clouds (5 damage each) above nearby enemies",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

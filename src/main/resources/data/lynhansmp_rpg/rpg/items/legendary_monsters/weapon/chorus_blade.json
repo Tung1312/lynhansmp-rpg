@@ -3,7 +3,7 @@
   "rarity": "common",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7",
+    "passive": "&7Right-click to teleport to a random nearby location, useful for dodging attacks",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

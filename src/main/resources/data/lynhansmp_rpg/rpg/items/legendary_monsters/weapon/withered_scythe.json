@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7",
+    "passive": "&7Hold right-click to charge forward and damage entities in your path",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

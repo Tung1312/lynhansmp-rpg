@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "armor",
-    "passive": "&7",
+    "passive": "&7Press X while walking to spread fire at your position",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

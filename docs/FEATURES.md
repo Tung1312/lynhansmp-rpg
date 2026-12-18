@@ -315,8 +315,8 @@ mới chỉ nằm trong roadmap.
 - `anchor_handle` và `somber_key` là `SwordItem` có chỉ số chiến đấu nên nằm trong nhóm weapon; `mossy_hammer` và
   `sharp_battle_axe` cũng là weapon; `enderitium_hoe`, `enderitium_shovel`, `enderitium_axe`, `enderitium_pickaxe`
   bị bỏ qua vì là công cụ.
-- Các item có tooltip kỹ năng/khả năng đặc biệt của mod vẫn bật (không dùng `enabled: false`) và chỉ khai báo
-  `"passive": "&7"` để giữ chỗ, không chép mô tả kỹ năng.
+- Các item có tooltip kỹ năng/khả năng đặc biệt của mod vẫn bật (không dùng `enabled: false`); mô tả được tóm tắt
+  lại thành các dòng `passive` tiếng Anh theo phong cách Cataclysm (xuống dòng bằng `\n` khi có nhiều ý).
 - Các item chỉ có mô tả bị động/miễn nhiễm giữ passive tóm tắt (`shulker_helmet`, `chorus_mask`, `atmospheric_boots`,
   `blastproof_helmet`, `annihilator_boots`, `dinosaur_bone_shield`); `shattered_greatsword` và `resurrected_javelin`
   giữ câu flavor trong `lore`.

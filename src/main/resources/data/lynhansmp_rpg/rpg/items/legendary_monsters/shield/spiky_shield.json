@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "shield",
-    "passive": "&7",
+    "passive": "&7Blocking has a 50% chance to reflect damage back at the attacker\nReflects 5 + 25% of the attacker's damage",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

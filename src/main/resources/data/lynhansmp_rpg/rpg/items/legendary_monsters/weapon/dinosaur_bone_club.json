@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7",
+    "passive": "&7Right-click on a block to spawn circular shockwaves",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
