@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:frostbitten_shield",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "shield",
+    "passive": "&7",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

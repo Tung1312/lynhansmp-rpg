@@ -1,0 +1,14 @@
+{
+  "item": "legendary_monsters:withered_scythe",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

@@ -298,3 +298,27 @@ mới chỉ nằm trong roadmap.
   đọc modifiers và map sang `TooltipData.Stat`; `SlotAttribute` (ví dụ `belt_of_*` +2 talisman slot) đổi thành nhãn
   `<Tên slot> Slots`; attribute `ADD_MULTIPLIED_TOTAL` (ví dụ `+10% Attack Damage`, `-25% Armor`) hiển thị dạng phần trăm.
 - Các item Cataclysm không phải Curios vẫn dùng `ItemStatsReader` từ attribute modifiers trên item.
+
+---
+
+## 9. Legendary Monsters (`legendary_monsters`)
+
+### 9.1 Phạm vi và trạng thái definition
+
+- Scope: vũ khí, súng, giáp và khiên của Legendary Monsters 2.2.4 MC 1.21.1; bỏ qua công cụ, nguyên liệu, đạn dược,
+  rune, eye, summoner, spawn egg, sách, đĩa nhạc, smithing template và item tiện ích.
+- 39 item definition tại
+  `data/lynhansmp_rpg/rpg/items/legendary_monsters/<weapon|firearm|armor|shield>/*.json`
+  (20 weapon, 3 firearm, 11 armor, 5 shield), tất cả đang bật (mặc định `enabled` không khai báo).
+- `chorus_cannon`, `sand_cannon` và `atom_splitter` dùng `tooltip.type = "firearm"` với badge `firearm.png`;
+  `the_tesseract` vẫn là `weapon`.
+- `anchor_handle` và `somber_key` là `SwordItem` có chỉ số chiến đấu nên nằm trong nhóm weapon; `mossy_hammer` và
+  `sharp_battle_axe` cũng là weapon; `enderitium_hoe`, `enderitium_shovel`, `enderitium_axe`, `enderitium_pickaxe`
+  bị bỏ qua vì là công cụ.
+- Các item có tooltip kỹ năng/khả năng đặc biệt của mod vẫn bật (không dùng `enabled: false`) và chỉ khai báo
+  `"passive": "&7"` để giữ chỗ, không chép mô tả kỹ năng.
+- Các item chỉ có mô tả bị động/miễn nhiễm giữ passive tóm tắt (`shulker_helmet`, `chorus_mask`, `atmospheric_boots`,
+  `blastproof_helmet`, `annihilator_boots`, `dinosaur_bone_shield`); `shattered_greatsword` và `resurrected_javelin`
+  giữ câu flavor trong `lore`.
+- Rarity theo rarity gốc của mod: 31 `epic`, `golden_halbert` `rare`, còn lại `common`.
+- Tất cả dùng `stats.mode = "auto"` và `attribute_tooltips = false`.

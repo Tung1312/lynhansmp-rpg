@@ -1,7 +1,7 @@
 # LynhanSMP RPG (`lynhansmp_rpg`)
 
 Mod NeoForge 1.21.1 cung cấp lớp RPG data-driven và tooltip tùy chỉnh cho modpack LynhanSMP.
-Hiện tại mod tập trung vào tooltip/equipment của Iron's Spellbooks và L_Ender's Cataclysm, rarity theo từng item
+Hiện tại mod tập trung vào tooltip/equipment của Iron's Spellbooks, L_Ender's Cataclysm và Legendary Monsters, rarity theo từng item
 instance, style/hiệu ứng Obscure Tooltips và công cụ debug rarity trong game.
 
 - NeoForge `21.1.268`, Minecraft `1.21.1`, Java 21
@@ -23,6 +23,7 @@ Các jar mod đích đặt trong `libs/` (đã ignore, không commit) và đư�
 - Iron's Spellbooks `1.21.1-3.16.4`, Iron's Lib, GeckoLib, Curios, Player Animator
   (compat được bảo vệ bằng `ModList.isLoaded("irons_spellbooks")`, `ModList.isLoaded("curios")`)
 - L_Ender's Cataclysm `1.21.1-3.33` (chỉ cần cho dữ liệu/tooltip item Cataclysm, không inject Java)
+- Legendary Monsters `2.2.4 MC 1.21.1` (chỉ cần cho dữ liệu/tooltip item Legendary Monsters, không inject Java)
 
 ## Lệnh
 
@@ -54,6 +55,8 @@ Gradle tự tải JDK 21 nếu máy chưa có (foojay resolver trong `settings.g
 - **Iron's Spellbooks**: 107 item definition (spellbook, vũ khí, giáp, ring/necklace, scroll).
 - **L_Ender's Cataclysm**: 51 item definition cho vũ khí/khiên/giáp/Curios (25 weapon, 13 armor, 3 shield,
   7 accessory, 2 necklace, 1 ring), tất cả đang bật; category `tool` đã được bỏ.
+- **Legendary Monsters**: 39 item definition cho vũ khí/súng/giáp/khiên (20 weapon, 3 firearm, 11 armor, 5 shield),
+  tất cả đang bật; bỏ qua công cụ và item không phải trang bị.
 - **Debug UI rarity** bằng owo-lib (`F8`): chọn item, gán rarity, copy entry hoặc ghi trực tiếp vào field `rarity`
   của item definition nguồn.
 
