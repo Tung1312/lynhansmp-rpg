@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Protects the wearer from Weakness and Slowness",
+    "passive": "&7Protects the wearer from &fWeakness&7 and &fSlowness",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

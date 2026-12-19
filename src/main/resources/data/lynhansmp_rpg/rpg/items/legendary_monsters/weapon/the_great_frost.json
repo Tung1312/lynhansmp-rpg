@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Right-click to summon Ice Spikes\nShift + right-click on a block to summon Ice Spikes around you",
+    "passive": "&7Right-click to summon &bIce Spikes&7\nShift + right-click on a block to summon &bIce Spikes&7 around you",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
