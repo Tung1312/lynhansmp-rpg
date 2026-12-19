@@ -211,7 +211,9 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
 
         if (!data.passive().isEmpty()) {
             for (Component line : data.passive()) {
-                built.addText(font, line.copy(), 0, maxWidth);
+                Component bullet = Component.literal("✦ ").withStyle(Style.EMPTY.withColor(accent))
+                        .append(line.copy());
+                built.addText(font, bullet, 0, maxWidth);
             }
             built.y += SECTION_PADDING;
         }
