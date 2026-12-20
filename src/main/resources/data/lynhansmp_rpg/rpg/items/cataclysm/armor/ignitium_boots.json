@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Lava Walker",
+    "passive": "&7Allows you to walk on lava",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

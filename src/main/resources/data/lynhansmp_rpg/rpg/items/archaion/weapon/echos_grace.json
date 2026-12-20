@@ -1,0 +1,14 @@
+{
+  "item": "archaion:echos_grace",
+  "rarity": "legendary",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Fires &bEcho Charges &7without consuming ammunition\nCan be enchanted with &fMultishot&7 and &fQuick Charge",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Right-click to shoot a Lightning Spear",
+    "passive": "&7Right-click to shoot a &bLightning Spear",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

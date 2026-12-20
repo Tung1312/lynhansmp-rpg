@@ -1,5 +1,11 @@
 # Worklog
 
+## 2026-12-19 — Khôi phục bullet `✦` cho passive tooltip
+
+- `ClientLynhanTooltipBody`: khôi phục tiền tố `✦ ` màu accent (theo rarity) trước mỗi dòng `passive`;
+  bullet bị bỏ nhầm trong commit `63b019f` (unify accessory tooltip handling).
+- `./gradlew build --console=plain` thành công; kiểm tra hiển thị trong `./gradlew runClient` (restart client).
+
 ## 2026-12-18 — Gộp texture, dependency Modrinth Maven, tài liệu cho AI Agent
 
 - Gộp hai thư mục texture trong `assets/lynhansmp_rpg/`: chuyển `texture/tags/**` và `texture/tooltips/qmark.png`

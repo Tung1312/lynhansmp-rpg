@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Press C to give Glowing effect to entities near you",
+    "passive": "&7Press C to give &fGlowing&7 effect to entities near you",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

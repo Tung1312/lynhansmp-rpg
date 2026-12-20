@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Hold and release right-click to charge forward, summoning Phantom Halberds from the ground along your path\nWhen released while sneaking, summons Phantom Halberds in a spiral pattern",
+    "passive": "&7Hold and release right-click to charge forward, summoning &bPhantom Halberds&7 from the ground along your path\nWhen released while sneaking, summons &bPhantom Halberds&7 in a spiral pattern",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

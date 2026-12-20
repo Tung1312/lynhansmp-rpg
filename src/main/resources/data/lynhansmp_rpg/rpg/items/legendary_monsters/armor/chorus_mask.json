@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Protects the wearer from Chorus Infection",
+    "passive": "&7Protects the wearer from &dChorus Infection",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

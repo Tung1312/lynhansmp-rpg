@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Protects the wearer from Levitation",
+    "passive": "&7Protects the wearer from &fLevitation",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

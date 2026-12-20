@@ -3,7 +3,7 @@
   "rarity": "legendary",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Press C to give Blazing Brand effect to entities near you",
+    "passive": "&7Press C to give &6Blazing Brand&7 effect to entities near you",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
