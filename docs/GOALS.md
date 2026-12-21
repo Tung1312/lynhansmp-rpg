@@ -35,8 +35,8 @@ Tooltip/rarity/badge là **một phần tính năng chính** đã hoàn thiện,
 
 ### Hệ thống RPG data-driven
 
-- 209 item definition từ server datapack: `irons_spellbooks` 107, `cataclysm` 51,
-  `legendary_monsters` 39, `irons_artifice` 9, `artifice_heavy_artillery` 3.
+- 244 item definition từ server datapack: `irons_spellbooks` 107, `cataclysm` 51,
+  `legendary_monsters` 39, `irons_artifice` 9, `artifice_heavy_artillery` 3, `ec_ad` 33, `archaion` 2.
 - 7 rarity definition (`common`, `uncommon`, `rare`, `epic`, `legendary`, `mythic`, `unique`) chứa
   accent, progression, style_theme.
 - Rarity gắn theo từng `ItemStack` qua DataComponent `lynhansmp_rpg:rarity`, default theo item sync từ server.
@@ -48,7 +48,8 @@ Tooltip/rarity/badge là **một phần tính năng chính** đã hoàn thiện,
 - Debug UI rarity bằng owo-lib (`F8`): gán rarity cho item đang cầm, copy entry hoặc ghi trực tiếp field
   `rarity` trong item definition nguồn.
 - Debug tooltip: giữ `Alt` xem tooltip gốc; `F9` bật/tắt mô tả spell.
-- Dependency mod được Gradle tải từ Modrinth Maven (không commit jar, không dùng `libs/`).
+- Dependency mod phần lớn được Gradle tải từ Modrinth Maven; riêng Archaion, AAA Particles và Archie's Dinosaurs
+  dùng jar local trong `libs/` (không commit jar; `Astemir Re Lib` tải từ Modrinth Maven).
 
 ### Chưa có
 

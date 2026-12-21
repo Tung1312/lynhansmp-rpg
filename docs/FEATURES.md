@@ -11,7 +11,7 @@ mới chỉ nằm trong roadmap.
 mod điều phối và sửa đổi hành vi các mod khác qua Mixin/event hook (Unraveling learn gate, tên scroll/item,
 mana bar Iron's, Obscure header/style, HUD...), đồng thời bổ sung hệ thống RPG dùng chung (item definition,
 rarity, tooltip, HUD). Tooltip/rarity/badge là **một phần tính năng chính**, không phải toàn bộ phạm vi mod.
-Cập nhật lần cuối: 2026-12-18.
+Cập nhật lần cuối: 2026-12-21.
 
 ### Phạm vi và phương pháp
 
@@ -34,14 +34,18 @@ Cập nhật lần cuối: 2026-12-18.
   (`armor`, `weapon`, `shield`, `accessory`, `spellbook`, `ring`, `necklace`, `scroll`, fallback `item`).
   `ItemDefinitionManager` parse tất cả file, chỉ đưa definition `enabled != false` vào `RarityDefaults` và
   `TooltipManager` (sắp xếp `priority` giảm dần, khớp theo item id); definition tắt vẫn được parse/validate và log số lượng.
-- **Số lượng dữ liệu**: tổng 209 item definition JSON (tất cả đang bật):
+- **Số lượng dữ liệu**: tổng 244 item definition JSON (tất cả đang bật):
   - 107 file Iron's Spellbooks tại `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json`
     (armor 53, weapon 17, spellbook 16, ring 13, necklace 7, scroll 1).
   - 51 file Cataclysm tại `data/lynhansmp_rpg/rpg/items/cataclysm/<category>/*.json`.
   - 39 file Legendary Monsters tại `data/lynhansmp_rpg/rpg/items/legendary_monsters/<category>/*.json`.
   - 9 file Iron's Artifice tại `data/lynhansmp_rpg/rpg/items/irons_artifice/<category>/*.json`.
   - 3 file Artifice Heavy Artillery tại `data/lynhansmp_rpg/rpg/items/artifice_heavy_artillery/firearm/*.json`.
-  Không còn dùng `libs/`; dependency mod được Gradle tải từ Modrinth Maven (xem `README.md`/`AGENTS.md`).
+  - 33 file Archie's Dinosaurs (`ec_ad`) tại `data/lynhansmp_rpg/rpg/items/ec_ad/<weapon|armor>/*.json`
+    (9 weapon, 24 armor).
+  - 2 file Archaion tại `data/lynhansmp_rpg/rpg/items/archaion/weapon/*.json` (2 weapon).
+  Dependency mod chủ yếu được Gradle tải từ Modrinth Maven; riêng Archaion, AAA Particles và Archie's Dinosaurs dùng jar
+  trong `libs/` (`Astemir Re Lib` tải từ Modrinth Maven; xem `README.md`/`docs/AGENTS.md`).
 - **Schema item definition hiện tại** (`ItemDefinitionParser`):
   - `item` (bắt buộc): id item duy nhất (ví dụ `irons_spellbooks:hellrazor`).
   - `enabled` (tùy chọn, mặc định `true`): đặt `false` để giữ file definition nhưng không áp dụng rarity/tooltip cho tới khi duyệt.
@@ -76,7 +80,7 @@ Cập nhật lần cuối: 2026-12-18.
 
 - **DataComponent**: `ModDataComponents.RARITY` (`lynhansmp_rpg:rarity`, kiểu `String`) gắn rarity theo từng `ItemStack`,
   cho phép modifier/nâng cấp sau này thay đổi rarity trên từng instance.
-- **Default rarity**: lấy từ field `rarity` trong các item definitions đang bật (209 file thuộc 5 namespace);
+- **Default rarity**: lấy từ field `rarity` trong các item definitions đang bật (244 file thuộc 7 namespace);
   `RarityDefaults.effectiveRarity(stack)` ưu tiên DataComponent override trên stack, fallback default item
   definition. Không còn gắn default component lúc startup.
 - **Badge renderer**: `TagBadgeRenderer` vẽ badge type từ `TooltipData.type` và badge rarity từ component thực tế của stack;
@@ -297,7 +301,8 @@ Cập nhật lần cuối: 2026-12-18.
 - `CompatLoader`/`CompatModule` là extension point hiện chưa đăng ký module nào (`MODULES` rỗng); các compat
   đang được gọi trực tiếp từ handler có guard `ModList.isLoaded`.
 - Một số chi tiết phụ thuộc cấu hình Unraveling/Iron's (ví dụ `studying_by_levels`, danh sách school blacklist).
-- Dependency mod được quản lý qua Modrinth Maven trong `build.gradle`/`gradle.properties` (xem `AGENTS.md`).
+- Dependency mod được quản lý trong `build.gradle`/`gradle.properties`: phần lớn qua Modrinth Maven, riêng Archaion,
+  AAA Particles và Archie's Dinosaurs dùng jar trong `libs/` (xem `docs/AGENTS.md`).
 
 ---
 
@@ -384,7 +389,32 @@ Cập nhật lần cuối: 2026-12-18.
 
 ---
 
-## 11. Tổng hợp điểm tích hợp mã nguồn (dành cho AI Agent)
+## 11. Archie's Dinosaurs (`ec_ad`)
+
+### 11.1 Phạm vi và trạng thái definition
+
+- Scope: vũ khí và giáp của Archie's Dinosaurs; bỏ qua nguyên liệu, fossil/egg, spawn egg, thực phẩm, đạn dược,
+  guidebook và item tiện ích.
+- 33 item definition tại `data/lynhansmp_rpg/rpg/items/ec_ad/<weapon|armor>/*.json`
+  (9 weapon, 24 armor), tất cả đang bật (mặc định `enabled` không khai báo).
+- 9 weapon: `chorus_scythe`, `lush_mace`, `rib_bow`, `sculk_bow`, và 5 bậc
+  `theri_claw_{copper,iron,gold,diamond,netherite}`.
+- 24 armor: 6 bộ `lushsaur`, `chorusoatl`, `obsidiceratops`, `sculksaur`, `coralosaur`, `therimoss` × 4 món
+  (`helmet`, `chestplate`, `leggings`, `boots`).
+- Mô tả kỹ năng gốc của mod (`appendHoverText` + lang) được đưa vào `passive`, giữ màu keyword gốc; placeholder
+  keybind `[{key:ec_ad.armor}]` được thay bằng phím mặc định `I` (`ADKeyMappings.ARMOR_ABILITY`).
+- Set bonus của mỗi bộ giáp lặp lại trên cả 4 món vì mọi lớp giáp `ec_ad` đều gắn cùng mô tả set bonus.
+- `chorus_scythe`, `lush_mace` và `theri_claw_*` có thêm dòng `Two-Handed` theo tag `ec_ad:two_handed`; giá trị
+  damage/cooldown được điền theo giá trị mod tính toán (`chorus_scythe` 16.5 damage / 20s, `lush_mace` 15.0 / 30s).
+- Rarity: toàn bộ 24 món giáp và các weapon đặc biệt (`chorus_scythe`, `lush_mace`, `sculk_bow`,
+  `theri_claw_netherite`) `epic`; `rib_bow`, `theri_claw_gold`, `theri_claw_diamond` `rare`; `theri_claw_iron`
+  `uncommon`; `theri_claw_copper` `common`.
+- Tất cả dùng `tooltip.type = "weapon"`/`"armor"`, `priority = 10`, `replace_vanilla = true`,
+  `stats.mode = "auto"` và `attribute_tooltips = false`.
+
+---
+
+## 12. Tổng hợp điểm tích hợp mã nguồn (dành cho AI Agent)
 
 - Điểm vào & đăng ký: `LynhanSmpRpg`, `ClientSetup`, `lynhansmp_rpg.mixins.json`, `ObscureMixinPlugin`.
 - Luồng dữ liệu: `RpgDataReloadListener` → `RpgDataSync` → `RpgDataSyncPayload` →

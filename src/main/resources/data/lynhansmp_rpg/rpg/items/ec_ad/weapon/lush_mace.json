@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:lush_mace",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Spin attack in a &93-block&7 radius\nDeals &915.0&7 damage and knocks back enemies\nCooldown: &930s\n&7Two-Handed",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

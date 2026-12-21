@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:coralosaur_helmet",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Press &eI&7 to summon allied Guardians\nCooldown: &915s\n&9Full Oceanic Adaptation",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

@@ -1,5 +1,18 @@
 # Worklog
 
+## 2026-12-21 — Tooltip definitions cho Archie's Dinosaurs (`ec_ad`)
+
+- Thêm 33 item definition tại `data/lynhansmp_rpg/rpg/items/ec_ad/<weapon|armor>/*.json`:
+  9 weapon và 24 armor cho 6 bộ `lushsaur`, `chorusoatl`, `obsidiceratops`, `sculksaur`, `coralosaur`, `therimoss`.
+- Đưa mô tả đặc biệt của mod vào `passive` (giữ màu keyword gốc, thay keybind bằng phím mặc định `I`, điền sẵn giá trị
+  damage/cooldown); lặp set bonus trên cả 4 món giáp; thêm dòng `Two-Handed` cho scythe, mace và theri claws.
+- Rarity: 24 món giáp cùng `chorus_scythe`, `lush_mace`, `sculk_bow`, `theri_claw_netherite` `epic`; `rib_bow`,
+  `theri_claw_gold`, `theri_claw_diamond` `rare`; `theri_claw_iron` `uncommon`; `theri_claw_copper` `common`.
+- Khai báo runtime local `libs/ec_ad-neoforge-1.21.1-1.0.10.jar` và Astemir Re Lib qua Modrinth version ID `wQkCWcQf`.
+- Cập nhật tài liệu: tổng 244 definition (7 namespace), mục 11 `ec_ad` trong `docs/FEATURES.md`, dependency local jar
+  trong `README.md`/`docs/AGENTS.md`/`docs/GOALS.md`/`docs/ROADMAP.md`/`docs/ARCHITECTURE.md`.
+- `./gradlew build --console=plain` thành công.
+
 ## 2026-12-19 — Khôi phục bullet `✦` cho passive tooltip
 
 - `ClientLynhanTooltipBody`: khôi phục tiền tố `✦ ` màu accent (theo rarity) trước mỗi dòng `passive`;

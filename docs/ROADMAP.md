@@ -1,13 +1,13 @@
 # Roadmap và tiến độ
 
-Cập nhật lần cuối: 2026-12-18
+Cập nhật lần cuối: 2026-12-21
 
 ## Tổng quan
 
 | Milestone | Trạng thái | Ghi chú |
 | --- | --- | --- |
-| M0. Scaffold NeoForge | ✅ Đã xong | Build/chạy client; dependency tải từ Modrinth Maven, không dùng `libs/` |
-| M1. Tooltip data-driven + RPG UI | ✅ Đã xong | 209 item definition (5 namespace), rarity component, spellbook/imbued spell, style/effect Obscure, HUD, debug UI |
+| M0. Scaffold NeoForge | ✅ Đã xong | Build/chạy client; dependency chủ yếu tải từ Modrinth Maven, riêng Archaion/AAA Particles/Archie's Dinosaurs dùng jar local trong `libs/` |
+| M1. Tooltip data-driven + RPG UI | ✅ Đã xong | 244 item definition (7 namespace), rarity component, spellbook/imbued spell, style/effect Obscure, HUD, debug UI |
 | M2. Tài liệu hóa kiến trúc | ✅ Đã xong | Bộ tài liệu trong `docs/` + `AGENTS.md` cho AI Agent |
 | M2.5. Tích hợp & can thiệp mod đích | 🟡 Đang làm | Đã có mixin cho Iron's/Unraveling/Obscure/vanilla HUD; mở rộng dần theo nhu cầu modpack |
 | M3. Server-authoritative item data | 🟡 Đang làm | Tooltip/rarity definition đã ở datapack + sync; còn instance data/modifier |
@@ -21,7 +21,7 @@ Cập nhật lần cuối: 2026-12-18
 - [x] Compat loader optional theo mod đích (extension point; các compat hiện gọi static có guard).
 - [x] `./gradlew build` thành công.
 - [x] `./gradlew runClient` load mod thành công.
-- [x] Chuyển dependency mod từ `libs/` sang Modrinth Maven, pin version ID trong `gradle.properties`.
+- [x] Chuyển dependency mod sang Modrinth Maven, pin version ID trong `gradle.properties`; giữ jar local trong `libs/` cho Archaion/AAA Particles/Archie's Dinosaurs.
 
 ## M1 — Tooltip
 
@@ -179,7 +179,7 @@ Chuyển nguồn dữ liệu item sang server, client chỉ nhận và render.
 - [ ] CI build.
 - [ ] Kiểm tra tự động parser/rarity/style.
 - [x] Gộp 2 thư mục texture (`texture/` + `textures/`) về `textures/` chuẩn Minecraft.
-- [x] Tự động tải mod dependency từ Modrinth Maven (không cần commit jar vào `libs/`).
+- [x] Tự động tải mod dependency từ Modrinth Maven; dùng thêm jar local trong `libs/` cho Archaion/AAA Particles/Archie's Dinosaurs.
 
 ## Câu hỏi mở
 

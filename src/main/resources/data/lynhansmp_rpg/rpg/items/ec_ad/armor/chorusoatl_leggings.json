@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:chorusoatl_leggings",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Sneak + Press &eI&7 to teleport:\nRange up to &945 blocks\n&7Cooldown: &915s\n&9Slow Falling",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}
