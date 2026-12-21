@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "weapon",
-    "passive": "&7Spin attack in a &96-block&7 radius\nDeals &916.5&7 damage and launches enemies\nCooldown: &920s\n&7Two-Handed",
+    "passive": "&7Right-click to perform a spin attack in a 6-block radius, deals 16.5 damage and launches enemies\n&7Two-Handed",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {

@@ -401,14 +401,21 @@ Cập nhật lần cuối: 2026-12-21.
   `theri_claw_{copper,iron,gold,diamond,netherite}`.
 - 24 armor: 6 bộ `lushsaur`, `chorusoatl`, `obsidiceratops`, `sculksaur`, `coralosaur`, `therimoss` × 4 món
   (`helmet`, `chestplate`, `leggings`, `boots`).
-- Mô tả kỹ năng gốc của mod (`appendHoverText` + lang) được đưa vào `passive`, giữ màu keyword gốc; placeholder
-  keybind `[{key:ec_ad.armor}]` được thay bằng phím mặc định `I` (`ADKeyMappings.ARMOR_ABILITY`).
-- Set bonus của mỗi bộ giáp lặp lại trên cả 4 món vì mọi lớp giáp `ec_ad` đều gắn cùng mô tả set bonus.
-- `chorus_scythe`, `lush_mace` và `theri_claw_*` có thêm dòng `Two-Handed` theo tag `ec_ad:two_handed`; giá trị
-  damage/cooldown được điền theo giá trị mod tính toán (`chorus_scythe` 16.5 damage / 20s, `lush_mace` 15.0 / 30s).
-- Rarity: toàn bộ 24 món giáp và các weapon đặc biệt (`chorus_scythe`, `lush_mace`, `sculk_bow`,
-  `theri_claw_netherite`) `epic`; `rib_bow`, `theri_claw_gold`, `theri_claw_diamond` `rare`; `theri_claw_iron`
-  `uncommon`; `theri_claw_copper` `common`.
+- Mô tả kỹ năng gốc của mod (`appendHoverText` + lang) được diễn đạt lại trong `passive` cho dễ đọc; người chơi
+  dùng phím mặc định `I` thay cho placeholder `[{key:ec_ad.armor}]` (`ADKeyMappings.ARMOR_ABILITY`). Set bonus ghi rõ
+  `Requires all 4 pieces to activate` ở dòng cuối (màu vàng `&e`).
+- Set bonus của mỗi bộ giáp lặp lại trên cả 4 món vì mọi lớp giáp `ec_ad` đều gắn cùng mô tả set bonus:
+  - `chorusoatl`: `Slow Falling`, `Sneak + I` teleport tối đa 45 block.
+  - `coralosaur`: `Water Breathing` + `Conduit Power`; `I` triệu hồi allied Guardians, chỉ dùng trong nước/mưa.
+  - `lushsaur`: `Resistance I`; camouflage khi sneak (50% khi di chuyển, 100% khi đứng yên).
+  - `obsidiceratops`: đi bộ trên lava, miễn nhiễm Fire & Lava damage.
+  - `sculksaur`: triệt tiêu movement/vibration noise; giữ `I` tạo explosion blind/confuse/knockback.
+  - `therimoss`: giảm 25% food exhaustion; `I` cho `Speed I` 15s.
+- `chorus_scythe`, `lush_mace` và `theri_claw_*` có thêm dòng `Two-Handed` theo tag `ec_ad:two_handed`;
+  `chorus_scythe`/`lush_mace` diễn đạt lại là right-click spin attack, damage tính toán lần lượt 16.5 và 15.0.
+- Rarity: toàn bộ 24 món giáp cùng `chorus_scythe`, `lush_mace`, `sculk_bow`, `theri_claw_netherite` `epic`;
+  `rib_bow`, `theri_claw_diamond` `rare`; `theri_claw_iron`, `theri_claw_gold` `uncommon`; `theri_claw_copper`
+  `common`.
 - Tất cả dùng `tooltip.type = "weapon"`/`"armor"`, `priority = 10`, `replace_vanilla = true`,
   `stats.mode = "auto"` và `attribute_tooltips = false`.
 

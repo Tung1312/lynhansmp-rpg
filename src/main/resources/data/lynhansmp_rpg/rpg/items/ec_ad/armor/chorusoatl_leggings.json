@@ -3,7 +3,7 @@
   "rarity": "epic",
   "tooltip": {
     "type": "armor",
-    "passive": "&7Sneak + Press &eI&7 to teleport:\nRange up to &945 blocks\n&7Cooldown: &915s\n&9Slow Falling",
+    "passive": "&7Gives the wearer &fSlow Falling&7\nSneak + I to teleport up to 45 blocks\n&eRequires all 4 pieces to activate",
     "priority": 10,
     "replace_vanilla": true,
     "stats": {
