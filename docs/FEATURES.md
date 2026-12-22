@@ -44,8 +44,8 @@ Cập nhật lần cuối: 2026-12-21.
   - 33 file Archie's Dinosaurs (`ec_ad`) tại `data/lynhansmp_rpg/rpg/items/ec_ad/<weapon|armor>/*.json`
     (9 weapon, 24 armor).
   - 2 file Archaion tại `data/lynhansmp_rpg/rpg/items/archaion/weapon/*.json` (2 weapon).
-  Dependency mod chủ yếu được Gradle tải từ Modrinth Maven; riêng Archaion, AAA Particles và Archie's Dinosaurs dùng jar
-  trong `libs/` (`Astemir Re Lib` tải từ Modrinth Maven; xem `README.md`/`docs/AGENTS.md`).
+  Dependency mod được Gradle tải tự động từ Maven (Modrinth Maven; riêng AAA Particles dùng CurseMaven vì bản
+  2.3.4 chưa có trên Modrinth; xem `README.md`/`docs/AGENTS.md`).
 - **Schema item definition hiện tại** (`ItemDefinitionParser`):
   - `item` (bắt buộc): id item duy nhất (ví dụ `irons_spellbooks:hellrazor`).
   - `enabled` (tùy chọn, mặc định `true`): đặt `false` để giữ file definition nhưng không áp dụng rarity/tooltip cho tới khi duyệt.
@@ -301,8 +301,8 @@ Cập nhật lần cuối: 2026-12-21.
 - `CompatLoader`/`CompatModule` là extension point hiện chưa đăng ký module nào (`MODULES` rỗng); các compat
   đang được gọi trực tiếp từ handler có guard `ModList.isLoaded`.
 - Một số chi tiết phụ thuộc cấu hình Unraveling/Iron's (ví dụ `studying_by_levels`, danh sách school blacklist).
-- Dependency mod được quản lý trong `build.gradle`/`gradle.properties`: phần lớn qua Modrinth Maven, riêng Archaion,
-  AAA Particles và Archie's Dinosaurs dùng jar trong `libs/` (xem `docs/AGENTS.md`).
+- Dependency mod được quản lý trong `build.gradle`/`gradle.properties` và tải tự động từ Maven (Modrinth Maven;
+  AAA Particles qua CurseMaven) — xem `docs/AGENTS.md`.
 
 ---
 

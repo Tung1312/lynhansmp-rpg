@@ -6,7 +6,7 @@ Cập nhật lần cuối: 2026-12-21
 
 | Milestone | Trạng thái | Ghi chú |
 | --- | --- | --- |
-| M0. Scaffold NeoForge | ✅ Đã xong | Build/chạy client; dependency chủ yếu tải từ Modrinth Maven, riêng Archaion/AAA Particles/Archie's Dinosaurs dùng jar local trong `libs/` |
+| M0. Scaffold NeoForge | ✅ Đã xong | Build/chạy client; dependency tải tự động từ Maven (Modrinth Maven; AAA Particles qua CurseMaven), không cần jar local |
 | M1. Tooltip data-driven + RPG UI | ✅ Đã xong | 244 item definition (7 namespace), rarity component, spellbook/imbued spell, style/effect Obscure, HUD, debug UI |
 | M2. Tài liệu hóa kiến trúc | ✅ Đã xong | Bộ tài liệu trong `docs/` + `AGENTS.md` cho AI Agent |
 | M2.5. Tích hợp & can thiệp mod đích | 🟡 Đang làm | Đã có mixin cho Iron's/Unraveling/Obscure/vanilla HUD; mở rộng dần theo nhu cầu modpack |
@@ -21,7 +21,7 @@ Cập nhật lần cuối: 2026-12-21
 - [x] Compat loader optional theo mod đích (extension point; các compat hiện gọi static có guard).
 - [x] `./gradlew build` thành công.
 - [x] `./gradlew runClient` load mod thành công.
-- [x] Chuyển dependency mod sang Modrinth Maven, pin version ID trong `gradle.properties`; giữ jar local trong `libs/` cho Archaion/AAA Particles/Archie's Dinosaurs.
+- [x] Chuyển toàn bộ dependency mod sang Maven, pin version trong `gradle.properties`: Modrinth Maven cho hầu hết mod, CurseMaven cho AAA Particles 2.3.4; bỏ jar local trong `libs/`.
 
 ## M1 — Tooltip
 
@@ -179,7 +179,7 @@ Chuyển nguồn dữ liệu item sang server, client chỉ nhận và render.
 - [ ] CI build.
 - [ ] Kiểm tra tự động parser/rarity/style.
 - [x] Gộp 2 thư mục texture (`texture/` + `textures/`) về `textures/` chuẩn Minecraft.
-- [x] Tự động tải mod dependency từ Modrinth Maven; dùng thêm jar local trong `libs/` cho Archaion/AAA Particles/Archie's Dinosaurs.
+- [x] Tự động tải toàn bộ mod dependency từ Maven (Modrinth Maven; AAA Particles qua CurseMaven); không còn jar local trong `libs/`.
 
 ## Câu hỏi mở
 

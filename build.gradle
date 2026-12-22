@@ -38,33 +38,46 @@ repositories {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
     }
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
 }
 
 dependencies {
-    // Mod APIs referenced directly in source code (compile + dev runtime).
-    implementation "maven.modrinth:irons-spells-n-spellbooks:${irons_spellbooks_version}"
-    implementation "maven.modrinth:curios:${curios_version}"
-    implementation "maven.modrinth:owo-lib:${owo_lib_version}"
+    // Dev and support mods
     implementation "maven.modrinth:obscure-tooltips:${obscure_tooltips_version}"
     implementation "maven.modrinth:fragmentum:${fragmentum_version}"
-    implementation "maven.modrinth:unraveling-the-spells:${unraveling_spells_version}"
-
-    // Runtime dependencies and mods used to test compatibility in dev.
-    runtimeOnly "maven.modrinth:geckolib:${geckolib_version}"
-    runtimeOnly "maven.modrinth:playeranimator:${playeranimator_version}"
-    runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
-    runtimeOnly "maven.modrinth:l_enders-cataclysm:${cataclysm_version}"
-    runtimeOnly "maven.modrinth:lionfish-api:${lionfish_api_version}"
-    runtimeOnly "maven.modrinth:legendary-monsters:${legendary_monsters_version}"
-    runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
+    implementation "maven.modrinth:owo-lib:${owo_lib_version}"
     runtimeOnly "maven.modrinth:emi:${emi_version}"
 
-    // Local jars kept in libs/ (Archaion + its required AAA Particles dependency).
-    runtimeOnly files('libs/aaa_particles-neoforge-1.21.1-2.3.4.jar')
-    runtimeOnly files('libs/archaion-1.21.1-1.4.5.jar')
+    // Iron's Spells n Spellbooks
+    implementation "maven.modrinth:irons-spells-n-spellbooks:${irons_spellbooks_version}"
+    implementation "maven.modrinth:unraveling-the-spells:${unraveling_spells_version}"
+    implementation "maven.modrinth:curios:${curios_version}"
+    runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
+    runtimeOnly "maven.modrinth:geckolib:${geckolib_version}"
+    runtimeOnly "maven.modrinth:playeranimator:${playeranimator_version}"
 
-    // Archie's Dinosaurs (local jar) + its required Astemir Re Lib.
-    runtimeOnly files('libs/ec_ad-neoforge-1.21.1-1.0.10.jar')
+    // Iron's Arms n Artifice
+    runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
+
+    // L'Enders Cataclysm
+    runtimeOnly "maven.modrinth:l_enders-cataclysm:${cataclysm_version}"
+    runtimeOnly "maven.modrinth:lionfish-api:${lionfish_api_version}"
+
+    // Legendary Monsters
+    runtimeOnly "maven.modrinth:legendary-monsters:${legendary_monsters_version}"
+
+    // Archaion
+    runtimeOnly "maven.modrinth:archaion:${archaion_version}"
+    runtimeOnly "curse.maven:aaa-particles-979809:${aaa_particles_file_id}"
+
+    // Archie's Dinosaurs
+    runtimeOnly "maven.modrinth:archies-dinosaurs:${archies_dinosaurs_version}"
     runtimeOnly "maven.modrinth:astemir-re-lib:${astemir_re_lib_version}"
 }
 

@@ -45,23 +45,23 @@ Cả hai đều hợp lệ, nhưng đừng mô tả dự án hẹp hơn thực t
 - Sửa Java/mixin → **phải khởi động lại client**; `/reload` chỉ nạp lại datapack JSON.
 - Sau khi sửa `build.gradle`/`gradle.properties` phải sync Gradle/IDE.
 
-### Dependency mod (Modrinth Maven + local jar cho Archaion/AAA Particles/Archie's Dinosaurs)
+### Dependency mod (Maven: Modrinth Maven + CurseMaven cho AAA Particles)
 
-Các mod phụ thuộc được khai báo trong `build.gradle`; phần lớn tải từ **Modrinth Maven**
-(`https://api.modrinth.com/maven`) với version pin trong `gradle.properties` bằng **Modrinth version ID**
-(ví dụ `irons_spellbooks_version=Gzh2DpBL`) để tránh nhầm bản Fabric/Forge khi trùng version number.
-Riêng Archaion, AAA Particles và Archie's Dinosaurs dùng `runtimeOnly files('libs/...')`; các jar này nằm trong
-`libs/` (đã gitignore) và không commit vào repo.
+Các mod phụ thuộc được khai báo trong `build.gradle` và tự động tải về Gradle cache từ Maven.
+Hầu hết lấy từ **Modrinth Maven** (`https://api.modrinth.com/maven`) với version pin trong `gradle.properties` bằng
+**Modrinth version ID** (ví dụ `irons_spellbooks_version=Gzh2DpBL`) để tránh nhầm bản Fabric/Forge khi trùng
+version number. **AAA Particles 2.3.4** (Archaion cần) chưa có trên Modrinth nên lấy từ **CurseMaven**
+(`https://cursemaven.com`, pin bằng CurseForge file ID `aaa_particles_file_id=9239339`).
+Không cần đặt sẵn jar trong `libs/` nữa; thư mục `libs/` chỉ còn trong `.gitignore` để tránh commit jar tay.
 
 - `implementation`: mod được import trực tiếp trong code — Iron's Spellbooks, Curios, owo-lib,
   Obscure Tooltips, Fragmentum, Unraveling Spells.
 - `runtimeOnly`: dependency chạy dev và mod test tương thích — GeckoLib, Player Animator, Iron's Lib,
-  Cataclysm, Lionfish API, Legendary Monsters, Iron's Artifice, EMI, Astemir Re Lib; ngoài ra Archaion, AAA Particles,
-  Archie's Dinosaurs dùng jar local trong `libs/`.
-- `libs/` nằm trong `.gitignore` để tránh vô tình commit jar; vẫn cần đặt sẵn 3 jar local khi build/run dev.
+  Cataclysm, Lionfish API, Legendary Monsters, Iron's Artifice, EMI, Archaion, AAA Particles, Archie's Dinosaurs,
+  Astemir Re Lib.
 - Gradle cache ở `~/.gradle/caches/modules-2/` tồn tại qua các lần tắt/mở máy; chỉ tải lần đầu hoặc khi đổi version.
-- Khi nâng version mod: cập nhật đúng version ID tương ứng loader NeoForge + MC 1.21.1 (hoặc thay jar local), chạy lại
-  build và kiểm tra mixin target/API vì mixin phụ thuộc chặt vào version mod đích.
+- Khi nâng version mod: cập nhật đúng version ID tương ứng loader NeoForge + MC 1.21.1 (hoặc file ID CurseForge với
+  AAA Particles), chạy lại build và kiểm tra mixin target/API vì mixin phụ thuộc chặt vào version mod đích.
 
 ## 3. Bản đồ thư mục
 
@@ -283,8 +283,8 @@ Chi tiết đầy đủ: `docs/ARCHITECTURE.md` và `docs/FEATURES.md`.
 - **Debug UI `Write to File`** ghi trực tiếp vào `src/main/resources/data/lynhansmp_rpg/rpg/items/...` trong repo;
   cẩn thận khi dùng, tránh ghi đè dữ liệu thật ngoài ý muốn.
 - **Không tự ý đổi schema legacy** nếu chưa cập nhật parser + toàn bộ 244 file data + docs.
-- **Không commit jar mod**; dependency Modrinth đi qua `build.gradle`/`gradle.properties`, còn Archaion/AAA Particles/
-  Archie's Dinosaurs dùng jar local trong `libs/` (đã gitignore).
+- **Không commit jar mod**; mọi dependency (kể cả Archaion, AAA Particles, Archie's Dinosaurs) đi qua Maven trong
+  `build.gradle`/`gradle.properties` (Modrinth Maven, riêng AAA Particles dùng CurseMaven).
 - **Ngôn ngữ**: tài liệu viết tiếng Việt; tên class/method/identifier giữ tiếng Anh; comment code hiện chủ yếu tiếng Anh.
 - **Định dạng**: Java 21, 4 space, không thêm dependency ngoài nếu không cần; giữ pattern hiện có (record, static
   utility class, `@EventBusSubscriber`, `@Mixin`).

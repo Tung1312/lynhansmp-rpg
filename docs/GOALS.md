@@ -48,8 +48,8 @@ Tooltip/rarity/badge là **một phần tính năng chính** đã hoàn thiện,
 - Debug UI rarity bằng owo-lib (`F8`): gán rarity cho item đang cầm, copy entry hoặc ghi trực tiếp field
   `rarity` trong item definition nguồn.
 - Debug tooltip: giữ `Alt` xem tooltip gốc; `F9` bật/tắt mô tả spell.
-- Dependency mod phần lớn được Gradle tải từ Modrinth Maven; riêng Archaion, AAA Particles và Archie's Dinosaurs
-  dùng jar local trong `libs/` (không commit jar; `Astemir Re Lib` tải từ Modrinth Maven).
+- Dependency mod được Gradle tải tự động từ Maven: Modrinth Maven cho hầu hết mod, riêng AAA Particles dùng
+  CurseMaven (bản 2.3.4 chưa có trên Modrinth); không cần jar local trong `libs/`.
 
 ### Chưa có
 

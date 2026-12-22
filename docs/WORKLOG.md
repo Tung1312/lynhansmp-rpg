@@ -1,5 +1,18 @@
 # Worklog
 
+## 2026-12-23 — Chuyển dependency runtime sang Maven (bỏ jar local trong `libs/`)
+
+- `build.gradle`: bỏ 3 dependency `runtimeOnly files('libs/...')` (AAA Particles, Archaion, Archie's Dinosaurs);
+  thay bằng Maven: `maven.modrinth:archaion:ZaCOggz3`, `maven.modrinth:archies-dinosaurs:KRv9a1y2`,
+  `curse.maven:aaa-particles-979809:9239339` (AAA Particles 2.3.4 chưa có trên Modrinth); thêm repo CurseMaven
+  (`https://cursemaven.com`, giới hạn group `curse.maven`).
+- `gradle.properties`: thêm `archaion_version=ZaCOggz3`, `aaa_particles_file_id=9239339`,
+  `archies_dinosaurs_version=KRv9a1y2`.
+- Cập nhật `README.md`, `docs/AGENTS.md`, `docs/FEATURES.md`, `docs/GOALS.md`, `docs/ROADMAP.md`: dependency tải tự
+  động về Gradle cache, không cần đặt jar trong `libs/`.
+- `./gradlew build --console=plain` thành công; `runtimeClasspath` resolve đủ 4 jar (archaion 1.4.5, AAA Particles 2.3.4,
+  Archie's Dinosaurs 1.0.10, Astemir Re Lib 1.5.3-SNAPSHOT). Cần chạy `./gradlew runClient` để kiểm tra mod load.
+
 ## 2026-12-21 — Tooltip definitions cho Archie's Dinosaurs (`ec_ad`)
 
 - Thêm 33 item definition tại `data/lynhansmp_rpg/rpg/items/ec_ad/<weapon|armor>/*.json`:

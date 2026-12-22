@@ -12,9 +12,10 @@ Mod NeoForge 1.21.1 đóng vai trò làm **integration layer** cho modpack Lynha
 
 Các mod phụ thuộc (Iron's Spellbooks, Curios, Obscure Tooltips, Fragmentum, owo-lib, Unraveling Spells,
 Cataclysm, Legendary Monsters, Iron's Artifice, EMI, Archaion, Archie's Dinosaurs, AAA Particles, Astemir Re Lib,
-và dependency runtime) được khai báo trong `build.gradle`; phần lớn tải từ **Modrinth Maven** theo version ID
-trong `gradle.properties`. Riêng Archaion, AAA Particles và Archie's Dinosaurs dùng jar đặt trong `libs/`
-(`Astemir Re Lib` tải từ Modrinth Maven). Gradle cache lại file đã tải nên các lần build/chạy sau không phải tải lại.
+và dependency runtime) được khai báo trong `build.gradle` và tự động tải về Gradle cache theo version pin
+trong `gradle.properties`: Modrinth Maven cho hầu hết mod, riêng AAA Particles dùng CurseMaven (bản 2.3.4 chưa
+có trên Modrinth). Không cần đặt sẵn jar trong `libs/`. Gradle cache lại file đã tải nên các lần build/chạy sau
+không phải tải lại.
 
 ## Tài liệu
   schema dữ liệu, điểm dễ sai và quy trình sửa code.
