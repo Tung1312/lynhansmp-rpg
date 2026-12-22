@@ -10,7 +10,7 @@
       "attribute_tooltips": false
     },
     "passive": [
-      "&7When attacked, emit an expulsive burst of air. &8(2s cooldown)"
+      "&7When attacked, emit an \nexpulsive burst of air. \n&8(2s cooldown)"
     ]
   }
 }

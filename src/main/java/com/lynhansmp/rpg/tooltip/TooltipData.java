@@ -17,12 +17,15 @@ public record TooltipData(
         int priority,
         boolean replaceVanilla,
         List<Component> lore,
-        List<Component> passive,
+        List<PassiveEntry> passive,
         @Nullable String type,
         StatsConfig stats) {
     public boolean matches(ItemStack stack) {
         return item.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
+
+    /** One passive bullet; extra lines come from explicit newlines and get no bullet. */
+    public record PassiveEntry(List<Component> lines) {}
 
     public enum StatsMode {
         AUTO,

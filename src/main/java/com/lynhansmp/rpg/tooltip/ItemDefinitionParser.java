@@ -63,8 +63,8 @@ public final class ItemDefinitionParser {
         if (type != null && type.isBlank()) {
             type = null;
         }
-        List<Component> lore = textLines(json, "lore");
-        List<Component> passive = textLines(json, "passive");
+        List<Component> lore = italic(componentLines(json, "lore"));
+        List<TooltipData.PassiveEntry> passive = passiveEntries(json);
         TooltipData.StatsConfig stats = parseStats(json);
         return new TooltipData(item, priority, replaceVanilla, lore, passive, type, stats);
     }
@@ -142,7 +142,7 @@ public final class ItemDefinitionParser {
         return new TooltipData.StatsConfig(mode, attributeTooltips, List.copyOf(manual));
     }
 
-    private static List<Component> textLines(JsonObject json, String key) {
+    private static List<Component> componentLines(JsonObject json, String key) {
         JsonElement element = json.get(key);
         if (element == null || element.isJsonNull()) {
             return List.of();
@@ -155,7 +155,38 @@ public final class ItemDefinitionParser {
         } else {
             out.addAll(componentLines(element));
         }
+        return out;
+    }
+
+    private static List<Component> italic(List<Component> lines) {
+        List<Component> out = new ArrayList<>(lines.size());
+        for (Component line : lines) {
+            out.add(line.copy().withStyle(ChatFormatting.ITALIC));
+        }
         return List.copyOf(out);
+    }
+
+    private static List<TooltipData.PassiveEntry> passiveEntries(JsonObject json) {
+        JsonElement element = json.get("passive");
+        if (element == null || element.isJsonNull()) {
+            return List.of();
+        }
+        List<TooltipData.PassiveEntry> out = new ArrayList<>();
+        if (element.isJsonArray()) {
+            for (JsonElement entry : element.getAsJsonArray()) {
+                addPassive(out, entry);
+            }
+        } else {
+            addPassive(out, element);
+        }
+        return List.copyOf(out);
+    }
+
+    private static void addPassive(List<TooltipData.PassiveEntry> out, JsonElement element) {
+        List<Component> lines = componentLines(element);
+        if (!lines.isEmpty()) {
+            out.add(new TooltipData.PassiveEntry(List.copyOf(lines)));
+        }
     }
 
     /**
