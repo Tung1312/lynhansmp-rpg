@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:coralosaur_boots",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Gives the wearer &fWater Breathing&7 and &fConduit Power&7 effect\nPress I to summon allied Guardians\nOnly works in water or rain\n&eRequires all 4 pieces to activate",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

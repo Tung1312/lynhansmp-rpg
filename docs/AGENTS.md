@@ -45,20 +45,23 @@ Cả hai đều hợp lệ, nhưng đừng mô tả dự án hẹp hơn thực t
 - Sửa Java/mixin → **phải khởi động lại client**; `/reload` chỉ nạp lại datapack JSON.
 - Sau khi sửa `build.gradle`/`gradle.properties` phải sync Gradle/IDE.
 
-### Dependency mod (không dùng `libs/`)
+### Dependency mod (Modrinth Maven + local jar cho Archaion/AAA Particles/Archie's Dinosaurs)
 
-Các mod phụ thuộc được khai báo trong `build.gradle` và tải từ **Modrinth Maven**
-(`https://api.modrinth.com/maven`). Version pin trong `gradle.properties` bằng **Modrinth version ID**
+Các mod phụ thuộc được khai báo trong `build.gradle`; phần lớn tải từ **Modrinth Maven**
+(`https://api.modrinth.com/maven`) với version pin trong `gradle.properties` bằng **Modrinth version ID**
 (ví dụ `irons_spellbooks_version=Gzh2DpBL`) để tránh nhầm bản Fabric/Forge khi trùng version number.
+Riêng Archaion, AAA Particles và Archie's Dinosaurs dùng `runtimeOnly files('libs/...')`; các jar này nằm trong
+`libs/` (đã gitignore) và không commit vào repo.
 
 - `implementation`: mod được import trực tiếp trong code — Iron's Spellbooks, Curios, owo-lib,
   Obscure Tooltips, Fragmentum, Unraveling Spells.
 - `runtimeOnly`: dependency chạy dev và mod test tương thích — GeckoLib, Player Animator, Iron's Lib,
-  Cataclysm, Lionfish API, Legendary Monsters, Iron's Artifice, EMI.
-- Thư mục `libs/` đã bỏ; vẫn còn trong `.gitignore` để tránh vô tình commit jar.
+  Cataclysm, Lionfish API, Legendary Monsters, Iron's Artifice, EMI, Astemir Re Lib; ngoài ra Archaion, AAA Particles,
+  Archie's Dinosaurs dùng jar local trong `libs/`.
+- `libs/` nằm trong `.gitignore` để tránh vô tình commit jar; vẫn cần đặt sẵn 3 jar local khi build/run dev.
 - Gradle cache ở `~/.gradle/caches/modules-2/` tồn tại qua các lần tắt/mở máy; chỉ tải lần đầu hoặc khi đổi version.
-- Khi nâng version mod: cập nhật đúng version ID tương ứng loader NeoForge + MC 1.21.1, chạy lại build và
-  kiểm tra mixin target/API vì mixin phụ thuộc chặt vào version mod đích.
+- Khi nâng version mod: cập nhật đúng version ID tương ứng loader NeoForge + MC 1.21.1 (hoặc thay jar local), chạy lại
+  build và kiểm tra mixin target/API vì mixin phụ thuộc chặt vào version mod đích.
 
 ## 3. Bản đồ thư mục
 
@@ -121,7 +124,7 @@ src/main/resources/
 │   ├── textures/tooltips/qmark.png
 │   └── tooltips/element/{effect,icon,panel}/*.json   # asset Obscure sinh sẵn
 └── data/lynhansmp_rpg/rpg/
-    ├── items/<mod_namespace>/<category>/<item_path>.json   # 209 file definition
+    ├── items/<mod_namespace>/<category>/<item_path>.json   # 244 file definition
     └── rarity_definitions/<rarity>.json                    # 7 rarity
 ```
 
@@ -134,6 +137,8 @@ src/main/resources/
 | `legendary_monsters` | 39 | weapon 20, armor 11, shield 5, firearm 3 |
 | `irons_artifice` | 9 | firearm 7, armor 2 |
 | `artifice_heavy_artillery` | 3 | firearm 3 |
+| `ec_ad` | 33 | weapon 9, armor 24 |
+| `archaion` | 2 | weapon 2 |
 
 ## 4. Kiến trúc cốt lõi (tóm tắt)
 
@@ -277,8 +282,9 @@ Chi tiết đầy đủ: `docs/ARCHITECTURE.md` và `docs/FEATURES.md`.
   thêm vào danh sách và giữ try/catch cô lập lỗi.
 - **Debug UI `Write to File`** ghi trực tiếp vào `src/main/resources/data/lynhansmp_rpg/rpg/items/...` trong repo;
   cẩn thận khi dùng, tránh ghi đè dữ liệu thật ngoài ý muốn.
-- **Không tự ý đổi schema legacy** nếu chưa cập nhật parser + toàn bộ 209 file data + docs.
-- **Không commit jar mod**; dependency đi qua `build.gradle`/`gradle.properties`.
+- **Không tự ý đổi schema legacy** nếu chưa cập nhật parser + toàn bộ 244 file data + docs.
+- **Không commit jar mod**; dependency Modrinth đi qua `build.gradle`/`gradle.properties`, còn Archaion/AAA Particles/
+  Archie's Dinosaurs dùng jar local trong `libs/` (đã gitignore).
 - **Ngôn ngữ**: tài liệu viết tiếng Việt; tên class/method/identifier giữ tiếng Anh; comment code hiện chủ yếu tiếng Anh.
 - **Định dạng**: Java 21, 4 space, không thêm dependency ngoài nếu không cần; giữ pattern hiện có (record, static
   utility class, `@EventBusSubscriber`, `@Mixin`).

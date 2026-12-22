@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:theri_claw_diamond",
+  "rarity": "rare",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Allows you to slide down walls\nTwo-Handed",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

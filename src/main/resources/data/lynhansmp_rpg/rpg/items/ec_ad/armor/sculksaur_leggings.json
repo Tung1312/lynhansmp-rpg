@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:sculksaur_leggings",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Cancels all movement & vibration noise\nHold I to emit a &3Sculksaur&7 explosion that blinds, confuses and knocks entities back\n&eRequires all 4 pieces to activate",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

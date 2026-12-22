@@ -220,8 +220,8 @@ Ví dụ item file:
 
 ### Số lượng dữ liệu / tài nguyên hiện tại
 
-- Item definition: 209 file — `irons_spellbooks` 107, `cataclysm` 51, `legendary_monsters` 39,
-  `irons_artifice` 9, `artifice_heavy_artillery` 3.
+- Item definition: 244 file — `irons_spellbooks` 107, `cataclysm` 51, `legendary_monsters` 39,
+  `irons_artifice` 9, `artifice_heavy_artillery` 3, `ec_ad` 33, `archaion` 2.
 - Rarity definition: 7 file.
 - Asset Obscure: `assets/lynhansmp_rpg/tooltips/element/` gồm 17 theme × 7 rarity (panel/effect/style) +
   effect `locked_shimmer`, icon `burst`/`spin`.

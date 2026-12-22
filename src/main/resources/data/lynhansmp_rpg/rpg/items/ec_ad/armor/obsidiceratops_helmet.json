@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:obsidiceratops_helmet",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Allows the wearer to walk on lava\nImmunity to all Fire & Lava damage\n&eRequires all 4 pieces to activate",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

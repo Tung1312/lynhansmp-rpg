@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:therimoss_helmet",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "armor",
+    "passive": "&7Food exhaustion is reduced by 25%\nPress I grants the wearer &fSpeed I&7 for 15s\n&eRequires all 4 pieces to activate",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}

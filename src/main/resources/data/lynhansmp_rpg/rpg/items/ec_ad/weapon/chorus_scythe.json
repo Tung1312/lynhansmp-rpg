@@ -1,0 +1,14 @@
+{
+  "item": "ec_ad:chorus_scythe",
+  "rarity": "epic",
+  "tooltip": {
+    "type": "weapon",
+    "passive": "&7Right-click to perform a spin attack in a 6-block radius, deals 16.5 damage and launches enemies\n&7Two-Handed",
+    "priority": 10,
+    "replace_vanilla": true,
+    "stats": {
+      "mode": "auto",
+      "attribute_tooltips": false
+    }
+  }
+}
