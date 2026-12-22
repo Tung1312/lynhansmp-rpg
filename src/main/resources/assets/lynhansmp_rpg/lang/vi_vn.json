@@ -6,5 +6,7 @@
   "tooltip.lynhansmp_rpg.passives": "Nội tại",
   "tooltip.lynhansmp_rpg.trigger": "Kích hoạt: %s",
   "tooltip.lynhansmp_rpg.cooldown": "Hồi chiêu: %s",
-  "tooltip.lynhansmp_rpg.cost": "Tiêu hao: %s"
+  "tooltip.lynhansmp_rpg.cost": "Tiêu hao: %s",
+  "item.lynhansmp_rpg.rarity_upgrader": "Rarity Upgrader",
+  "itemGroup.lynhansmp_rpg": "LynhanSMP RPG"
 }

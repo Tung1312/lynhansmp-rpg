@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lynhansmp_rpg:item/rarity_upgrader"
+  }
+}

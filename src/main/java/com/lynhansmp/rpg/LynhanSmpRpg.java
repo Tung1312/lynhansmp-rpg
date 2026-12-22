@@ -2,7 +2,9 @@ package com.lynhansmp.rpg;
 
 import com.lynhansmp.rpg.compat.CompatLoader;
 import com.lynhansmp.rpg.compat.ObscureTooltipEffects;
+import com.lynhansmp.rpg.data.ModCreativeTabs;
 import com.lynhansmp.rpg.data.ModDataComponents;
+import com.lynhansmp.rpg.data.ModItems;
 import com.lynhansmp.rpg.data.RpgDataReloadListener;
 import com.lynhansmp.rpg.data.RpgDataSync;
 import com.lynhansmp.rpg.network.RpgDataSyncPayload;
@@ -24,6 +26,8 @@ public final class LynhanSmpRpg {
 
     public LynhanSmpRpg(IEventBus modBus) {
         ModDataComponents.DATA_COMPONENTS.register(modBus);
+        ModItems.ITEMS.register(modBus);
+        ModCreativeTabs.CREATIVE_MODE_TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("obscure_tooltips")) {
             ObscureTooltipEffects.register(modBus);
         }

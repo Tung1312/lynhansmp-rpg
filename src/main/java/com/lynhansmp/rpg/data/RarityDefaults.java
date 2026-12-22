@@ -176,13 +176,25 @@ public final class RarityDefaults {
         return progressionByOrder.get(order + 1);
     }
 
-    /** Applies one rarity step to the stack's explicit component; no-op outside progression or at the mythic cap. */
+    public static boolean isRarityUpgraded(ItemStack stack) {
+        return Boolean.TRUE.equals(stack.get(ModDataComponents.RARITY_UPGRADED.get()));
+    }
+
+    public static boolean canUpgradeRarity(ItemStack stack) {
+        return !isRarityUpgraded(stack) && nextRarity(effectiveRarity(stack)) != null;
+    }
+
+    /** Applies one rarity step to the stack's explicit component; no-op if already upgraded, outside progression or at mythic. */
     public static boolean upgradeStackRarity(ItemStack stack) {
+        if (isRarityUpgraded(stack)) {
+            return false;
+        }
         String next = nextRarity(effectiveRarity(stack));
         if (next == null) {
             return false;
         }
         stack.set(ModDataComponents.RARITY.get(), next);
+        stack.set(ModDataComponents.RARITY_UPGRADED.get(), true);
         return true;
     }
 

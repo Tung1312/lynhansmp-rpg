@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.lynhansmp.rpg.mixin.ObscureMixinPlugin",
   "mixins": [
+    "ArcaneAnvilRarityMixin",
+    "ItemCombinerMenuAccessor",
     "ItemNameMixin",
     "ImbuedSpellMixin",
     "ScrollNameMixin",

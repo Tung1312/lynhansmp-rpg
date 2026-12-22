@@ -7,5 +7,7 @@
   "tooltip.lynhansmp_rpg.trigger": "Trigger: %s",
   "tooltip.lynhansmp_rpg.cooldown": "Cooldown: %s",
   "tooltip.lynhansmp_rpg.cost": "Cost: %s",
-  "rarity.irons_spellbooks_rarity_cinderous.name": "Cinderous"
+  "rarity.irons_spellbooks_rarity_cinderous.name": "Cinderous",
+  "item.lynhansmp_rpg.rarity_upgrader": "Rarity Upgrader",
+  "itemGroup.lynhansmp_rpg": "LynhanSMP RPG"
 }
