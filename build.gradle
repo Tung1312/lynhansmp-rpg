@@ -59,6 +59,9 @@ dependencies {
     runtimeOnly "maven.modrinth:better-combat:${better_combat_version}"
     implementation "maven.modrinth:cloth-config:${cloth_config_version}"
 
+    // SG Economy API
+    implementation "curse.maven:sg-economy-api-1446971:${sg_economy_version}"
+
     // Iron's Spells n Spellbooks
     implementation "maven.modrinth:irons-spells-n-spellbooks:${irons_spellbooks_version}"
     implementation "maven.modrinth:curios:${curios_version}"

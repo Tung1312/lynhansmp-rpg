@@ -1,6 +1,9 @@
 package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.data.ModItems;
+import java.util.Locale;
+import java.util.UUID;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.ChatFormatting;
@@ -11,17 +14,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
+import net.sirgrantd.sg_economy.api.SGEconomyApi;
 
 public final class HealthBarOverlay implements LayeredDraw.Layer {
     public static final HealthBarOverlay instance = new HealthBarOverlay();
 
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
             LynhanSmpRpg.MOD_ID, "textures/gui/health_bar.png");
-    private static final ResourceLocation ARMOR_ICON = ResourceLocation.fromNamespaceAndPath(
-            LynhanSmpRpg.MOD_ID, "textures/gui/armor_icon.png");
-    private static final int ARMOR_ICON_WIDTH = 10;
-    private static final int ARMOR_ICON_HEIGHT = 9;
-    private static final int ARMOR_ICON_GAP = 2;
+    private static final int COIN_ICON_SIZE = 16;
+    private static final int COIN_ICON_GAP = 1;
     private static final int BAR_TOP_INSET = 5;
     private static final int TEX_SIZE = 128;
     private static final int BAR_WIDTH = 98;
@@ -35,6 +38,13 @@ public final class HealthBarOverlay implements LayeredDraw.Layer {
     private static final int TEXT_POISON = 0x7F9844;
     private static final int TEXT_WITHER = ChatFormatting.GRAY.getColor();
     private static final int TEXT_YELLOW = ChatFormatting.YELLOW.getColor();
+    private static final long DELTA_DISPLAY_MS = 2000L;
+    private static UUID lastPlayerId;
+    private static double lastBalance;
+    private static boolean hasLastBalance;
+    private static double balanceDelta;
+    private static int balanceDeltaSign = 1;
+    private static long balanceDeltaStart;
 
     private HealthBarOverlay() {}
 
@@ -42,8 +52,7 @@ public final class HealthBarOverlay implements LayeredDraw.Layer {
     public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (minecraft.options.hideGui || player == null || player.isSpectator()
-                || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) {
+        if (player == null) {
             return;
         }
 
@@ -74,21 +83,55 @@ public final class HealthBarOverlay implements LayeredDraw.Layer {
 
         int x = graphics.guiWidth() / 2 - BAR_WIDTH - 1;
         // Match Iron's default Hunger anchor (lowered 8px in ManaBarOverlayMixin): 39 base + 10 hidden food row.
-        int y = graphics.guiHeight() - 49 - 2;
+        int y = graphics.guiHeight() - 49 - 3;
         if (player.isEyeInFluid(FluidTags.WATER)
                 || Math.min(player.getAirSupply(), player.getMaxAirSupply()) < player.getMaxAirSupply()) {
             y -= 10;
         }
         minecraft.gui.leftHeight += 10;
 
-        int armorX = x;
-        int armorY = y + BAR_TOP_INSET - 1 - ARMOR_ICON_HEIGHT;
-        graphics.blit(ARMOR_ICON, armorX, armorY, 0f, 0f,
-                ARMOR_ICON_WIDTH, ARMOR_ICON_HEIGHT, ARMOR_ICON_WIDTH, ARMOR_ICON_HEIGHT);
-        String armorText = Integer.toString(player.getArmorValue());
-        int armorTextX = armorX + ARMOR_ICON_WIDTH + ARMOR_ICON_GAP;
-        int armorTextY = armorY + 1;
-        graphics.drawString(minecraft.font, armorText, armorTextX, armorTextY, ChatFormatting.GRAY.getColor(), true);
+        if (ModList.get().isLoaded("sg_economy")) {
+            int coinY = y + BAR_TOP_INSET - 1 - COIN_ICON_SIZE;
+            graphics.renderItem(new ItemStack(ModItems.GOLD_COIN.get()), x, coinY);
+            double balance = SGEconomyApi.getBalance(player);
+            boolean decimal = SGEconomyApi.isDecimalSystem();
+            if (!hasLastBalance || !player.getUUID().equals(lastPlayerId)) {
+                hasLastBalance = true;
+                lastPlayerId = player.getUUID();
+                lastBalance = balance;
+            } else if (!player.isDeadOrDying()) {
+                if (balance > lastBalance + 1.0E-6) {
+                    balanceDelta = balance - lastBalance;
+                    balanceDeltaSign = 1;
+                    balanceDeltaStart = System.currentTimeMillis();
+                } else if (balance < lastBalance - 1.0E-6) {
+                    balanceDelta = lastBalance - balance;
+                    balanceDeltaSign = -1;
+                    balanceDeltaStart = System.currentTimeMillis();
+                }
+                lastBalance = balance;
+            }
+            String moneyText = formatMoney(balance, decimal);
+            int moneyX = x + COIN_ICON_SIZE + COIN_ICON_GAP;
+            int moneyY = coinY + 4;
+            graphics.drawString(minecraft.font, moneyText, moneyX, moneyY, ChatFormatting.GOLD.getColor(), true);
+            long elapsed = System.currentTimeMillis() - balanceDeltaStart;
+            if (balanceDelta > 1.0E-6 && elapsed < DELTA_DISPLAY_MS) {
+                float alpha = 1.0F - (float) elapsed / DELTA_DISPLAY_MS;
+                int a = Mth.clamp((int) (alpha * 255.0F), 0, 255);
+                // Font.adjustColor forces alpha >= 0xFC000000 to opaque, so never draw alpha below 4.
+                if (a >= 4) {
+                    int baseColor = balanceDeltaSign < 0
+                            ? ChatFormatting.RED.getColor()
+                            : ChatFormatting.YELLOW.getColor();
+                    int color = (a << 24) | (baseColor & 0xFFFFFF);
+                    String deltaText = "(" + (balanceDeltaSign < 0 ? "-" : "+")
+                            + formatMoney(balanceDelta, decimal) + ")";
+                    graphics.drawString(minecraft.font, deltaText,
+                            moneyX + minecraft.font.width(moneyText) + 4, moneyY, color, true);
+                }
+            }
+        }
 
         int healthPx = Mth.clamp((int) Math.ceil(BAR_WIDTH * Math.max(0f, health) / capacity), 0, BAR_WIDTH);
         int totalPx = Mth.clamp((int) Math.ceil(BAR_WIDTH * Math.max(0f, health + absorption) / capacity), 0, BAR_WIDTH);
@@ -116,5 +159,11 @@ public final class HealthBarOverlay implements LayeredDraw.Layer {
         }
         int textX = x + BAR_WIDTH / 2 - minecraft.font.width(text) / 2;
         graphics.drawString(minecraft.font, text, textX, y + 11, textColor, true);
+    }
+
+    private static String formatMoney(double amount, boolean decimal) {
+        return decimal
+                ? String.format(Locale.ROOT, "%,.2f", amount)
+                : String.format(Locale.ROOT, "%,d", Math.round(amount));
     }
 }

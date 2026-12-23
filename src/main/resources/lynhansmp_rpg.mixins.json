@@ -19,7 +19,8 @@
     "AbstractContainerScreenAccessor",
     "AbstractContainerScreenTabsMixin",
     "InventoryTabsMixin",
-    "RecipeBookComponentAccessor"
+    "RecipeBookComponentAccessor",
+    "SGEconomyCurrencyDisplayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -8,5 +8,8 @@
   "tooltip.lynhansmp_rpg.cooldown": "Hồi chiêu: %s",
   "tooltip.lynhansmp_rpg.cost": "Tiêu hao: %s",
   "item.lynhansmp_rpg.rarity_upgrader": "Rarity Upgrader",
-  "itemGroup.lynhansmp_rpg": "LynhanSMP RPG"
+  "itemGroup.lynhansmp_rpg": "LynhanSMP RPG",
+  "item.lynhansmp_rpg.gold_coin": "Đồng xu vàng",
+  "subtitles.lynhansmp_rpg.collect_coins": "Đã nhặt xu",
+  "item.lynhansmp_rpg.coin_bag": "Túi xu"
 }

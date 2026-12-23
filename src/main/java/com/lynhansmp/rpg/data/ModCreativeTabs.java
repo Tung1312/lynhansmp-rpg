@@ -16,7 +16,11 @@ public final class ModCreativeTabs {
             CREATIVE_MODE_TABS.register("rpg", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.lynhansmp_rpg"))
                     .icon(() -> new ItemStack(ModItems.RARITY_UPGRADER.get()))
-                    .displayItems((params, output) -> output.accept(ModItems.RARITY_UPGRADER.get()))
+                    .displayItems((params, output) -> {
+                        output.accept(ModItems.GOLD_COIN.get());
+                        output.accept(ModItems.COIN_BAG.get());
+                        output.accept(ModItems.RARITY_UPGRADER.get());
+                    })
                     .build());
 
     private ModCreativeTabs() {}

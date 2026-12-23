@@ -9,5 +9,8 @@
   "tooltip.lynhansmp_rpg.cost": "Cost: %s",
   "rarity.irons_spellbooks_rarity_cinderous.name": "Cinderous",
   "item.lynhansmp_rpg.rarity_upgrader": "Rarity Upgrader",
-  "itemGroup.lynhansmp_rpg": "LynhanSMP RPG"
+  "itemGroup.lynhansmp_rpg": "LynhanSMP RPG",
+  "item.lynhansmp_rpg.gold_coin": "Gold Coin",
+  "subtitles.lynhansmp_rpg.collect_coins": "Coin collected",
+  "item.lynhansmp_rpg.coin_bag": "Coin Bag"
 }

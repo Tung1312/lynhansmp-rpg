@@ -1,0 +1,11 @@
+{
+  "collect_coins": {
+    "sounds": [
+      {
+        "name": "lynhansmp_rpg:collect_coins",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.lynhansmp_rpg.collect_coins"
+  }
+}

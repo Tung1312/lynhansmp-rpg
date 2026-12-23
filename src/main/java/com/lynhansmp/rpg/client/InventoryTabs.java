@@ -28,6 +28,7 @@ public final class InventoryTabs {
     private static final int STATS_PANEL_TOP = 35;
     private static final ResourceLocation STATS_GUI =
             ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/gui/stats_gui.png");
+
     private InventoryTabs() {}
 
     public static int inventoryTabX(int leftPos) {

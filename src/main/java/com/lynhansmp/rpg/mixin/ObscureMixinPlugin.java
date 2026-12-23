@@ -10,12 +10,14 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 public final class ObscureMixinPlugin implements IMixinConfigPlugin {
     private boolean obscurePresent;
     private boolean ironsPresent;
+    private boolean sgEconomyPresent;
 
     @Override
     public void onLoad(String mixinPackage) {
         ClassLoader loader = ObscureMixinPlugin.class.getClassLoader();
         obscurePresent = has(loader, "dev/obscuria/tooltips/client/component/HeaderComponent.class");
         ironsPresent = has(loader, "io/redspace/ironsspellbooks/api/spells/AbstractSpell.class");
+        sgEconomyPresent = has(loader, "net/sirgrantd/sg_economy/SGEconomyMod.class");
     }
 
     private static boolean has(ClassLoader loader, String path) {
@@ -31,6 +33,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (targetClassName.startsWith("dev.obscuria.tooltips.")) return obscurePresent;
         if (targetClassName.startsWith("io.redspace.ironsspellbooks.")) return ironsPresent;
+        if (targetClassName.startsWith("net.sirgrantd.sg_economy.")) return sgEconomyPresent;
         if (mixinClassName.endsWith(".ItemNameMixin")) return ironsPresent;
         return true;
     }
