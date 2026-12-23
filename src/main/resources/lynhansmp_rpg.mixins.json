@@ -16,7 +16,11 @@
     "HeaderComponentMixin",
     "ManaBarOverlayMixin",
     "TooltipDefinitionMixin",
-    "TooltipRendererMixin"
+    "TooltipRendererMixin",
+    "AbstractContainerScreenAccessor",
+    "AbstractContainerScreenTabsMixin",
+    "InventoryTabsMixin",
+    "RecipeBookComponentAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
