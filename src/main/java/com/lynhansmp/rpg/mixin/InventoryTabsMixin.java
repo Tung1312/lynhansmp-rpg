@@ -46,6 +46,15 @@ public abstract class InventoryTabsMixin implements InventoryTabsState {
         if (lynhansmp$statsTab) ci.cancel();
     }
 
+    @Inject(method = "render", at = @At("TAIL"))
+    private void lynhansmp$renderStatsTooltip(GuiGraphics graphics, int mouseX, int mouseY, float partialTick,
+                                               CallbackInfo ci) {
+        if (!lynhansmp$statsTab) return;
+        AbstractContainerScreenAccessor screen = (AbstractContainerScreenAccessor) this;
+        InventoryTabs.renderStatsTooltip(graphics, screen.lynhansmp$leftPos(), screen.lynhansmp$topPos(),
+                mouseX, mouseY);
+    }
+
     @Inject(method = "renderBg", at = @At("HEAD"), cancellable = true)
     private void lynhansmp$renderBackground(GuiGraphics graphics, float partialTick, int mouseX, int mouseY,
                                             CallbackInfo ci) {
