@@ -28,25 +28,7 @@ public final class InventoryTabs {
     private static final int STATS_PANEL_TOP = 35;
     private static final ResourceLocation STATS_GUI =
             ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/gui/stats_gui.png");
-    private static final int CELL_X = 104;
-    private static final int CELL_Y = 69;
-    private static final int CELL_STRIDE = 18;
-    private static final int CELL_SIZE = 16;
-    private static final ResourceLocation[] STAT_ICONS = {
-            statIcon("health_stat"),
-            statIcon("attack_stat"),
-            statIcon("defense_stat"),
-            statIcon("wisdom"),
-            statIcon("speed_stat"),
-            statIcon("magic_find_stat"),
-    };
-
     private InventoryTabs() {}
-
-    private static ResourceLocation statIcon(String name) {
-        return ResourceLocation.fromNamespaceAndPath(
-                LynhanSmpRpg.MOD_ID, "textures/gui/stats/" + name + ".png");
-    }
 
     public static int inventoryTabX(int leftPos) {
         return leftPos;
@@ -81,29 +63,12 @@ public final class InventoryTabs {
         if (minecraft.player != null) {
             PlayerFaceRenderer.draw(graphics, minecraft.player.getSkin(), leftPos + 45, topPos - 20, 32);
         }
-        for (int i = 0; i < STAT_ICONS.length; i++) {
-            int col = i % 3;
-            int row = i / 3;
-            graphics.blit(STAT_ICONS[i], leftPos - 6 + CELL_X + col * CELL_STRIDE,
-                    topPos - 90 + CELL_Y + row * CELL_STRIDE, 0.0F, 0.0F, CELL_SIZE, CELL_SIZE,
-                    CELL_SIZE, CELL_SIZE);
-        }
     }
 
     public static void renderStatsTooltip(GuiGraphics graphics, int leftPos, int topPos, int mouseX, int mouseY) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null) return;
-        for (int i = 0; i < STAT_ICONS.length; i++) {
-            int col = i % 3;
-            int row = i / 3;
-            int x = leftPos - 6 + CELL_X + col * CELL_STRIDE;
-            int y = topPos - 90 + CELL_Y + row * CELL_STRIDE;
-            if (mouseX >= x && mouseX < x + CELL_SIZE && mouseY >= y && mouseY < y + CELL_SIZE) {
-                graphics.renderComponentTooltip(minecraft.font, branchTooltip(i, player), mouseX, mouseY);
-                return;
-            }
-        }
         int faceX = leftPos + 45;
         int faceY = topPos - 20;
         if (mouseX >= faceX && mouseX < faceX + 32 && mouseY >= faceY && mouseY < faceY + 32) {
@@ -159,7 +124,7 @@ public final class InventoryTabs {
         List<Component> lines = new java.util.ArrayList<>();
         lines.add(player.getName().copy().withStyle(ChatFormatting.GOLD));
         lines.add(Component.empty());
-        for (int branch = 0; branch < STAT_ICONS.length; branch++) {
+        for (int branch = 0; branch < 6; branch++) {
             lines.addAll(branchTooltip(branch, player));
         }
         return lines;

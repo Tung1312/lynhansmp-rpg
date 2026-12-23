@@ -159,9 +159,7 @@ public final class IronsSpellbooksCompat {
 
     private static boolean isLearned(AbstractSpell spell, SpellData data, LocalPlayer player) {
         int level = spell.getLevelFor(data.getLevel(), player);
-        return ModList.get().isLoaded("unraveling_spells")
-                ? UnravelingSpellsCompat.isLearned(spell, level, player)
-                : (!spell.requiresLearning() || spell.isLearned(player));
+        return !spell.requiresLearning() || spell.isLearned(player);
     }
 
     private static int effectiveCooldownTicks(AbstractSpell spell, LocalPlayer player) {

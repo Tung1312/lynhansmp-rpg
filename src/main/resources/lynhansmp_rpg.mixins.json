@@ -9,8 +9,7 @@
     "ItemCombinerMenuAccessor",
     "ItemNameMixin",
     "ImbuedSpellMixin",
-    "ScrollNameMixin",
-    "UnravelingSpellsMixin"
+    "ScrollNameMixin"
   ],
   "client": [
     "HeaderComponentMixin",

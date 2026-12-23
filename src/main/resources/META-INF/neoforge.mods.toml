@@ -41,13 +41,6 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "unraveling_spells"
-type = "optional"
-versionRange = "[1.0.0,)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies.${mod_id}]]
 modId = "owo"
 type = "optional"
 versionRange = "[0.12.0,)"

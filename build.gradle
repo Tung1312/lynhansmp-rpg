@@ -54,9 +54,13 @@ dependencies {
     implementation "maven.modrinth:owo-lib:${owo_lib_version}"
     runtimeOnly "maven.modrinth:emi:${emi_version}"
 
+
+    // Better Combat
+    runtimeOnly "maven.modrinth:better-combat:${better_combat_version}"
+    implementation "maven.modrinth:cloth-config:${cloth_config_version}"
+
     // Iron's Spells n Spellbooks
     implementation "maven.modrinth:irons-spells-n-spellbooks:${irons_spellbooks_version}"
-    implementation "maven.modrinth:unraveling-the-spells:${unraveling_spells_version}"
     implementation "maven.modrinth:curios:${curios_version}"
     runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
     runtimeOnly "maven.modrinth:geckolib:${geckolib_version}"
