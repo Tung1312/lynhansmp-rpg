@@ -10,7 +10,6 @@
     "ItemNameMixin",
     "ImbuedSpellMixin",
     "ScrollNameMixin",
-    "InventoryMenuMixin",
     "AbstractContainerMenuAccessor",
     "CuriosContainerMixin"
   ],

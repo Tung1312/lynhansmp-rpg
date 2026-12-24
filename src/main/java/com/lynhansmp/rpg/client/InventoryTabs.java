@@ -1,12 +1,15 @@
 package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.data.ModAttachments;
+import com.lynhansmp.rpg.data.RpgClasses;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -23,6 +26,17 @@ public final class InventoryTabs {
     private static final int FACE_OFFSET_X = 45;
     private static final int FACE_OFFSET_Y = -12;
     private static final int FACE_SIZE = 32;
+    private static final int MODEL_OFFSET_X = 99;
+    private static final int MODEL_OFFSET_Y = -14;
+    private static final int MODEL_WIDTH = 40;
+    private static final int MODEL_HEIGHT = 70;
+    private static final int MODEL_SCALE = 26;
+    private static final int ARMOR_X = 141;
+    private static final int CLASS_SLOT_X = 18;
+    private static final int CLASS_SLOT_Y = -12;
+    private static final int SKILL_SLOT_X = 24;
+    private static final int SKILL_SLOT_Y = 3;
+    private static final int DIAMOND_SLOT_SIZE = 17;
     private static final ResourceLocation INVENTORY_GUI =
             ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/gui/inventory.png");
     private static final EquipmentSlot[] ARMOR_SLOTS = {
@@ -30,7 +44,7 @@ public final class InventoryTabs {
     private static final ResourceLocation[] EMPTY_ARMOR_TEXTURES = {
             guiTexture("empty_slots/helmet"), guiTexture("empty_slots/chestplate"),
             guiTexture("empty_slots/leggings"), guiTexture("empty_slots/boots")};
-    private static final int[] ARMOR_Y_OFFSETS = {-13, 5, 23, 41};
+    private static final int[] ARMOR_Y_OFFSETS = {-14, 4, 22, 40};
 
     private InventoryTabs() {}
 
@@ -51,16 +65,29 @@ public final class InventoryTabs {
         return panelTop(topPos) + PANEL_HEIGHT;
     }
 
-    public static void renderInventoryBackground(GuiGraphics graphics, int leftPos, int topPos) {
+    public static void renderInventoryBackground(GuiGraphics graphics, int leftPos, int topPos,
+                                                 int mouseX, int mouseY) {
         graphics.blit(INVENTORY_GUI, leftPos + RENDER_OFFSET_X, topPos + RENDER_OFFSET_Y,
                 0.0F, 0.0F, 256, 256, 256, 256);
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) {
+            RpgClasses.ClassDef clazz = RpgClasses.find(
+                    minecraft.player.getData(ModAttachments.PLAYER_CLASS.get()));
+            if (clazz != null) {
+                graphics.blit(clazz.icon(), leftPos + CLASS_SLOT_X, topPos + CLASS_SLOT_Y,
+                        0.0F, 0.0F, 16, 16, 16, 16);
+                graphics.blit(clazz.skillIcon(), leftPos + SKILL_SLOT_X, topPos + SKILL_SLOT_Y,
+                        0.0F, 0.0F, 16, 16, 16, 16);
+            }
             PlayerFaceRenderer.draw(graphics, minecraft.player.getSkin(),
                     leftPos + FACE_OFFSET_X, topPos + FACE_OFFSET_Y, FACE_SIZE);
+            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics,
+                    leftPos + MODEL_OFFSET_X, topPos + MODEL_OFFSET_Y,
+                    leftPos + MODEL_OFFSET_X + MODEL_WIDTH, topPos + MODEL_OFFSET_Y + MODEL_HEIGHT,
+                    MODEL_SCALE, 0.0625F, mouseX, mouseY, minecraft.player);
             for (int i = 0; i < ARMOR_SLOTS.length; i++) {
                 if (minecraft.player.getItemBySlot(ARMOR_SLOTS[i]).isEmpty()) {
-                    graphics.blit(EMPTY_ARMOR_TEXTURES[i], leftPos + 21, topPos + ARMOR_Y_OFFSETS[i],
+                    graphics.blit(EMPTY_ARMOR_TEXTURES[i], leftPos + ARMOR_X, topPos + ARMOR_Y_OFFSETS[i],
                             0.0F, 0.0F, 16, 16, 16, 16);
                 }
             }
@@ -71,12 +98,38 @@ public final class InventoryTabs {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null) return;
+        RpgClasses.ClassDef clazz = RpgClasses.find(player.getData(ModAttachments.PLAYER_CLASS.get()));
+        int classX = leftPos + CLASS_SLOT_X;
+        int classY = topPos + CLASS_SLOT_Y;
+        int skillX = leftPos + SKILL_SLOT_X;
+        int skillY = topPos + SKILL_SLOT_Y;
+        if (mouseX >= classX && mouseX < classX + DIAMOND_SLOT_SIZE
+                && mouseY >= classY && mouseY < classY + DIAMOND_SLOT_SIZE) {
+            graphics.renderComponentTooltip(minecraft.font,
+                    clazz != null ? List.of(clazz.name().copy().withStyle(ChatFormatting.GOLD),
+                            clazz.description().copy().withStyle(ChatFormatting.GRAY))
+                            : classHintTooltip(), mouseX, mouseY);
+            return;
+        }
+        if (mouseX >= skillX && mouseX < skillX + DIAMOND_SLOT_SIZE
+                && mouseY >= skillY && mouseY < skillY + DIAMOND_SLOT_SIZE) {
+            graphics.renderComponentTooltip(minecraft.font,
+                    clazz != null ? List.of(clazz.skillName().copy().withStyle(ChatFormatting.AQUA),
+                            clazz.skillDescription().copy().withStyle(ChatFormatting.GRAY))
+                            : classHintTooltip(), mouseX, mouseY);
+            return;
+        }
         int faceX = leftPos + FACE_OFFSET_X;
         int faceY = topPos + FACE_OFFSET_Y;
         if (mouseX >= faceX && mouseX < faceX + FACE_SIZE
                 && mouseY >= faceY && mouseY < faceY + FACE_SIZE) {
             graphics.renderComponentTooltip(minecraft.font, faceTooltip(player), mouseX, mouseY);
         }
+    }
+
+    private static List<Component> classHintTooltip() {
+        return List.of(Component.translatable("class.lynhansmp_rpg.none").withStyle(ChatFormatting.GRAY),
+                Component.translatable("class.lynhansmp_rpg.hint").withStyle(ChatFormatting.AQUA));
     }
 
     private static List<Component> branchTooltip(int branch, LocalPlayer player) {

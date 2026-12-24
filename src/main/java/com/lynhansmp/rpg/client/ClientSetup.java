@@ -47,6 +47,9 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiLayers.ARMOR_LEVEL,
                 ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "health_bar"),
                 HealthBarOverlay.instance);
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL,
+                ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "food_air_bar"),
+                FoodAirOverlay.instance);
         event.wrapLayer(VanillaGuiLayers.SELECTED_ITEM_NAME, layer -> (graphics, partialTick) -> {
             graphics.pose().pushPose();
             graphics.pose().translate(0.0F, -16.0F, 0.0F);
@@ -64,6 +67,8 @@ public final class ClientSetup {
             event.setCanceled(true);
             // Preserve the food row's height so Iron's Hunger-anchored mana bar stays level with our health bar.
             Minecraft.getInstance().gui.rightHeight += 10;
+        } else if (VanillaGuiLayers.AIR_LEVEL.equals(event.getName())) {
+            event.setCanceled(true);
         }
     }
 }

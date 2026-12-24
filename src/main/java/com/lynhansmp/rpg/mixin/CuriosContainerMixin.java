@@ -34,10 +34,10 @@ public abstract class CuriosContainerMixin {
         access.lynhansmp$lastSlots().clear();
         access.lynhansmp$remoteSlots().clear();
         Player player = container.player;
-        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.HEAD, 39, 21, -13));
-        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.CHEST, 38, 21, 5));
-        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.LEGS, 37, 21, 23));
-        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.FEET, 36, 21, 41));
+        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.HEAD, 39, 141, -14));
+        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.CHEST, 38, 141, 4));
+        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.LEGS, 37, 141, 22));
+        access.lynhansmp$addSlot(new RpgArmorSlot(player.getInventory(), player, EquipmentSlot.FEET, 36, 141, 40));
         for (Slot slot : old) {
             access.lynhansmp$addSlot(slot);
         }

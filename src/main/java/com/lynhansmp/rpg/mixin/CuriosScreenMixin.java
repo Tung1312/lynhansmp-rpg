@@ -71,7 +71,7 @@ public abstract class CuriosScreenMixin {
                                                    CallbackInfo ci) {
         if (!lynhansmp$isSurvival()) return;
         AbstractContainerScreenAccessor screen = (AbstractContainerScreenAccessor) this;
-        InventoryTabs.renderInventoryBackground(graphics, screen.lynhansmp$leftPos(), screen.lynhansmp$topPos());
+        InventoryTabs.renderInventoryBackground(graphics, screen.lynhansmp$leftPos(), screen.lynhansmp$topPos(), mouseX, mouseY);
     }
 
     @Inject(method = "render", at = @At("TAIL"), remap = false)

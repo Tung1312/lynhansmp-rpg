@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
@@ -84,10 +83,6 @@ public final class HealthBarOverlay implements LayeredDraw.Layer {
         int x = graphics.guiWidth() / 2 - BAR_WIDTH - 1;
         // Match Iron's default Hunger anchor (lowered 8px in ManaBarOverlayMixin): 39 base + 10 hidden food row.
         int y = graphics.guiHeight() - 49 - 3;
-        if (player.isEyeInFluid(FluidTags.WATER)
-                || Math.min(player.getAirSupply(), player.getMaxAirSupply()) < player.getMaxAirSupply()) {
-            y -= 10;
-        }
         minecraft.gui.leftHeight += 10;
 
         if (ModList.get().isLoaded("sg_economy")) {

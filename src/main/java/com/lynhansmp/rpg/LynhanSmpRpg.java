@@ -2,6 +2,8 @@ package com.lynhansmp.rpg;
 
 import com.lynhansmp.rpg.compat.CompatLoader;
 import com.lynhansmp.rpg.compat.ObscureTooltipEffects;
+import com.lynhansmp.rpg.command.RpgCommands;
+import com.lynhansmp.rpg.data.ModAttachments;
 import com.lynhansmp.rpg.data.CoinDeathEvents;
 import com.lynhansmp.rpg.data.CoinPickupEvents;
 import com.lynhansmp.rpg.data.ModCreativeTabs;
@@ -28,6 +30,7 @@ public final class LynhanSmpRpg {
 
     public LynhanSmpRpg(IEventBus modBus) {
         ModDataComponents.DATA_COMPONENTS.register(modBus);
+        ModAttachments.ATTACHMENT_TYPES.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("obscure_tooltips")) {
@@ -39,6 +42,7 @@ public final class LynhanSmpRpg {
         NeoForge.EVENT_BUS.addListener(RpgDataSync::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CoinPickupEvents::onItemPickup);
         NeoForge.EVENT_BUS.addListener(CoinDeathEvents::onLivingDeath);
+        NeoForge.EVENT_BUS.addListener(RpgCommands::register);
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {

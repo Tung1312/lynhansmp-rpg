@@ -51,7 +51,7 @@ public abstract class InventoryTabsMixin {
     private void lynhansmp$renderBackground(GuiGraphics graphics, float partialTick, int mouseX, int mouseY,
                                             CallbackInfo ci) {
         AbstractContainerScreenAccessor screen = (AbstractContainerScreenAccessor) this;
-        InventoryTabs.renderInventoryBackground(graphics, screen.lynhansmp$leftPos(), screen.lynhansmp$topPos());
+        InventoryTabs.renderInventoryBackground(graphics, screen.lynhansmp$leftPos(), screen.lynhansmp$topPos(), mouseX, mouseY);
         ci.cancel();
     }
 
