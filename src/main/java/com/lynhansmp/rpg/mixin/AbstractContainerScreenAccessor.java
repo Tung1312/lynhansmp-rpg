@@ -26,6 +26,9 @@ public interface AbstractContainerScreenAccessor {
     @Accessor("imageHeight")
     int lynhansmp$imageHeight();
 
+    @Accessor("menu")
+    net.minecraft.world.inventory.AbstractContainerMenu lynhansmp$menu();
+
     @Accessor("hoveredSlot")
     @Nullable
     Slot lynhansmp$hoveredSlot();

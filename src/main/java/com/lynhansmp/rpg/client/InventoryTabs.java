@@ -8,71 +8,73 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ResolvableProfile;
 
-/** Draws Creative-style Inventory/Stats tabs and the stats panel. */
+/** Draws the custom LynhanSMP inventory panel (replaces the vanilla survival inventory). */
 public final class InventoryTabs {
-    public static final int TAB_WIDTH = 26;
-    public static final int TAB_HEIGHT = 32;
-    public static final int STATS_PANEL_HEIGHT = 221;
-    private static final int TAB_STRIDE = 27;
-    private static final int STATS_TOP_OFFSET = -55;
-    private static final int STATS_PANEL_TOP = 35;
-    private static final ResourceLocation STATS_GUI =
-            ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/gui/stats_gui.png");
+    private static final int PANEL_HEIGHT = 205;
+    private static final int PANEL_TOP_OFFSET = 39;
+    private static final int RENDER_OFFSET_X = -6;
+    private static final int RENDER_OFFSET_Y = -90;
+    private static final int FACE_OFFSET_X = 45;
+    private static final int FACE_OFFSET_Y = -12;
+    private static final int FACE_SIZE = 32;
+    private static final ResourceLocation INVENTORY_GUI =
+            ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/gui/inventory.png");
+    private static final EquipmentSlot[] ARMOR_SLOTS = {
+            EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+    private static final ResourceLocation[] EMPTY_ARMOR_TEXTURES = {
+            guiTexture("empty_slots/helmet"), guiTexture("empty_slots/chestplate"),
+            guiTexture("empty_slots/leggings"), guiTexture("empty_slots/boots")};
+    private static final int[] ARMOR_Y_OFFSETS = {-13, 5, 23, 41};
 
     private InventoryTabs() {}
 
-    public static int inventoryTabX(int leftPos) {
-        return leftPos;
+    private static ResourceLocation guiTexture(String path) {
+        return ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/gui/" + path + ".png");
     }
 
-    public static int statsTabX(int leftPos) {
-        return leftPos + TAB_STRIDE;
+    /** Top position that vertically centers the 211px-tall custom inventory panel on screen. */
+    public static int inventoryTopPos(int screenHeight) {
+        return (screenHeight - PANEL_HEIGHT) / 2 + PANEL_TOP_OFFSET;
     }
 
-    public static int tabY(int topPos, boolean statsActive) {
-        return topPos + (statsActive ? STATS_TOP_OFFSET : 0) - 28;
+    public static int panelTop(int topPos) {
+        return topPos - PANEL_TOP_OFFSET;
     }
 
-    /** Top position that vertically centers the 221px-tall stats panel on screen. */
-    public static int statsTopPos(int screenHeight) {
-        return (screenHeight - STATS_PANEL_HEIGHT) / 2 - STATS_TOP_OFFSET;
+    public static int panelBottom(int topPos) {
+        return panelTop(topPos) + PANEL_HEIGHT;
     }
 
-    public static boolean inside(double mouseX, double mouseY, int x, int y) {
-        return mouseX >= x && mouseX < x + TAB_WIDTH && mouseY >= y && mouseY < y + TAB_HEIGHT;
-    }
-
-    /** Survival inventory keeps main inventory (9..35) and hotbar (36..44); hides crafting/armor/offhand. */
-    public static boolean isVisibleSlot(Slot slot) {
-        return slot.index >= 9 && slot.index <= 44;
-    }
-
-    public static void renderStatsBackground(GuiGraphics graphics, int leftPos, int topPos) {
-        int y = topPos + STATS_TOP_OFFSET - STATS_PANEL_TOP;
-        graphics.blit(STATS_GUI, leftPos - 6, y, 0.0F, 0.0F, 256, 256, 256, 256);
+    public static void renderInventoryBackground(GuiGraphics graphics, int leftPos, int topPos) {
+        graphics.blit(INVENTORY_GUI, leftPos + RENDER_OFFSET_X, topPos + RENDER_OFFSET_Y,
+                0.0F, 0.0F, 256, 256, 256, 256);
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) {
-            PlayerFaceRenderer.draw(graphics, minecraft.player.getSkin(), leftPos + 45, topPos - 20, 32);
+            PlayerFaceRenderer.draw(graphics, minecraft.player.getSkin(),
+                    leftPos + FACE_OFFSET_X, topPos + FACE_OFFSET_Y, FACE_SIZE);
+            for (int i = 0; i < ARMOR_SLOTS.length; i++) {
+                if (minecraft.player.getItemBySlot(ARMOR_SLOTS[i]).isEmpty()) {
+                    graphics.blit(EMPTY_ARMOR_TEXTURES[i], leftPos + 21, topPos + ARMOR_Y_OFFSETS[i],
+                            0.0F, 0.0F, 16, 16, 16, 16);
+                }
+            }
         }
     }
 
-    public static void renderStatsTooltip(GuiGraphics graphics, int leftPos, int topPos, int mouseX, int mouseY) {
+    public static void renderInventoryTooltip(GuiGraphics graphics, int leftPos, int topPos, int mouseX, int mouseY) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null) return;
-        int faceX = leftPos + 45;
-        int faceY = topPos - 20;
-        if (mouseX >= faceX && mouseX < faceX + 32 && mouseY >= faceY && mouseY < faceY + 32) {
+        int faceX = leftPos + FACE_OFFSET_X;
+        int faceY = topPos + FACE_OFFSET_Y;
+        if (mouseX >= faceX && mouseX < faceX + FACE_SIZE
+                && mouseY >= faceY && mouseY < faceY + FACE_SIZE) {
             graphics.renderComponentTooltip(minecraft.font, faceTooltip(player), mouseX, mouseY);
         }
     }
@@ -149,45 +151,5 @@ public final class InventoryTabs {
         while (end > 0 && text.charAt(end - 1) == '0') end--;
         if (end > 0 && text.charAt(end - 1) == '.') end--;
         return text.substring(0, end);
-    }
-
-    /** Draws the inactive tab before the panel so the panel covers its bottom edge, like Creative. */
-    public static void renderUnselectedTab(GuiGraphics graphics, int leftPos, int topPos, boolean statsActive) {
-        int y = tabY(topPos, statsActive);
-        if (statsActive) {
-            renderTab(graphics, inventoryTabX(leftPos), y, playerHead(), 0, false);
-        } else {
-            renderTab(graphics, statsTabX(leftPos), y, new ItemStack(Items.WRITABLE_BOOK), 1, false);
-        }
-    }
-
-    /** Draws the active tab after the panel so its bottom edge overlaps the panel seam, like Creative. */
-    public static void renderSelectedTab(GuiGraphics graphics, int leftPos, int topPos, boolean statsActive) {
-        int y = tabY(topPos, statsActive);
-        if (statsActive) {
-            renderTab(graphics, statsTabX(leftPos), y, new ItemStack(Items.WRITABLE_BOOK), 1, true);
-        } else {
-            renderTab(graphics, inventoryTabX(leftPos), y, playerHead(), 0, true);
-        }
-    }
-
-    private static ItemStack playerHead() {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null) return ItemStack.EMPTY;
-        ItemStack stack = new ItemStack(Items.PLAYER_HEAD);
-        stack.set(DataComponents.PROFILE, new ResolvableProfile(minecraft.player.getGameProfile()));
-        return stack;
-    }
-
-    private static void renderTab(GuiGraphics graphics, int x, int y, ItemStack icon, int column, boolean selected) {
-        ResourceLocation sprite = ResourceLocation.withDefaultNamespace(
-                "container/creative_inventory/tab_top_"
-                        + (selected ? "selected_" : "unselected_") + (column + 1));
-        graphics.blitSprite(sprite, x, y, TAB_WIDTH, TAB_HEIGHT);
-        if (icon.isEmpty()) return;
-        graphics.pose().pushPose();
-        graphics.pose().translate(0.0F, 0.0F, 100.0F);
-        graphics.renderItem(icon, x + 5, y + 8 + (selected ? 1 : -1));
-        graphics.pose().popPose();
     }
 }

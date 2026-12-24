@@ -11,6 +11,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
     private boolean obscurePresent;
     private boolean ironsPresent;
     private boolean sgEconomyPresent;
+    private boolean curiosPresent;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -18,6 +19,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
         obscurePresent = has(loader, "dev/obscuria/tooltips/client/component/HeaderComponent.class");
         ironsPresent = has(loader, "io/redspace/ironsspellbooks/api/spells/AbstractSpell.class");
         sgEconomyPresent = has(loader, "net/sirgrantd/sg_economy/SGEconomyMod.class");
+        curiosPresent = has(loader, "top/theillusivec4/curios/Curios.class");
     }
 
     private static boolean has(ClassLoader loader, String path) {
@@ -34,6 +36,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
         if (targetClassName.startsWith("dev.obscuria.tooltips.")) return obscurePresent;
         if (targetClassName.startsWith("io.redspace.ironsspellbooks.")) return ironsPresent;
         if (targetClassName.startsWith("net.sirgrantd.sg_economy.")) return sgEconomyPresent;
+        if (targetClassName.startsWith("top.theillusivec4.curios.")) return curiosPresent;
         if (mixinClassName.endsWith(".ItemNameMixin")) return ironsPresent;
         return true;
     }

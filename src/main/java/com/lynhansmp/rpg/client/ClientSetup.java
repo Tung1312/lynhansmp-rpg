@@ -49,7 +49,7 @@ public final class ClientSetup {
                 HealthBarOverlay.instance);
         event.wrapLayer(VanillaGuiLayers.SELECTED_ITEM_NAME, layer -> (graphics, partialTick) -> {
             graphics.pose().pushPose();
-            graphics.pose().translate(0.0F, -10.0F, 0.0F);
+            graphics.pose().translate(0.0F, -16.0F, 0.0F);
             layer.render(graphics, partialTick);
             graphics.pose().popPose();
         });

@@ -70,22 +70,22 @@ dependencies {
     runtimeOnly "maven.modrinth:playeranimator:${playeranimator_version}"
 
     // Iron's Arms n Artifice
-    // runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
+    runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
 
     // L'Enders Cataclysm
-    // runtimeOnly "maven.modrinth:l_enders-cataclysm:${cataclysm_version}"
-    // runtimeOnly "maven.modrinth:lionfish-api:${lionfish_api_version}"
+    runtimeOnly "maven.modrinth:l_enders-cataclysm:${cataclysm_version}"
+    runtimeOnly "maven.modrinth:lionfish-api:${lionfish_api_version}"
 
     // Legendary Monsters
-    // runtimeOnly "maven.modrinth:legendary-monsters:${legendary_monsters_version}"
+    runtimeOnly "maven.modrinth:legendary-monsters:${legendary_monsters_version}"
 
     // Archaion
-    // runtimeOnly "maven.modrinth:archaion:${archaion_version}"
-    // runtimeOnly "curse.maven:aaa-particles-979809:${aaa_particles_file_id}"
+    runtimeOnly "maven.modrinth:archaion:${archaion_version}"
+    runtimeOnly "curse.maven:aaa-particles-979809:${aaa_particles_file_id}"
 
     // Archie's Dinosaurs
-    // runtimeOnly "maven.modrinth:archies-dinosaurs:${archies_dinosaurs_version}"
-    // runtimeOnly "maven.modrinth:astemir-re-lib:${astemir_re_lib_version}"
+    runtimeOnly "maven.modrinth:archies-dinosaurs:${archies_dinosaurs_version}"
+    runtimeOnly "maven.modrinth:astemir-re-lib:${astemir_re_lib_version}"
 }
 
 def expandProps = [

@@ -9,7 +9,10 @@
     "ItemCombinerMenuAccessor",
     "ItemNameMixin",
     "ImbuedSpellMixin",
-    "ScrollNameMixin"
+    "ScrollNameMixin",
+    "InventoryMenuMixin",
+    "AbstractContainerMenuAccessor",
+    "CuriosContainerMixin"
   ],
   "client": [
     "HeaderComponentMixin",
@@ -17,10 +20,12 @@
     "TooltipDefinitionMixin",
     "TooltipRendererMixin",
     "AbstractContainerScreenAccessor",
-    "AbstractContainerScreenTabsMixin",
     "InventoryTabsMixin",
     "RecipeBookComponentAccessor",
-    "SGEconomyCurrencyDisplayMixin"
+    "SGEconomyCurrencyDisplayMixin",
+    "ScreenAccessor",
+    "CuriosScreenMixin",
+    "GuiSelectedItemNameMixin"
   ],
   "injectors": {
     "defaultRequire": 1
