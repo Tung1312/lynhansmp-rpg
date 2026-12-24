@@ -40,5 +40,7 @@
   "class.lynhansmp_rpg.mage.skill_desc": "Template skill — mechanics coming soon.",
   "class.lynhansmp_rpg.enchanter.skill_desc": "Template skill — mechanics coming soon.",
   "class.lynhansmp_rpg.archer.skill_desc": "Template skill — mechanics coming soon.",
-  "class.lynhansmp_rpg.marksman.skill_desc": "Template skill — mechanics coming soon."
-}
+  "class.lynhansmp_rpg.marksman.skill_desc": "Template skill — mechanics coming soon.",
+  "curios.identifier.waist": "Belt",
+  "curios.modifiers.waist": "When on Belt:"
+}\n

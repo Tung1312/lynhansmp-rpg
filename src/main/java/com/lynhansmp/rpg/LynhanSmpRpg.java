@@ -1,5 +1,6 @@
 package com.lynhansmp.rpg;
 
+import com.lynhansmp.rpg.compat.CataclysmRingCompat;
 import com.lynhansmp.rpg.compat.CompatLoader;
 import com.lynhansmp.rpg.compat.ObscureTooltipEffects;
 import com.lynhansmp.rpg.command.RpgCommands;
@@ -26,6 +27,7 @@ import org.slf4j.Logger;
 @Mod(LynhanSmpRpg.MOD_ID)
 public final class LynhanSmpRpg {
     public static final String MOD_ID = "lynhansmp_rpg";
+    public static final int INVENTORY_PANEL_TOP_EXTENSION = 39;
     public static final Logger LOG = LogUtils.getLogger();
 
     public LynhanSmpRpg(IEventBus modBus) {
@@ -35,6 +37,9 @@ public final class LynhanSmpRpg {
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("obscure_tooltips")) {
             ObscureTooltipEffects.register(modBus);
+        }
+        if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("cataclysm")) {
+            CataclysmRingCompat.register();
         }
         modBus.addListener(this::registerPayloads);
         modBus.addListener(this::commonSetup);

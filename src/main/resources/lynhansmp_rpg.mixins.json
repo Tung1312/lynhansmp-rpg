@@ -11,7 +11,9 @@
     "ImbuedSpellMixin",
     "ScrollNameMixin",
     "AbstractContainerMenuAccessor",
-    "CuriosContainerMixin"
+    "CuriosContainerMixin",
+    "CuriosEntityManagerMixin",
+    "SlotAccessor"
   ],
   "client": [
     "HeaderComponentMixin",

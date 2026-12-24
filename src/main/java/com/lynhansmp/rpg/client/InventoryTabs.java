@@ -20,7 +20,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 /** Draws the custom LynhanSMP inventory panel (replaces the vanilla survival inventory). */
 public final class InventoryTabs {
     private static final int PANEL_HEIGHT = 205;
-    private static final int PANEL_TOP_OFFSET = 39;
+    private static final int PANEL_TOP_OFFSET = LynhanSmpRpg.INVENTORY_PANEL_TOP_EXTENSION;
     private static final int RENDER_OFFSET_X = -6;
     private static final int RENDER_OFFSET_Y = -90;
     private static final int FACE_OFFSET_X = 45;
