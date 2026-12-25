@@ -7,6 +7,7 @@ import com.lynhansmp.rpg.command.RpgCommands;
 import com.lynhansmp.rpg.data.ModAttachments;
 import com.lynhansmp.rpg.data.CoinDeathEvents;
 import com.lynhansmp.rpg.data.CoinPickupEvents;
+import com.lynhansmp.rpg.data.DisabledItems;
 import com.lynhansmp.rpg.data.ModCreativeTabs;
 import com.lynhansmp.rpg.data.ModDataComponents;
 import com.lynhansmp.rpg.data.ModItems;
@@ -21,6 +22,9 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
@@ -43,10 +47,14 @@ public final class LynhanSmpRpg {
         }
         modBus.addListener(this::registerPayloads);
         modBus.addListener(this::commonSetup);
+        DisabledItems.register(modBus);
         NeoForge.EVENT_BUS.addListener(RpgDataReloadListener::register);
         NeoForge.EVENT_BUS.addListener(RpgDataSync::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CoinPickupEvents::onItemPickup);
         NeoForge.EVENT_BUS.addListener(CoinDeathEvents::onLivingDeath);
+        NeoForge.EVENT_BUS.addListener(DisabledItems::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(DisabledItems::onItemPickup);
+        NeoForge.EVENT_BUS.addListener(DisabledItems::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(RpgCommands::register);
     }
 

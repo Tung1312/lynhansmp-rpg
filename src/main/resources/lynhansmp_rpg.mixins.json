@@ -13,7 +13,10 @@
     "AbstractContainerMenuAccessor",
     "CuriosContainerMixin",
     "CuriosEntityManagerMixin",
-    "SlotAccessor"
+    "SlotAccessor",
+    "RecipeManagerMixin",
+    "LootTableMixin",
+    "CreativeModeTabsAccessor"
   ],
   "client": [
     "HeaderComponentMixin",

@@ -50,8 +50,10 @@ public record RpgDataSyncPayload(Map<String, String> itemDefinitions,
     }
 
     public static void handle(RpgDataSyncPayload payload, IPayloadContext context) {
-        context.enqueueWork(() -> ItemDefinitionManager.applySynced(
-                payload.itemDefinitions, payload.rarityDefinitions));
+        context.enqueueWork(() -> {
+            ItemDefinitionManager.applySynced(payload.itemDefinitions, payload.rarityDefinitions);
+            com.lynhansmp.rpg.mixin.CreativeModeTabsAccessor.lynhansmp$setCachedParameters(null);
+        });
     }
 
     @Override
