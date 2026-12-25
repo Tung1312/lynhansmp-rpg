@@ -4,10 +4,13 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.lynhansmp.rpg.data.RpgClasses;
 import com.mojang.serialization.JsonOps;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -32,6 +35,7 @@ public final class ItemDefinitionParser {
             throw new JsonParseException("Invalid item id '" + rawItem + "'");
         }
         boolean enabled = GsonHelper.getAsBoolean(json, "enabled", true);
+        Set<String> allowedClasses = parseClasses(json.get("class"));
 
         String rarity = null;
         JsonElement rarityElement = json.get("rarity");
@@ -53,7 +57,40 @@ public final class ItemDefinitionParser {
             }
             tooltip = parseTooltip(item, tooltipElement.getAsJsonObject());
         }
-        return new ItemDefinition(item, rarity, tooltip, enabled);
+        return new ItemDefinition(item, rarity, tooltip, enabled, allowedClasses);
+    }
+
+    private static Set<String> parseClasses(@Nullable JsonElement element) {
+        if (element == null || element.isJsonNull()) return Set.of();
+        List<String> tokens = new ArrayList<>();
+        if (element.isJsonPrimitive() && element.getAsJsonPrimitive().isString()) {
+            addClassTokens(element.getAsString(), tokens);
+        } else if (element.isJsonArray()) {
+            for (JsonElement entry : element.getAsJsonArray()) {
+                if (!entry.isJsonPrimitive() || !entry.getAsJsonPrimitive().isString()) {
+                    throw new JsonParseException("'class' entries must be strings");
+                }
+                addClassTokens(entry.getAsString(), tokens);
+            }
+        } else {
+            throw new JsonParseException("'class' must be a string or array of strings");
+        }
+        Set<String> ids = new LinkedHashSet<>();
+        for (String token : tokens) {
+            RpgClasses.ClassDef clazz = RpgClasses.find(token);
+            if (clazz == null) {
+                throw new JsonParseException("Unknown class '" + token + "'");
+            }
+            ids.add(clazz.id());
+        }
+        return Set.copyOf(ids);
+    }
+
+    private static void addClassTokens(String raw, List<String> out) {
+        for (String part : raw.split(",")) {
+            String trimmed = part.trim();
+            if (!trimmed.isEmpty()) out.add(trimmed);
+        }
     }
 
     private static TooltipData parseTooltip(ResourceLocation item, JsonObject json) {

@@ -2,17 +2,22 @@ package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
@@ -38,6 +43,20 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        if (!ModList.get().isLoaded("curios") || !ModList.get().isLoaded("irons_artifice")) return;
+        event.enqueueWork(() -> {
+            for (String id : new String[]{"cowboy_hat", "tricorne"}) {
+                Item hat = BuiltInRegistries.ITEM.get(
+                        ResourceLocation.fromNamespaceAndPath("irons_artifice", id));
+                if (hat != Items.AIR) {
+                    CuriosRendererRegistry.register(hat, CowboyHatCurioRenderer::new);
+                }
+            }
+        });
+    }
+
+    @SubscribeEvent
     public static void registerTooltipFactories(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(LynhanTooltipBody.class, ClientLynhanTooltipBody::new);
     }
@@ -50,6 +69,9 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiLayers.AIR_LEVEL,
                 ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "food_air_bar"),
                 FoodAirOverlay.instance);
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL,
+                ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "class_restricted_overlay"),
+                ClassRestrictedOverlay.instance);
         event.wrapLayer(VanillaGuiLayers.SELECTED_ITEM_NAME, layer -> (graphics, partialTick) -> {
             graphics.pose().pushPose();
             graphics.pose().translate(0.0F, -16.0F, 0.0F);

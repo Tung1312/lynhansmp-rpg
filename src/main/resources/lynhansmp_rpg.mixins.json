@@ -16,7 +16,12 @@
     "SlotAccessor",
     "RecipeManagerMixin",
     "LootTableMixin",
-    "CreativeModeTabsAccessor"
+    "CreativeModeTabsAccessor",
+    "CowboyHatItemMixin",
+    "ArmorItemMixin",
+    "TricorneItemMixin",
+    "ServerboundFireGunPacketMixin",
+    "ServerboundReloadGunPacketMixin"
   ],
   "client": [
     "HeaderComponentMixin",
@@ -29,7 +34,8 @@
     "SGEconomyCurrencyDisplayMixin",
     "ScreenAccessor",
     "CuriosScreenMixin",
-    "GuiSelectedItemNameMixin"
+    "GuiSelectedItemNameMixin",
+    "CowboyHatTooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1

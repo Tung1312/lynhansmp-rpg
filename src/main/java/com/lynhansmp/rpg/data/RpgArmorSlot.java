@@ -4,6 +4,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import com.lynhansmp.rpg.tooltip.ItemDefinitionManager;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
@@ -34,6 +35,10 @@ public class RpgArmorSlot extends Slot {
 
     @Override
     public boolean mayPlace(ItemStack stack) {
+        if (owner instanceof Player player && !ItemDefinitionManager.isAllowedForPlayer(stack, player)) {
+            ClassItemRestrictions.notifyRestricted(player);
+            return false;
+        }
         return stack.canEquip(equipmentSlot, owner);
     }
 

@@ -47,15 +47,14 @@ public final class RpgClasses {
     }
 
     private static final Map<String, ClassDef> CLASSES = new LinkedHashMap<>();
-    private static final Map<String, String> ALIASES = Map.of("enchater", "enchanter");
+    private static final Map<String, String> ALIASES = Map.of("enchater", "enchanter", "archer", "marksman");
 
     static {
         add("berserker", "berserker", "berserker_thirst_for_blood");
         add("tanker", "tanker", "tanker_protector_aura");
         add("mage", "mage", "mage_arcane_power");
         add("enchanter", "enchanter", "enchanter_blessing_steps");
-        add("archer", "archer", "archer_rain_arrow");
-        add("marksman", "marksman", "marksman_trickshot_master");
+        add("marksman", "marksman", "marksman_empowered_shot");
     }
 
     private RpgClasses() {}

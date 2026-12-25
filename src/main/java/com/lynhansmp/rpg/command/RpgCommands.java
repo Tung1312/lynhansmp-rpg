@@ -1,6 +1,7 @@
 package com.lynhansmp.rpg.command;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.data.ClassItemRestrictions;
 import com.lynhansmp.rpg.data.ModAttachments;
 import com.lynhansmp.rpg.data.RpgClasses;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -33,6 +34,7 @@ public final class RpgCommands {
                                             }
                                             player.setData(ModAttachments.PLAYER_CLASS.get(), clazz.id());
                                             player.syncData(ModAttachments.PLAYER_CLASS.get());
+                                            ClassItemRestrictions.enforceEquipped(player);
                                             context.getSource().sendSuccess(() -> Component.translatable(
                                                     "command.lynhansmp_rpg.class.set", clazz.name()), true);
                                             return 1;

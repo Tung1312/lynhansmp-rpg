@@ -12,6 +12,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
     private boolean ironsPresent;
     private boolean sgEconomyPresent;
     private boolean curiosPresent;
+    private boolean ironsArtificePresent;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -20,6 +21,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
         ironsPresent = has(loader, "io/redspace/ironsspellbooks/api/spells/AbstractSpell.class");
         sgEconomyPresent = has(loader, "net/sirgrantd/sg_economy/SGEconomyMod.class");
         curiosPresent = has(loader, "top/theillusivec4/curios/Curios.class");
+        ironsArtificePresent = has(loader, "io/redspace/irons_artifice/item/CowboyHatItem.class");
     }
 
     private static boolean has(ClassLoader loader, String path) {
@@ -37,7 +39,9 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
         if (targetClassName.startsWith("io.redspace.ironsspellbooks.")) return ironsPresent;
         if (targetClassName.startsWith("net.sirgrantd.sg_economy.")) return sgEconomyPresent;
         if (targetClassName.startsWith("top.theillusivec4.curios.")) return curiosPresent;
+        if (targetClassName.startsWith("io.redspace.irons_artifice.")) return ironsArtificePresent;
         if (mixinClassName.endsWith(".ItemNameMixin")) return ironsPresent;
+        if (mixinClassName.endsWith(".ArmorItemMixin")) return ironsArtificePresent;
         return true;
     }
 

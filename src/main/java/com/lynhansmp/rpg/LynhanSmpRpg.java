@@ -2,9 +2,13 @@ package com.lynhansmp.rpg;
 
 import com.lynhansmp.rpg.compat.CataclysmRingCompat;
 import com.lynhansmp.rpg.compat.CompatLoader;
+import com.lynhansmp.rpg.compat.CuriosClassRestrictions;
+import com.lynhansmp.rpg.compat.CuriosCowboyHatCompat;
+import com.lynhansmp.rpg.compat.IronsArtificeCompat;
 import com.lynhansmp.rpg.compat.ObscureTooltipEffects;
 import com.lynhansmp.rpg.command.RpgCommands;
 import com.lynhansmp.rpg.data.ModAttachments;
+import com.lynhansmp.rpg.data.ClassItemRestrictions;
 import com.lynhansmp.rpg.data.CoinDeathEvents;
 import com.lynhansmp.rpg.data.CoinPickupEvents;
 import com.lynhansmp.rpg.data.DisabledItems;
@@ -13,6 +17,7 @@ import com.lynhansmp.rpg.data.ModDataComponents;
 import com.lynhansmp.rpg.data.ModItems;
 import com.lynhansmp.rpg.data.RpgDataReloadListener;
 import com.lynhansmp.rpg.data.RpgDataSync;
+import com.lynhansmp.rpg.network.ClassRestrictedPayload;
 import com.lynhansmp.rpg.network.RpgDataSyncPayload;
 import com.mojang.logging.LogUtils;
 import net.neoforged.api.distmarker.Dist;
@@ -45,6 +50,16 @@ public final class LynhanSmpRpg {
         if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("cataclysm")) {
             CataclysmRingCompat.register();
         }
+        ClassItemRestrictions.register();
+        if (ModList.get().isLoaded("curios")) {
+            CuriosClassRestrictions.register();
+        }
+        if (ModList.get().isLoaded("irons_artifice")) {
+            IronsArtificeCompat.register();
+            if (ModList.get().isLoaded("curios")) {
+                CuriosCowboyHatCompat.register();
+            }
+        }
         modBus.addListener(this::registerPayloads);
         modBus.addListener(this::commonSetup);
         DisabledItems.register(modBus);
@@ -61,6 +76,7 @@ public final class LynhanSmpRpg {
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToClient(RpgDataSyncPayload.TYPE, RpgDataSyncPayload.STREAM_CODEC,
                 RpgDataSyncPayload::handle);
+        event.registrar("1").playToClient(ClassRestrictedPayload.TYPE, ClassRestrictedPayload.STREAM_CODEC, ClassRestrictedPayload::handle);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
