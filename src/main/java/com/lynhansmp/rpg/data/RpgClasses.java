@@ -62,12 +62,12 @@ public final class RpgClasses {
 
     private static void add(String id, String icon, String skillIcon) {
         CLASSES.put(id, new ClassDef(id,
-                texture("classes/" + icon),
-                texture("classes/" + skillIcon)));
+                texture("class/" + icon),
+                texture("class/class_ability/" + skillIcon)));
     }
 
     private static ResourceLocation texture(String path) {
-        return ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/gui/" + path + ".png");
+        return ResourceLocation.fromNamespaceAndPath(LynhanSmpRpg.MOD_ID, "textures/" + path + ".png");
     }
 
     @Nullable
