@@ -49,5 +49,7 @@
   "stat.lynhansmp_rpg.gun_ammo_capacity": "Ammo Capacity",
   "stat.lynhansmp_rpg.gun_modifier_slots": "Modifier Slots",
   "tooltip.lynhansmp_rpg.gun_modifiers": "Modifier (%s/%s)",
-  "tooltip.lynhansmp_rpg.full_set_bonus": "Full Set Bonus (%s/4)"
+  "tooltip.lynhansmp_rpg.full_set_bonus": "Full Set Bonus (%s/4)",
+  "block.lynhansmp_rpg.gemstone_station": "Gemstone Station",
+  "container.lynhansmp_rpg.gemstone_station": "Gemstone Station"
 }

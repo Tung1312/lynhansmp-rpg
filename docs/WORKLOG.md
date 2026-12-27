@@ -1,5 +1,21 @@
 # Worklog
 
+## 2026-12-27 — Thêm block Gemstone Station
+
+- Thêm block `lynhansmp_rpg:gemstone_station` (`block/GemstoneStationBlock`, `data/ModBlocks`, block item trong
+  `ModItems`, creative tab): `HorizontalDirectionalBlock` với property `facing`, đặt được 4 hướng.
+- Copy 5 texture từ Jewelry Table của Legendary Gemstones (CC-BY-4.0) sang
+  `assets/lynhansmp_rpg/textures/block/gemstone_station/`; thêm blockstate, block model, item model, loot table
+  `data/lynhansmp_rpg/loot_table/blocks/gemstone_station.json`, tag `mineable/axe`, lang `en_us`/`vi_vn`.
+- Thêm menu/GUI cho bàn: `GemstoneStationBlockEntity` (Container 5 ô: 1 ô item cơ bản + 4 ô gem, lưu NBT, drop
+  gem thừa khi đổi item cơ bản), `GemstoneStationMenu`, `GemstoneStationScreen` (panel chính + khung ô cơ bản/ô gem
+  từ texture `textures/gui/gemstone_station.png` cắt từ Jewelry Table, CC-BY-4.0), `ModBlockEntities`, `ModMenus`,
+  `ModTags.Items.GEMSTONES` (tag rỗng), đăng ký screen trong `ClientSetup`, lang `container.lynhansmp_rpg.gemstone_station`.
+- Số ô gem theo rarity item cơ bản: rare 1, epic 2, legendary 3, mythic 4; ô gem chỉ nhận item trong tag
+  `lynhansmp_rpg:gemstones`. Các ô gem đang kích hoạt tự căn giữa ngang panel theo số lượng.
+- Cập nhật `docs/FEATURES.md` mục 1.0, `docs/ARCHITECTURE.md` bảng thành phần.
+- `./gradlew build --console=plain --offline` thành công; chưa chạy `runClient` kiểm tra thủ công.
+
 ## 2026-12-23 — Chuyển dependency runtime sang Maven (bỏ jar local trong `libs/`)
 
 - `build.gradle`: bỏ 3 dependency `runtimeOnly files('libs/...')` (AAA Particles, Archaion, Archie's Dinosaurs);

@@ -113,6 +113,10 @@ Lưu ý vận hành:
 | Thành phần | Vai trò |
 | --- | --- |
 | `LynhanSmpRpg` | Entry `@Mod`: đăng ký `ModDataComponents`, payload `rpg_data_sync`, reload listener, datapack sync, `CompatLoader`; đăng ký effect Obscure khi client có Obscure |
+| `block/GemstoneStationBlock` + `GemstoneStationBlockEntity` | Block `EntityBlock` mở menu khi chuột phải; block entity là `Container` 5 ô (1 ô item cơ bản + 4 ô gem), lưu NBT, drop item khi phá block |
+| `menu/GemstoneStationMenu` | Menu bàn gem: ô cơ bản (80,50), 4 ô gem (x=53+i*18, y=27) kích hoạt theo rarity item cơ bản (rare 1/epic 2/legendary 3/mythic 4), chỉ nhận item tag `lynhansmp_rpg:gemstones`, shift-click logic |
+| `client/GemstoneStationScreen` | GUI 176×166 chỉ panel chính + khung ô cơ bản/ô gem active, title căn giữa màu `0xF0E0C0` |
+| `data/ModBlocks` / `ModBlockEntities` / `ModMenus` / `ModTags` | Đăng ký block, block entity type, menu type `gemstone_station`, tag item `lynhansmp_rpg:gemstones` |
 | `tooltip/ItemDefinition` | Record dữ liệu item đã parse: `item`, `rarity` default (nullable), `tooltip` (nullable), `enabled` |
 | `tooltip/ItemDefinitionParser` | Parse schema item; legacy `§`/`&`, `\n`, text component; validate `stats.mode`/`manual`/`format`/`color` |
 | `tooltip/ItemDefinitionManager` | Parse raw JSON map đã sync; giữ tất cả definition; chỉ `enabled != false` vào `RarityDefaults` + `TooltipManager`; log lỗi/duplicate |

@@ -14,7 +14,10 @@ import com.lynhansmp.rpg.data.CoinDeathEvents;
 import com.lynhansmp.rpg.data.CoinPickupEvents;
 import com.lynhansmp.rpg.data.ActualDamageEvents;
 import com.lynhansmp.rpg.data.DisabledItems;
+import com.lynhansmp.rpg.data.ModBlockEntities;
+import com.lynhansmp.rpg.data.ModBlocks;
 import com.lynhansmp.rpg.data.ModCreativeTabs;
+import com.lynhansmp.rpg.data.ModMenus;
 import com.lynhansmp.rpg.data.ModDataComponents;
 import com.lynhansmp.rpg.data.ModItems;
 import com.lynhansmp.rpg.data.RpgDataReloadListener;
@@ -45,7 +48,10 @@ public final class LynhanSmpRpg {
     public LynhanSmpRpg(IEventBus modBus) {
         ModDataComponents.DATA_COMPONENTS.register(modBus);
         ModAttachments.ATTACHMENT_TYPES.register(modBus);
+        ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModMenus.MENUS.register(modBus);
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("obscure_tooltips")) {
             ObscureTooltipEffects.register(modBus);

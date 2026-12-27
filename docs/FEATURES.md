@@ -24,6 +24,23 @@ Cập nhật lần cuối: 2026-12-21.
 
 ## 1. Mod gốc: LynhanSMP RPG (`lynhansmp_rpg`)
 
+### 1.0 Block Gemstone Station
+
+- Block `lynhansmp_rpg:gemstone_station` (`GemstoneStationBlock`, `ModBlocks`, `ModBlockEntities`) lấy cảm hứng từ
+  Jewelry Table của mod Legendary Gemstones (CC-BY-4.0): đặt được với property `facing` (4 hướng ngang), có
+  blockstate, block model, item model, 5 texture riêng và loot table drop chính nó; mineable bằng axe. Block item
+  nằm trong creative tab `lynhansmp_rpg`.
+- Chuột phải mở menu `GemstoneStationMenu` (lưu bằng `GemstoneStationBlockEntity`, `ModMenus`) và GUI
+  `GemstoneStationScreen` (chỉ panel chính 176×166 + khung ô cơ bản/ô gem, không có ô công cụ): 1 ô item cơ bản
+  (`Slot` tối đa 1 item) và 4 ô gem (`lynhansmp_rpg:gemstones` tag, tối đa 1 item/ô, mỗi ô chỉ dùng được khi đang
+  kích hoạt). Các ô gem đang kích hoạt tự căn giữa theo chiều ngang panel (18px/ô, bắt đầu tại
+  `(176 - số_ô * 18) / 2`).
+- Số ô gem kích hoạt theo rarity hiệu lực của item trong ô cơ bản (`RarityDefaults.effectiveRarity`): `rare` = 1,
+  `epic` = 2, `legendary` = 3, `mythic` = 4, rarity khác = 0. Đổi/bỏ item cơ bản làm giảm số ô sẽ drop các gem ở ô
+  không còn kích hoạt; phá block drop toàn bộ item trong bàn.
+- Tag `lynhansmp_rpg:gemstones` hiện rỗng (`data/lynhansmp_rpg/tags/item/gemstones.json`), chờ định nghĩa item gem
+  cụ thể.
+
 ### 1.1 Hệ thống item definition & tooltip data-driven phía server
 
 - **Nạp dữ liệu**: `RpgDataReloadListener` phía server đọc `data/<namespace>/rpg/items/` và
