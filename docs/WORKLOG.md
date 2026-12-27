@@ -1,5 +1,13 @@
 # Worklog
 
+## 2026-12-28 — Màu stat auto trong tooltip
+
+- `ItemStatsReader`: đổi nhãn `attack_damage` thành "Damage", `max_health` thành "Health"; gán màu số stat theo
+  attribute: Attack Damage/Health/Spell Power đỏ, Attack Speed vàng, Armor/Armor Toughness xanh lá, Max Mana/Cooldown
+  Reduction/Cast Time Reduction xanh dương.
+- Cập nhật `docs/FEATURES.md` mục 1.1.
+- `./gradlew build --console=plain --offline` thành công; chưa chạy `runClient` kiểm tra thủ công.
+
 ## 2026-12-23 — Chuyển dependency runtime sang Maven (bỏ jar local trong `libs/`)
 
 - `build.gradle`: bỏ 3 dependency `runtimeOnly files('libs/...')` (AAA Particles, Archaion, Archie's Dinosaurs);

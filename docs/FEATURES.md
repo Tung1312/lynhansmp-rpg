@@ -74,6 +74,9 @@ Cập nhật lần cuối: 2026-12-21.
   - `auto_and_manual`: auto cộng thêm manual.
   - Attack Damage/Speed là flat; các stat khác hiển thị `+`/`-` màu xanh/đỏ; `format=percent` thêm `%`; operation
     `ADD_MULTIPLIED_*` của Curios tự chuyển thành phần trăm.
+  - Màu số stat auto: `attack_damage` (nhãn "Damage"), `max_health` (nhãn "Health") và
+    `irons_spellbooks:spell_power` đỏ; `attack_speed` vàng; `armor`/`armor_toughness` xanh lá;
+    `irons_spellbooks:max_mana`/`cooldown_reduction`/`cast_time_reduction` xanh dương.
 - **Debug tooltip**: `TooltipDebug.showVanilla()` kiểm tra `Alt`; giữ `Alt` để hiện nguyên tooltip gốc, bỏ qua override/style/badge.
 
 ### 1.2 Rarity, dữ liệu mặc định và badge
