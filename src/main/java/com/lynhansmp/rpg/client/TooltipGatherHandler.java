@@ -2,6 +2,7 @@ package com.lynhansmp.rpg.client;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
 import com.lynhansmp.rpg.compat.CuriosCompat;
+import com.lynhansmp.rpg.compat.IronsSpellbooksArmorCompat;
 import com.lynhansmp.rpg.compat.IronsArtificeCompat;
 import com.lynhansmp.rpg.compat.IronsSpellbooksCompat;
 import com.lynhansmp.rpg.tooltip.TooltipData;
@@ -122,12 +123,17 @@ public final class TooltipGatherHandler {
         if (ModList.get().isLoaded("irons_artifice")) {
             modifierLines = IronsArtificeCompat.collectGunModifierLines(stack);
         }
+        List<Component> setBonusLines = List.of();
+        if (ModList.get().isLoaded("irons_spellbooks")) {
+            setBonusLines = IronsSpellbooksArmorCompat.collectSetBonusLines(stack, Minecraft.getInstance().player);
+        }
         if (useManualStats) {
             stats.addAll(statsConfig.manual());
         }
         TextColor accent = TooltipRarity.accent(stack);
         return new LynhanTooltipBody(data, stats, autoStats, List.copyOf(slotLines), spellbook, spells, selectedSpell,
-                List.copyOf(abilityLines), orbTooltipLines, imbueLines, modifierLines, accent, enchantmentLine(stack));
+                List.copyOf(abilityLines), orbTooltipLines, imbueLines, modifierLines, setBonusLines,
+                accent, enchantmentLine(stack));
     }
 
     @Nullable

@@ -87,6 +87,11 @@ public final class TagBadgeRenderer {
         return info.width() > 0 ? info.color() : TooltipRarity.accent(stack).getValue();
     }
 
+    public static int badgeColor(String kind, @Nullable String name) {
+        BadgeInfo info = info(badge(name, kind));
+        return info.width() > 0 ? info.color() : 0xFFFFFF;
+    }
+
     public static int badgeWidth(String kind, @Nullable String name) {
         return width(badge(name, kind));
     }

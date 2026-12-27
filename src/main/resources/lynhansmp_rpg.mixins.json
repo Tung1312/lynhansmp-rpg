@@ -21,7 +21,8 @@
     "ArmorItemMixin",
     "TricorneItemMixin",
     "ServerboundFireGunPacketMixin",
-    "ServerboundReloadGunPacketMixin"
+    "ServerboundReloadGunPacketMixin",
+    "SpellbooksUtilsMixin"
   ],
   "client": [
     "HeaderComponentMixin",

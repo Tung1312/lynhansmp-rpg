@@ -20,6 +20,7 @@ public record LynhanTooltipBody(
         List<Component> orbTooltipLines,
         List<Component> imbueLines,
         List<Component> modifierLines,
+        List<Component> setBonusLines,
         TextColor accent,
         @Nullable Component enchantmentLine) implements TooltipComponent {
     public boolean isEmpty() {
@@ -31,6 +32,7 @@ public record LynhanTooltipBody(
                 && orbTooltipLines.isEmpty()
                 && imbueLines.isEmpty()
                 && modifierLines.isEmpty()
+                && setBonusLines.isEmpty()
                 && enchantmentLine == null
                 && data.lore().isEmpty()
                 && data.passive().isEmpty();

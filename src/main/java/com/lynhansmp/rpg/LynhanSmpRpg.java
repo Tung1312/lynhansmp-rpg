@@ -5,6 +5,7 @@ import com.lynhansmp.rpg.compat.CompatLoader;
 import com.lynhansmp.rpg.compat.CuriosClassRestrictions;
 import com.lynhansmp.rpg.compat.CuriosCowboyHatCompat;
 import com.lynhansmp.rpg.compat.IronsArtificeCompat;
+import com.lynhansmp.rpg.compat.IronsSpellbooksArmorCompat;
 import com.lynhansmp.rpg.compat.ObscureTooltipEffects;
 import com.lynhansmp.rpg.command.RpgCommands;
 import com.lynhansmp.rpg.data.ModAttachments;
@@ -52,6 +53,7 @@ public final class LynhanSmpRpg {
         if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("cataclysm")) {
             CataclysmRingCompat.register();
         }
+        if (ModList.get().isLoaded("irons_spellbooks")) IronsSpellbooksArmorCompat.register();
         ClassItemRestrictions.register();
         if (ModList.get().isLoaded("curios")) {
             CuriosClassRestrictions.register();

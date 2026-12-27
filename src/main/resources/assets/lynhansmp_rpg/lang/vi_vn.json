@@ -47,5 +47,6 @@
   "stat.lynhansmp_rpg.gun_reload_time": "Thời gian nạp",
   "stat.lynhansmp_rpg.gun_ammo_capacity": "Sức chứa đạn",
   "stat.lynhansmp_rpg.gun_modifier_slots": "Ô modifier",
-  "tooltip.lynhansmp_rpg.gun_modifiers": "Modifier (%s/%s)"
+  "tooltip.lynhansmp_rpg.gun_modifiers": "Modifier (%s/%s)",
+  "tooltip.lynhansmp_rpg.full_set_bonus": "Full Set Bonus (%s/4)"
 }

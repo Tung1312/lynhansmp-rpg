@@ -196,6 +196,13 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             }
         }
 
+        if (!body.setBonusLines().isEmpty()) {
+            built.startSection();
+            for (Component line : body.setBonusLines()) {
+                built.addText(font, line.copy(), 0, maxWidth);
+            }
+        }
+
         if (!body.orbTooltipLines().isEmpty()) {
             built.startSection();
             for (Component line : body.orbTooltipLines()) {

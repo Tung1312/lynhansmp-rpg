@@ -216,6 +216,7 @@ public final class IronsSpellbooksCompat {
     }
 
     public static List<Component> collectImbueLine(ItemStack stack) {
+        if (IronsSpellbooksArmorCompat.isSpellArmor(stack)) return List.of();
         if (!ISpellContainer.isSpellContainer(stack) || !Utils.canImbue(stack)) return List.of();
         ISpellContainer container = ISpellContainer.get(stack);
         if (container == null || container.getActiveSpellCount() > 0) return List.of();
