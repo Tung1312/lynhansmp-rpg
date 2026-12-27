@@ -124,7 +124,7 @@ src/main/resources/
 │   ├── textures/tooltips/qmark.png
 │   └── tooltips/element/{effect,icon,panel}/*.json   # asset Obscure sinh sẵn
 └── data/lynhansmp_rpg/rpg/
-    ├── items/<mod_namespace>/<category>/<item_path>.json   # 244 file definition
+    ├── items/<mod_namespace>/<category>/<item_path>.json   # 298 file definition
     └── rarity_definitions/<rarity>.json                    # 7 rarity
 ```
 
@@ -132,13 +132,13 @@ src/main/resources/
 
 | Namespace | Số file | Category |
 | --- | ---: | --- |
-| `irons_spellbooks` | 107 | armor 53, weapon 17, spellbook 16, ring 13, necklace 7, scroll 1 |
+| `irons_spellbooks` | 112 | armor 53, weapon 17, spellbook 16, ring 14, necklace 6, scroll 1, item 5 |
 | `cataclysm` | 51 | weapon 25, armor 13, accessory 7, shield 3, necklace 2, ring 1 |
 | `legendary_monsters` | 39 | weapon 20, armor 11, shield 5, firearm 3 |
-| `irons_artifice` | 9 | firearm 7, armor 2 |
-| `artifice_heavy_artillery` | 3 | firearm 3 |
+| `irons_artifice` | 10 | firearm 7, armor 2, modifier 1 |
 | `ec_ad` | 33 | weapon 9, armor 24 |
 | `archaion` | 2 | weapon 2 |
+| `lynhansmp_rpg` | 51 | material 51 (`rarity_upgrader` + 50 gem) |
 
 ## 4. Kiến trúc cốt lõi (tóm tắt)
 
@@ -282,7 +282,7 @@ Chi tiết đầy đủ: `docs/ARCHITECTURE.md` và `docs/FEATURES.md`.
   thêm vào danh sách và giữ try/catch cô lập lỗi.
 - **Debug UI `Write to File`** ghi trực tiếp vào `src/main/resources/data/lynhansmp_rpg/rpg/items/...` trong repo;
   cẩn thận khi dùng, tránh ghi đè dữ liệu thật ngoài ý muốn.
-- **Không tự ý đổi schema legacy** nếu chưa cập nhật parser + toàn bộ 244 file data + docs.
+- **Không tự ý đổi schema legacy** nếu chưa cập nhật parser + toàn bộ 298 file data + docs.
 - **Không commit jar mod**; mọi dependency (kể cả Archaion, AAA Particles, Archie's Dinosaurs) đi qua Maven trong
   `build.gradle`/`gradle.properties` (Modrinth Maven, riêng AAA Particles dùng CurseMaven).
 - **Ngôn ngữ**: tài liệu viết tiếng Việt; tên class/method/identifier giữ tiếng Anh; comment code hiện chủ yếu tiếng Anh.

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lynhansmp_rpg:flawless_aquamarine"
+    }
+  },
+  "result": {
+    "id": "lynhansmp_rpg:perfect_aquamarine",
+    "count": 1
+  }
+}

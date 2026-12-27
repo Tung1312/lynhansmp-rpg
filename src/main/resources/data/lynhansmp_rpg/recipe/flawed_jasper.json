@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lynhansmp_rpg:rough_jasper"
+    }
+  },
+  "result": {
+    "id": "lynhansmp_rpg:flawed_jasper",
+    "count": 1
+  }
+}
