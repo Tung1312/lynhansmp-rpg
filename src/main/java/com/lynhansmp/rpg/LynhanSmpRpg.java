@@ -11,12 +11,14 @@ import com.lynhansmp.rpg.data.ModAttachments;
 import com.lynhansmp.rpg.data.ClassItemRestrictions;
 import com.lynhansmp.rpg.data.CoinDeathEvents;
 import com.lynhansmp.rpg.data.CoinPickupEvents;
+import com.lynhansmp.rpg.data.ActualDamageEvents;
 import com.lynhansmp.rpg.data.DisabledItems;
 import com.lynhansmp.rpg.data.ModCreativeTabs;
 import com.lynhansmp.rpg.data.ModDataComponents;
 import com.lynhansmp.rpg.data.ModItems;
 import com.lynhansmp.rpg.data.RpgDataReloadListener;
 import com.lynhansmp.rpg.data.RpgDataSync;
+import com.lynhansmp.rpg.network.ActualDamagePayload;
 import com.lynhansmp.rpg.network.ClassRestrictedPayload;
 import com.lynhansmp.rpg.network.RpgDataSyncPayload;
 import com.mojang.logging.LogUtils;
@@ -71,12 +73,14 @@ public final class LynhanSmpRpg {
         NeoForge.EVENT_BUS.addListener(DisabledItems::onItemPickup);
         NeoForge.EVENT_BUS.addListener(DisabledItems::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(RpgCommands::register);
+        NeoForge.EVENT_BUS.addListener(ActualDamageEvents::onLivingDamagePre);
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToClient(RpgDataSyncPayload.TYPE, RpgDataSyncPayload.STREAM_CODEC,
                 RpgDataSyncPayload::handle);
         event.registrar("1").playToClient(ClassRestrictedPayload.TYPE, ClassRestrictedPayload.STREAM_CODEC, ClassRestrictedPayload::handle);
+        event.registrar("1").playToClient(ActualDamagePayload.TYPE, ActualDamagePayload.STREAM_CODEC, ActualDamagePayload::handle);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

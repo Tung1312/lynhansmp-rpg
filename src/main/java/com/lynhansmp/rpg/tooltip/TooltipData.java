@@ -38,15 +38,20 @@ public record TooltipData(
     public record Breakdown(double base, double enchant, double upgrade) {}
 
     public record Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat,
-                       @Nullable Breakdown breakdown) {
+                       @Nullable Breakdown breakdown, @Nullable String suffix) {
         private static final double EPSILON = 1.0E-9;
 
+        public Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat,
+                    @Nullable Breakdown breakdown) {
+            this(label, value, percent, color, flat, breakdown, null);
+        }
+
         public Stat(Component label, double value, boolean percent, @Nullable TextColor color, boolean flat) {
-            this(label, value, percent, color, flat, null);
+            this(label, value, percent, color, flat, null, null);
         }
 
         public Stat(Component label, double value, boolean percent, @Nullable TextColor color) {
-            this(label, value, percent, color, false, null);
+            this(label, value, percent, color, false, null, null);
         }
 
         public Component labelComponent() {
@@ -61,7 +66,7 @@ public record TooltipData(
             if (expanded && breakdown != null) {
                 return expandedValueComponent();
             }
-            String text = format(value) + (percent ? "%" : "");
+            String text = format(value) + (percent ? "%" : "") + (suffix == null ? "" : suffix);
             TextColor totalColor = color;
             if (breakdown != null && (Math.abs(breakdown.enchant()) > EPSILON
                     || Math.abs(breakdown.upgrade()) > EPSILON)) {
@@ -79,7 +84,7 @@ public record TooltipData(
         private Component expandedValueComponent() {
             MutableComponent result = Component.empty();
             double base = breakdown.base();
-            String baseText = format(base) + (percent ? "%" : "");
+            String baseText = format(base) + (percent ? "%" : "") + (suffix == null ? "" : suffix);
             if (!flat) {
                 baseText = (base >= 0 ? "+" : "") + baseText;
             }

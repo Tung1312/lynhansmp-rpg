@@ -35,7 +35,8 @@
     "ScreenAccessor",
     "CuriosScreenMixin",
     "GuiSelectedItemNameMixin",
-    "CowboyHatTooltipMixin"
+    "CowboyHatTooltipMixin",
+    "DamageIndicatorsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -39,5 +39,14 @@
   "class.lynhansmp_rpg.marksman.skill_desc": "Template skill — mechanics coming soon.",
   "curios.identifier.waist": "Belt",
   "curios.modifiers.waist": "When on Belt:",
-  "message.lynhansmp_rpg.class_restricted": "You cannot use this item with your class."
+  "message.lynhansmp_rpg.class_restricted": "You cannot use this item with your class.",
+  "stat.lynhansmp_rpg.gun_damage": "Damage",
+  "stat.lynhansmp_rpg.gun_damage_per_bullet": "Damage per Bullet",
+  "stat.lynhansmp_rpg.gun_bullet_count": "Bullet Count",
+  "stat.lynhansmp_rpg.gun_bullet_speed": "Bullet Speed",
+  "stat.lynhansmp_rpg.gun_fire_rate": "Fire Rate",
+  "stat.lynhansmp_rpg.gun_reload_time": "Reload Time",
+  "stat.lynhansmp_rpg.gun_ammo_capacity": "Ammo Capacity",
+  "stat.lynhansmp_rpg.gun_modifier_slots": "Modifier Slots",
+  "tooltip.lynhansmp_rpg.gun_modifiers": "Modifier (%s/%s)"
 }

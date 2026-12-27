@@ -1,8 +1,12 @@
 package com.lynhansmp.rpg.compat;
 
 import com.lynhansmp.rpg.LynhanSmpRpg;
+import com.lynhansmp.rpg.tooltip.TooltipData;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +24,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import org.jetbrains.annotations.Nullable;
 
 /** Iron's Artifice integration: Curios hat armor cleanup and Cowboy Hat insta-reload ability. */
 public final class IronsArtificeCompat {
@@ -45,6 +50,24 @@ public final class IronsArtificeCompat {
     private static Method cancelGunAnimation;
     private static Method markInstaReload;
     private static SoundEvent instantReloadSound;
+
+    private static boolean gunStatsInitialized;
+    private static boolean gunStatsFailed;
+    private static Class<?> gunStatsItemClass;
+    private static Method gunGetProfile;
+    private static Method gunCompose;
+    private static Method shotValue;
+    private static Method shotFireDelayTicks;
+    private static Method gunProfileMagazineCapacity;
+    private static Method gunProfileReloadTimeTicks;
+    private static Method gunProfileModifierSlots;
+    private static Constructor<?> gunContainerConstructor;
+    private static Method gunContainerSize;
+    private static Method gunContainerGetItem;
+    private static Object shotDamage;
+    private static Object shotProjectileCount;
+    private static Object shotBulletSpeed;
+    private static Object shotReloadSpeedMultiplier;
 
     private IronsArtificeCompat() {}
 
@@ -86,6 +109,126 @@ public final class IronsArtificeCompat {
         } catch (Throwable t) {
             LynhanSmpRpg.LOG.error("Iron's Artifice compat failed to resolve API", t);
             return false;
+        }
+    }
+
+    public static List<TooltipData.Stat> collectGunStats(ItemStack stack, @Nullable LivingEntity player) {
+        if (stack.isEmpty() || !ModList.get().isLoaded("irons_artifice")) return List.of();
+        if (!gunStatsInitialized) {
+            gunStatsInitialized = true;
+            gunStatsFailed = !initGunStatsApi();
+        }
+        if (gunStatsFailed || gunStatsItemClass == null || !gunStatsItemClass.isInstance(stack.getItem())) {
+            return List.of();
+        }
+        try {
+            Object gunProfile = gunGetProfile.invoke(stack.getItem());
+            Object shotProfile = gunCompose.invoke(null, player, gunProfile, stack);
+            if (shotProfile == null) return List.of();
+            double damage = ((Number) shotValue.invoke(shotProfile, shotDamage)).doubleValue();
+            int projectileCount = ((Number) shotValue.invoke(shotProfile, shotProjectileCount)).intValue();
+            double bulletSpeed = ((Number) shotValue.invoke(shotProfile, shotBulletSpeed)).doubleValue();
+            double reloadSpeed = ((Number) shotValue.invoke(shotProfile, shotReloadSpeedMultiplier)).doubleValue();
+            int fireDelayTicks = ((Number) shotFireDelayTicks.invoke(shotProfile)).intValue();
+            int magazine = ((Number) gunProfileMagazineCapacity.invoke(gunProfile)).intValue();
+            int reloadTicks = ((Number) gunProfileReloadTimeTicks.invoke(gunProfile)).intValue();
+
+            List<TooltipData.Stat> stats = new ArrayList<>();
+            if (projectileCount > 1) {
+                addGunStat(stats, "stat.lynhansmp_rpg.gun_damage_per_bullet", damage, false);
+                addGunStat(stats, "stat.lynhansmp_rpg.gun_bullet_count", projectileCount, false);
+            } else {
+                addGunStat(stats, "stat.lynhansmp_rpg.gun_damage", damage, false);
+            }
+            addGunStat(stats, "stat.lynhansmp_rpg.gun_bullet_speed", 100.0 * bulletSpeed / 12.0, true);
+            if (fireDelayTicks > 0) {
+                addGunStat(stats, "stat.lynhansmp_rpg.gun_fire_rate", 20.0 / fireDelayTicks, false);
+            }
+            if (reloadSpeed > 0.0) {
+                addGunStat(stats, "stat.lynhansmp_rpg.gun_reload_time", (reloadTicks / 20.0) / reloadSpeed, false, "s");
+            }
+            addGunStat(stats, "stat.lynhansmp_rpg.gun_ammo_capacity", magazine, false);
+            return List.copyOf(stats);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LynhanSmpRpg.LOG.error("Iron's Artifice gun stats failed", e);
+            return List.of();
+        }
+    }
+
+    private static boolean initGunStatsApi() {
+        try {
+            Class<?> itemClass = Class.forName("io.redspace.irons_artifice.item.GunItem");
+            Class<?> profileClass = Class.forName("io.redspace.irons_artifice.gun.GunProfile");
+            Class<?> shotProfileClass = Class.forName("io.redspace.irons_artifice.gun.ShotProfile");
+            Class<?> managerClass = Class.forName("io.redspace.irons_artifice.item.GunplayManager");
+            Class<?> componentsClass = Class.forName("io.redspace.irons_artifice.data.ShotComponents");
+            Class<?> componentTypeClass = Class.forName("io.redspace.irons_artifice.data.ComponentType");
+            Class<?> containerClass = Class.forName("io.redspace.irons_artifice.menu.GunContainer");
+
+            gunStatsItemClass = itemClass;
+            gunGetProfile = itemClass.getMethod("getGun");
+            gunCompose = managerClass.getMethod("compose", LivingEntity.class, profileClass, ItemStack.class);
+            shotValue = shotProfileClass.getMethod("value", componentTypeClass);
+            shotFireDelayTicks = shotProfileClass.getMethod("fireDelayTicks");
+            gunProfileMagazineCapacity = profileClass.getMethod("magazineCapacity");
+            gunProfileReloadTimeTicks = profileClass.getMethod("reloadTimeTicks");
+            gunProfileModifierSlots = profileClass.getMethod("modifierSlots");
+            gunContainerConstructor = containerClass.getDeclaredConstructor(ItemStack.class);
+            gunContainerConstructor.setAccessible(true);
+            gunContainerSize = containerClass.getMethod("getContainerSize");
+            gunContainerGetItem = containerClass.getMethod("getItem", int.class);
+            shotDamage = componentsClass.getField("DAMAGE").get(null);
+            shotProjectileCount = componentsClass.getField("PROJECTILE_COUNT").get(null);
+            shotBulletSpeed = componentsClass.getField("BULLET_SPEED").get(null);
+            shotReloadSpeedMultiplier = componentsClass.getField("RELOAD_SPEED_MULTIPLIER").get(null);
+            return true;
+        } catch (Throwable t) {
+            LynhanSmpRpg.LOG.error("Iron's Artifice gun stats API failed to resolve", t);
+            return false;
+        }
+    }
+
+    private static void addGunStat(List<TooltipData.Stat> stats, String key, double value, boolean percent) {
+        addGunStat(stats, key, value, percent, null);
+    }
+
+    private static void addGunStat(List<TooltipData.Stat> stats, String key, double value, boolean percent,
+                                    @Nullable String suffix) {
+        if (!Double.isFinite(value)) return;
+        stats.add(new TooltipData.Stat(Component.translatable(key), value, percent, null, true, null, suffix));
+    }
+
+    public static List<Component> collectGunModifierLines(ItemStack stack) {
+        if (stack.isEmpty() || !ModList.get().isLoaded("irons_artifice")) return List.of();
+        if (!gunStatsInitialized) {
+            gunStatsInitialized = true;
+            gunStatsFailed = !initGunStatsApi();
+        }
+        if (gunStatsFailed || gunStatsItemClass == null || !gunStatsItemClass.isInstance(stack.getItem())) {
+            return List.of();
+        }
+        try {
+            Object gunProfile = gunGetProfile.invoke(stack.getItem());
+            int maxSlots = ((Number) gunProfileModifierSlots.invoke(gunProfile)).intValue();
+            Object container = gunContainerConstructor.newInstance(stack);
+            int containerSize = ((Number) gunContainerSize.invoke(container)).intValue();
+            List<Component> lines = new ArrayList<>();
+            int used = 0;
+            for (int i = 0; i < containerSize; i++) {
+                ItemStack modifier = (ItemStack) gunContainerGetItem.invoke(container, i);
+                if (modifier == null || modifier.isEmpty()) continue;
+                used++;
+                lines.add(Component.literal(" * ").withStyle(ChatFormatting.DARK_GRAY)
+                        .append(modifier.getHoverName().copy().withStyle(ChatFormatting.GRAY)));
+            }
+            List<Component> result = new ArrayList<>();
+            result.add(Component.translatable("tooltip.lynhansmp_rpg.gun_modifiers", used, maxSlots)
+                    .withStyle(ChatFormatting.GOLD));
+            result.addAll(lines);
+            return List.copyOf(result);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LynhanSmpRpg.LOG.error("Iron's Artifice gun modifiers failed", e);
+            return List.of();
         }
     }
 

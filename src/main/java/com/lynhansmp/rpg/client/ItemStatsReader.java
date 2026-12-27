@@ -1,9 +1,11 @@
 package com.lynhansmp.rpg.client;
 
+import com.lynhansmp.rpg.compat.IronsArtificeCompat;
 import com.lynhansmp.rpg.compat.IronsSpellbooksCompat;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
@@ -87,7 +89,11 @@ public final class ItemStatsReader {
             modifiers.add(new TooltipModifier(Attributes.ATTACK_DAMAGE, damageBonus[0],
                     AttributeModifier.Operation.ADD_VALUE, ModifierSource.ENCHANT));
         }
-        return statsFromModifiers(modifiers);
+        List<TooltipData.Stat> stats = new ArrayList<>(statsFromModifiers(modifiers));
+        if (ModList.get().isLoaded("irons_artifice")) {
+            stats.addAll(IronsArtificeCompat.collectGunStats(stack, Minecraft.getInstance().player));
+        }
+        return List.copyOf(stats);
     }
 
     public static List<TooltipModifier> applyItemUpgrades(ItemStack stack, List<TooltipModifier> base) {

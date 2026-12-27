@@ -1,6 +1,6 @@
 {
   "item": "irons_spellbooks:gold_spell_book",
-  "rarity": "rare",
+  "rarity": "uncommon",
   "tooltip": {
     "type": "accessory",
     "priority": 10,

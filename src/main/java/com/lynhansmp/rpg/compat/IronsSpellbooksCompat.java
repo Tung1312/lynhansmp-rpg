@@ -218,7 +218,7 @@ public final class IronsSpellbooksCompat {
     public static List<Component> collectImbueLine(ItemStack stack) {
         if (!ISpellContainer.isSpellContainer(stack) || !Utils.canImbue(stack)) return List.of();
         ISpellContainer container = ISpellContainer.get(stack);
-        if (container == null) return List.of();
+        if (container == null || container.getActiveSpellCount() > 0) return List.of();
         return List.of(Component.translatable(
                         "tooltip.irons_spellbooks.can_be_imbued_frame",
                         Component.translatable(

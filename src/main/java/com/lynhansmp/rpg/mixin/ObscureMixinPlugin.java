@@ -13,6 +13,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
     private boolean sgEconomyPresent;
     private boolean curiosPresent;
     private boolean ironsArtificePresent;
+    private boolean damageIndicatorsPresent;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -22,6 +23,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
         sgEconomyPresent = has(loader, "net/sirgrantd/sg_economy/SGEconomyMod.class");
         curiosPresent = has(loader, "top/theillusivec4/curios/Curios.class");
         ironsArtificePresent = has(loader, "io/redspace/irons_artifice/item/CowboyHatItem.class");
+        damageIndicatorsPresent = has(loader, "toni/immersivedamageindicators/indicator/DamageIndicators.class");
     }
 
     private static boolean has(ClassLoader loader, String path) {
@@ -40,6 +42,7 @@ public final class ObscureMixinPlugin implements IMixinConfigPlugin {
         if (targetClassName.startsWith("net.sirgrantd.sg_economy.")) return sgEconomyPresent;
         if (targetClassName.startsWith("top.theillusivec4.curios.")) return curiosPresent;
         if (targetClassName.startsWith("io.redspace.irons_artifice.")) return ironsArtificePresent;
+        if (targetClassName.startsWith("toni.immersivedamageindicators.")) return damageIndicatorsPresent;
         if (mixinClassName.endsWith(".ItemNameMixin")) return ironsPresent;
         if (mixinClassName.endsWith(".ArmorItemMixin")) return ironsArtificePresent;
         return true;

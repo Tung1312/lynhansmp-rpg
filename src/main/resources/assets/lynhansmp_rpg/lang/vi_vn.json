@@ -38,5 +38,14 @@
   "class.lynhansmp_rpg.marksman.skill_desc": "Kỹ năng mẫu — cơ chế sẽ bổ sung sau.",
   "curios.identifier.waist": "Đai",
   "curios.modifiers.waist": "Khi trang bị làm đai:",
-  "message.lynhansmp_rpg.class_restricted": "Bạn không thể sử dụng vật phẩm này với class hiện tại."
+  "message.lynhansmp_rpg.class_restricted": "Bạn không thể sử dụng vật phẩm này với class hiện tại.",
+  "stat.lynhansmp_rpg.gun_damage": "Sát thương",
+  "stat.lynhansmp_rpg.gun_damage_per_bullet": "Sát thương mỗi đạn",
+  "stat.lynhansmp_rpg.gun_bullet_count": "Số đạn",
+  "stat.lynhansmp_rpg.gun_bullet_speed": "Tốc độ đạn",
+  "stat.lynhansmp_rpg.gun_fire_rate": "Tốc độ bắn",
+  "stat.lynhansmp_rpg.gun_reload_time": "Thời gian nạp",
+  "stat.lynhansmp_rpg.gun_ammo_capacity": "Sức chứa đạn",
+  "stat.lynhansmp_rpg.gun_modifier_slots": "Ô modifier",
+  "tooltip.lynhansmp_rpg.gun_modifiers": "Modifier (%s/%s)"
 }
