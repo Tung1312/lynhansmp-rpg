@@ -5,9 +5,13 @@ import com.lynhansmp.rpg.compat.IronsSpellbooksCompat;
 import com.lynhansmp.rpg.tooltip.TooltipData;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -24,6 +28,18 @@ import net.neoforged.fml.ModList;
 /** Reads stat lines from the item's attribute modifiers and enchantments. */
 public final class ItemStatsReader {
     private static final double EPSILON = 1.0E-9;
+    private static final TextColor RED = TextColor.fromLegacyFormat(ChatFormatting.RED);
+    private static final TextColor YELLOW = TextColor.fromLegacyFormat(ChatFormatting.YELLOW);
+    private static final TextColor GREEN = TextColor.fromLegacyFormat(ChatFormatting.GREEN);
+    private static final TextColor BLUE = TextColor.fromLegacyFormat(ChatFormatting.BLUE);
+    private static final ResourceLocation MAX_MANA =
+            ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "max_mana");
+    private static final ResourceLocation COOLDOWN_REDUCTION =
+            ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "cooldown_reduction");
+    private static final ResourceLocation CAST_TIME_REDUCTION =
+            ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "cast_time_reduction");
+    private static final ResourceLocation SPELL_POWER =
+            ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "spell_power");
 
     private ItemStatsReader() {}
 
@@ -122,7 +138,8 @@ public final class ItemStatsReader {
                 double total = aggregateFlat(attribute, modifiers, true, true, true);
                 TooltipData.Breakdown breakdown = new TooltipData.Breakdown(
                         baseValue, withEnchant - baseValue, total - withEnchant);
-                stats.add(new TooltipData.Stat(attributeLabel(attribute).label(), total, false, null, true, breakdown));
+                stats.add(new TooltipData.Stat(attributeLabel(attribute).label(), total, false,
+                        statColor(attribute), true, breakdown));
             } else {
                 AttributeModifier.Operation operation = entry.operation();
                 double base = 0.0;
@@ -145,7 +162,8 @@ public final class ItemStatsReader {
                 double scale = scalingPercent ? 100.0 : 1.0;
                 TooltipData.Breakdown breakdown = new TooltipData.Breakdown(
                         base * scale, enchant * scale, upgrade * scale);
-                stats.add(new TooltipData.Stat(attrLabel.label(), totalAmount * scale, percent, null, false, breakdown));
+                stats.add(new TooltipData.Stat(attrLabel.label(), totalAmount * scale, percent,
+                        statColor(attribute), false, breakdown));
             }
         }
         return List.copyOf(stats);
@@ -178,12 +196,28 @@ public final class ItemStatsReader {
                 new TooltipModifier(attribute, modifier.amount(), modifier.operation(), ModifierSource.BASE)));
         if (!stats.isEmpty()) return stats.get(0);
         AttributeLabel attrLabel = attributeLabel(attribute);
-        return new TooltipData.Stat(attrLabel.label(), 0.0, attrLabel.percent(), null);
+        return new TooltipData.Stat(attrLabel.label(), 0.0, attrLabel.percent(), statColor(attribute));
     }
 
     private record AttributeLabel(Component label, boolean percent) {}
 
+    private static TextColor statColor(Holder<Attribute> attribute) {
+        if (attribute.is(Attributes.ATTACK_DAMAGE) || attribute.is(Attributes.MAX_HEALTH)) return RED;
+        if (attribute.is(Attributes.ATTACK_SPEED)) return YELLOW;
+        if (attribute.is(Attributes.ARMOR) || attribute.is(Attributes.ARMOR_TOUGHNESS)) return GREEN;
+        ResourceLocation id = BuiltInRegistries.ATTRIBUTE.getKey(attribute.value());
+        if (SPELL_POWER.equals(id)) return RED;
+        if (MAX_MANA.equals(id) || COOLDOWN_REDUCTION.equals(id) || CAST_TIME_REDUCTION.equals(id)) return BLUE;
+        return null;
+    }
+
     private static AttributeLabel attributeLabel(Holder<Attribute> attribute) {
+        if (attribute.is(Attributes.ATTACK_DAMAGE)) {
+            return new AttributeLabel(Component.literal("Damage"), false);
+        }
+        if (attribute.is(Attributes.MAX_HEALTH)) {
+            return new AttributeLabel(Component.literal("Health"), false);
+        }
         if (attribute.is(Attributes.ENTITY_INTERACTION_RANGE)) {
             return new AttributeLabel(Component.literal("Attack Range"), false);
         }

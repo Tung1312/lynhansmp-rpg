@@ -73,7 +73,7 @@ public record TooltipData(
             }
             String text = format(value) + (percent ? "%" : "") + (suffix == null ? "" : suffix);
             TextColor totalColor = color;
-            if (breakdown != null && (Math.abs(breakdown.enchant()) > EPSILON
+            if (totalColor == null && breakdown != null && (Math.abs(breakdown.enchant()) > EPSILON
                     || Math.abs(breakdown.upgrade()) > EPSILON)) {
                 totalColor = TextColor.fromLegacyFormat(ChatFormatting.GOLD);
             }
