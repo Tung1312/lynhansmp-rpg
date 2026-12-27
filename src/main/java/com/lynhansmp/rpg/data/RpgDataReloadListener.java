@@ -19,10 +19,10 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
-/** Server datapack loader for rpg/items and rpg/rarity_definitions JSON directories. */
+/** Server datapack loader for rpg/items and rpg/rarities JSON directories. */
 public final class RpgDataReloadListener extends SimplePreparableReloadListener<RpgDataReloadListener.Snapshot> {
     public static final String ITEM_DIRECTORY = "rpg/items";
-    public static final String RARITY_DEFINITION_DIRECTORY = "rpg/rarity_definitions";
+    public static final String RARITY_DEFINITION_DIRECTORY = "rpg/rarities";
     private static final Gson GSON = new Gson();
     private static volatile RpgDataSyncPayload currentPayload =
             new RpgDataSyncPayload(Map.of(), Map.of());

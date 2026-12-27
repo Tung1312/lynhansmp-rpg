@@ -1,6 +1,6 @@
 {
   "item": "irons_spellbooks:iron_spell_book",
-  "rarity": "uncommon",
+  "rarity": "common",
   "tooltip": {
     "type": "accessory",
     "priority": 10,

@@ -10,12 +10,17 @@ public final class TooltipSeparator {
     private TooltipSeparator() {}
 
     public static void draw(GuiGraphics graphics, int x, int y, int width) {
+        draw(graphics, x, y, width, 0xFFFFFF);
+    }
+
+    public static void draw(GuiGraphics graphics, int x, int y, int width, int rgb) {
         if (width <= 0) return;
         int mid = width / 2;
+        int color = rgb & 0xFFFFFF;
         Matrix4f matrix = graphics.pose().last().pose();
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.gui());
-        horizontalQuad(consumer, matrix, x, y, x + mid, y + 1, 0x00FFFFFF, 0x60FFFFFF);
-        horizontalQuad(consumer, matrix, x + mid, y, x + width, y + 1, 0x60FFFFFF, 0x00FFFFFF);
+        horizontalQuad(consumer, matrix, x, y, x + mid, y + 1, color, 0x60000000 | color);
+        horizontalQuad(consumer, matrix, x + mid, y, x + width, y + 1, 0x60000000 | color, color);
         graphics.flush();
     }
 

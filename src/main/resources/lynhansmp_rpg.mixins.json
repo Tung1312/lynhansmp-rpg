@@ -5,16 +5,40 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.lynhansmp.rpg.mixin.ObscureMixinPlugin",
   "mixins": [
+    "ArcaneAnvilRarityMixin",
+    "ItemCombinerMenuAccessor",
     "ItemNameMixin",
     "ImbuedSpellMixin",
     "ScrollNameMixin",
-    "UnravelingSpellsMixin"
+    "AbstractContainerMenuAccessor",
+    "CuriosContainerMixin",
+    "CuriosEntityManagerMixin",
+    "SlotAccessor",
+    "RecipeManagerMixin",
+    "LootTableMixin",
+    "CreativeModeTabsAccessor",
+    "CowboyHatItemMixin",
+    "ArmorItemMixin",
+    "TricorneItemMixin",
+    "ServerboundFireGunPacketMixin",
+    "ServerboundReloadGunPacketMixin",
+    "SpellbooksUtilsMixin"
   ],
   "client": [
     "HeaderComponentMixin",
     "ManaBarOverlayMixin",
     "TooltipDefinitionMixin",
-    "TooltipRendererMixin"
+    "TooltipRendererMixin",
+    "AbstractContainerScreenAccessor",
+    "InventoryTabsMixin",
+    "RecipeBookComponentAccessor",
+    "SGEconomyCurrencyDisplayMixin",
+    "ScreenAccessor",
+    "CuriosScreenMixin",
+    "GuiSelectedItemNameMixin",
+    "CowboyHatTooltipMixin",
+    "DamageIndicatorsMixin",
+    "TooltipStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

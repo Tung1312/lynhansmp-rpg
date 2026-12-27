@@ -21,6 +21,7 @@ import org.jetbrains.annotations.Nullable;
  * rarity progression (from synced rarity definitions).
  */
 public final class RarityDefaults {
+    public static final String DEFAULT_RARITY = "common";
     private static final String UPGRADE_CAP_RARITY = "mythic";
     private static final String DEFAULT_STYLE_THEME = "arcane";
     private static volatile Map<ResourceLocation, String> defaults = Map.of();
@@ -138,7 +139,8 @@ public final class RarityDefaults {
         if (explicit != null && !explicit.isBlank()) {
             return explicit;
         }
-        return defaults.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        String rarity = defaults.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        return rarity == null || rarity.isBlank() ? DEFAULT_RARITY : rarity;
     }
 
     @Nullable
@@ -176,13 +178,25 @@ public final class RarityDefaults {
         return progressionByOrder.get(order + 1);
     }
 
-    /** Applies one rarity step to the stack's explicit component; no-op outside progression or at the mythic cap. */
+    public static boolean isRarityUpgraded(ItemStack stack) {
+        return Boolean.TRUE.equals(stack.get(ModDataComponents.RARITY_UPGRADED.get()));
+    }
+
+    public static boolean canUpgradeRarity(ItemStack stack) {
+        return !isRarityUpgraded(stack) && nextRarity(effectiveRarity(stack)) != null;
+    }
+
+    /** Applies one rarity step to the stack's explicit component; no-op if already upgraded, outside progression or at mythic. */
     public static boolean upgradeStackRarity(ItemStack stack) {
+        if (isRarityUpgraded(stack)) {
+            return false;
+        }
         String next = nextRarity(effectiveRarity(stack));
         if (next == null) {
             return false;
         }
         stack.set(ModDataComponents.RARITY.get(), next);
+        stack.set(ModDataComponents.RARITY_UPGRADED.get(), true);
         return true;
     }
 

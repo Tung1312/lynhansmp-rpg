@@ -18,5 +18,11 @@ public final class ModDataComponents {
                     .persistent(Codec.STRING)
                     .networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
+    /** True once a stack has been upgraded by a Rarity Upgrader; prevents a second upgrade. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> RARITY_UPGRADED =
+            DATA_COMPONENTS.registerComponentType("rarity_upgraded", builder -> builder
+                    .persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL));
+
     private ModDataComponents() {}
 }

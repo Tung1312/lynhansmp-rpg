@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lynhansmp_rpg:flawed_amber"
+    }
+  },
+  "result": {
+    "id": "lynhansmp_rpg:fine_amber",
+    "count": 1
+  }
+}

@@ -2,7 +2,7 @@
   "item": "irons_artifice:cowboy_hat",
   "rarity": "common",
   "tooltip": {
-    "type": "armor",
+    "type": "accessory",
     "passive": "&7Insta-Reload Gun on kill",
     "priority": 10,
     "replace_vanilla": true,

@@ -53,21 +53,31 @@ dependencies {
     implementation "maven.modrinth:fragmentum:${fragmentum_version}"
     implementation "maven.modrinth:owo-lib:${owo_lib_version}"
     runtimeOnly "maven.modrinth:emi:${emi_version}"
+    runtimeOnly "maven.modrinth:immersive-damage-indicators:${immersive_damage_indicators_version}"
+    runtimeOnly "maven.modrinth:txnilib:${txnilib_version}"
+    runtimeOnly "maven.modrinth:immersive-messages-api:${immersive_messages_version}"
+
+
+    // Better Combat
+    runtimeOnly "maven.modrinth:better-combat:${better_combat_version}"
+    implementation "maven.modrinth:cloth-config:${cloth_config_version}"
+
+    // SG Economy API
+    implementation "curse.maven:sg-economy-api-1446971:${sg_economy_version}"
 
     // Iron's Spells n Spellbooks
     implementation "maven.modrinth:irons-spells-n-spellbooks:${irons_spellbooks_version}"
-    implementation "maven.modrinth:unraveling-the-spells:${unraveling_spells_version}"
     implementation "maven.modrinth:curios:${curios_version}"
     runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
     runtimeOnly "maven.modrinth:geckolib:${geckolib_version}"
     runtimeOnly "maven.modrinth:playeranimator:${playeranimator_version}"
 
     // Iron's Arms n Artifice
-    // runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
+    runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
 
     // L'Enders Cataclysm
-    // runtimeOnly "maven.modrinth:l_enders-cataclysm:${cataclysm_version}"
-    // runtimeOnly "maven.modrinth:lionfish-api:${lionfish_api_version}"
+    runtimeOnly "maven.modrinth:l_enders-cataclysm:${cataclysm_version}"
+    runtimeOnly "maven.modrinth:lionfish-api:${lionfish_api_version}"
 
     // Legendary Monsters
     // runtimeOnly "maven.modrinth:legendary-monsters:${legendary_monsters_version}"

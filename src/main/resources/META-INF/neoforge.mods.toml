@@ -41,15 +41,15 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "unraveling_spells"
+modId = "owo"
 type = "optional"
-versionRange = "[1.0.0,)"
+versionRange = "[0.12.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "owo"
+modId = "sg_economy"
 type = "optional"
-versionRange = "[0.12.0,)"
+versionRange = "[1.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
