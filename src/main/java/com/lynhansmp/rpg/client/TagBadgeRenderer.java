@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-/** Draws the rarity badge texture centered under the tooltip title for items with custom data. */
+/** Draws the rarity badge texture for items with a rarity from data or components. */
 public final class TagBadgeRenderer {
     private static final int GAP = 2;
     public static final int HEIGHT = 9;
@@ -27,17 +27,25 @@ public final class TagBadgeRenderer {
 
     private TagBadgeRenderer() {}
 
-    public static boolean hasTags(TooltipData data, ItemStack stack) {
+    public static boolean hasRarity(ItemStack stack) {
         return rarity(stack) != null;
     }
 
-    public static int totalWidth(TooltipData data, ItemStack stack) {
+    public static boolean hasTags(TooltipData data, ItemStack stack) {
+        return hasRarity(stack);
+    }
+
+    public static int totalWidth(ItemStack stack) {
         int rarityWidth = width(badge(rarity(stack), "rarity"));
         int markerWidth = rarityWidth > 0 && RarityDefaults.isRarityUpgraded(stack) ? markerWidth() : 0;
         return rarityWidth + (markerWidth > 0 ? GAP + markerWidth : 0);
     }
 
-    public static void renderLeft(TooltipData data, ItemStack stack, GuiGraphics graphics, int x, int y) {
+    public static int totalWidth(TooltipData data, ItemStack stack) {
+        return totalWidth(stack);
+    }
+
+    public static void renderLeft(ItemStack stack, GuiGraphics graphics, int x, int y) {
         ResourceLocation rarity = badge(rarity(stack), "rarity");
         int rarityWidth = width(rarity);
         if (rarityWidth <= 0) return;
@@ -45,6 +53,10 @@ public final class TagBadgeRenderer {
         if (RarityDefaults.isRarityUpgraded(stack)) {
             drawMarker(graphics, stack, x + rarityWidth + GAP, y);
         }
+    }
+
+    public static void renderLeft(TooltipData data, ItemStack stack, GuiGraphics graphics, int x, int y) {
+        renderLeft(stack, graphics, x, y);
     }
 
     public static void render(TooltipData data, ItemStack stack, GuiGraphics graphics, int x, int y, int contentWidth) {

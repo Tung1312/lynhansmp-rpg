@@ -31,7 +31,7 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
     private static final int SPELL_ROW_PADDING = 3;
     private static final int SPELL_ICON_LEFT_PADDING = 2;
     private static final int UNLEARNED_ICON_BOTTOM_PADDING = 4;
-    private static final int SECTION_PADDING = 4;
+    public static final int SECTION_PADDING = 4;
     private static final ResourceLocation LOCK_ICON =
             ResourceLocation.fromNamespaceAndPath("lynhansmp_rpg", "textures/tooltips/qmark.png");
 
@@ -166,43 +166,45 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         int maxWidth = maxContentWidth(data);
         TextColor accent = body.accent();
 
-        for (Component line : body.autoStats()) {
-            built.addText(font, line, 0, maxWidth);
+        if (!body.autoStats().isEmpty()) {
+            built.startSection();
+            for (Component line : body.autoStats()) {
+                built.addText(font, line, 0, maxWidth);
+            }
         }
-        for (Component note : body.abilityLines()) {
-            built.addText(font, note.copy(), 0, maxWidth);
+        if (!body.abilityLines().isEmpty()) {
+            built.startSection();
+            for (Component note : body.abilityLines()) {
+                built.addText(font, note.copy(), 0, maxWidth);
+            }
         }
 
         if (!body.slotLines().isEmpty()) {
-            built.y += SECTION_PADDING;
+            built.startSection();
             for (Component line : body.slotLines()) {
                 built.addText(font, line.copy(), 0, maxWidth);
             }
-            built.y += SECTION_PADDING;
         }
 
         if (!body.stats().isEmpty()) {
-            built.y += SECTION_PADDING;
-        }
-
-        for (TooltipData.Stat stat : body.stats()) {
-            Component row = stat.labelComponent().copy()
-                    .append(Component.literal(": "))
-                    .append(stat.valueComponent(shift));
-            built.addText(font, row, 0, maxWidth);
-        }
-        if (!body.stats().isEmpty()) {
-            built.y += SECTION_PADDING;
+            built.startSection();
+            for (TooltipData.Stat stat : body.stats()) {
+                Component row = stat.labelComponent().copy()
+                        .append(Component.literal(": "))
+                        .append(stat.valueComponent(shift));
+                built.addText(font, row, 0, maxWidth);
+            }
         }
 
         if (!body.orbTooltipLines().isEmpty()) {
+            built.startSection();
             for (Component line : body.orbTooltipLines()) {
                 built.addText(font, line.copy(), 0, maxWidth);
             }
-            built.y += SECTION_PADDING;
         }
 
         if (!data.passive().isEmpty()) {
+            built.startSection();
             for (TooltipData.PassiveEntry entry : data.passive()) {
                 List<Component> lines = entry.lines();
                 if (lines.isEmpty()) continue;
@@ -213,19 +215,18 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
                     built.addText(font, lines.get(i).copy(), 0, maxWidth);
                 }
             }
-            built.y += SECTION_PADDING;
         }
 
         if (!data.lore().isEmpty()) {
+            built.startSection();
             for (Component line : data.lore()) {
                 built.addText(font, line.copy(), 0, maxWidth);
             }
-            built.y += SECTION_PADDING;
         }
 
         if (body.enchantmentLine() != null) {
+            built.startSection();
             built.addText(font, body.enchantmentLine().copy(), 0, maxWidth);
-            built.y += SECTION_PADDING;
         }
 
         boolean hasSpells = !body.spells().isEmpty();
@@ -234,20 +235,26 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
         boolean hasImbuedSection = !spellbookGrid && (hasSpells || hasImbue);
         boolean hasModifiers = !body.modifierLines().isEmpty();
         if (spellbookGrid || hasImbuedSection || hasModifiers) {
-            built.separator(built.y + 2);
+            built.startSection();
+            built.separator(built.y);
             built.y += SEPARATOR_HEIGHT;
+            built.height = Math.max(built.height, built.y);
         }
         if (spellbookGrid) {
             addSpells(built, font, body.spells(), body.selectedSpell(), maxWidth);
         } else if (hasImbuedSection) {
-            for (Component line : body.imbueLines()) {
-                built.addCentered(font, line.copy(), maxWidth);
+            if (hasImbue) {
+                for (Component line : body.imbueLines()) {
+                    built.addCentered(font, line.copy(), maxWidth);
+                }
             }
-            if (hasImbue && hasSpells) built.y += 2;
-            if (hasSpells) addImbuedSpells(built, font, accent, body.spells(), maxWidth);
+            if (hasImbue && hasSpells) built.startSection();
+            if (hasSpells) {
+                addImbuedSpells(built, font, accent, body.spells(), maxWidth);
+            }
         }
         if (hasModifiers) {
-            if (spellbookGrid || hasImbuedSection) built.y += 2;
+            if (spellbookGrid || hasImbuedSection) built.startSection();
             List<Component> modifierLines = body.modifierLines();
             built.addCentered(font, modifierLines.get(0).copy(), maxWidth);
             for (int i = 1; i < modifierLines.size(); i++) {
@@ -437,6 +444,11 @@ public final class ClientLynhanTooltipBody implements ClientTooltipComponent {
             }
             height = Math.max(height, lineY);
             return lineY;
+        }
+
+        void startSection() {
+            y += SECTION_PADDING;
+            height = Math.max(height, y);
         }
 
         void addRawLine(Font font, FormattedCharSequence row, int dx, int dy) {

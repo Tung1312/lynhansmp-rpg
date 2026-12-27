@@ -20,7 +20,7 @@ public final class TooltipRarity {
             if (scrollRarity != null) return scrollRarity;
         }
         String rarity = RarityDefaults.effectiveRarity(stack);
-        return rarity == null || rarity.isBlank() ? null : rarity;
+        return rarity == null || rarity.isBlank() ? RarityDefaults.DEFAULT_RARITY : rarity;
     }
 
     public static TextColor accent(ItemStack stack) {

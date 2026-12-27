@@ -20,6 +20,11 @@ public record TooltipData(
         List<PassiveEntry> passive,
         @Nullable String type,
         StatsConfig stats) {
+    public static TooltipData common(ResourceLocation item) {
+        return new TooltipData(item, 0, true, List.of(), List.of(), null,
+                new StatsConfig(StatsMode.AUTO, false, List.of()));
+    }
+
     public boolean matches(ItemStack stack) {
         return item.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }

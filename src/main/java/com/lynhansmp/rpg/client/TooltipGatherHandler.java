@@ -40,11 +40,7 @@ public final class TooltipGatherHandler {
         }
 
         ItemStack stack = event.getItemStack();
-        TooltipData data = TooltipManager.find(stack);
-        if (data == null) {
-            SpellTooltipState.clear();
-            return;
-        }
+        TooltipData data = TooltipManager.findOrDefault(stack);
 
         ObscureTooltipCenter.setContentWidth(0);
 

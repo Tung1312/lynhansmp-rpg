@@ -3,8 +3,6 @@ package com.lynhansmp.rpg.mixin;
 import com.lynhansmp.rpg.client.ObscureTooltipCenter;
 import com.lynhansmp.rpg.client.TagBadgeRenderer;
 import com.lynhansmp.rpg.client.TooltipDebug;
-import com.lynhansmp.rpg.tooltip.TooltipData;
-import com.lynhansmp.rpg.tooltip.TooltipManager;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.component.HeaderComponent;
 import net.minecraft.client.gui.Font;
@@ -38,9 +36,8 @@ public abstract class HeaderComponentMixin {
     private void lynhansmp$minWidth(Font font, CallbackInfoReturnable<Integer> cir) {
         if (TooltipDebug.showVanilla()) return;
         int width = cir.getReturnValue() + TEXT_X_OFFSET;
-        TooltipData data = TooltipManager.find(state.stack);
-        if (data != null && TagBadgeRenderer.hasTags(data, state.stack)) {
-            width = Math.max(width, ICON_TEXT_X + TagBadgeRenderer.totalWidth(data, state.stack) + 4);
+        if (TagBadgeRenderer.hasRarity(state.stack)) {
+            width = Math.max(width, ICON_TEXT_X + TagBadgeRenderer.totalWidth(state.stack) + 4);
         }
         cir.setReturnValue(width);
     }
@@ -48,8 +45,7 @@ public abstract class HeaderComponentMixin {
     @ModifyVariable(method = "renderText", at = @At("HEAD"), argsOnly = true, index = 2, remap = false)
     private int lynhansmp$shiftTextX(int x) {
         if (TooltipDebug.showVanilla()) return x;
-        TooltipData data = TooltipManager.find(state.stack);
-        if (data != null && TagBadgeRenderer.hasTags(data, state.stack)) return x;
+        if (TagBadgeRenderer.hasRarity(state.stack)) return x;
         return x + TEXT_X_OFFSET;
     }
 
@@ -57,8 +53,7 @@ public abstract class HeaderComponentMixin {
     private void lynhansmp$renderTitle(Font font, int x, int y, Matrix4f matrix,
                                       MultiBufferSource.BufferSource buffer, CallbackInfo ci) {
         if (TooltipDebug.showVanilla()) return;
-        TooltipData data = TooltipManager.find(state.stack);
-        if (data == null || !TagBadgeRenderer.hasTags(data, state.stack)) return;
+        if (!TagBadgeRenderer.hasRarity(state.stack)) return;
         title.renderText(font, x + ICON_TEXT_X, y + TAG_TOP_PADDING, matrix, buffer);
         ci.cancel();
     }
@@ -66,8 +61,7 @@ public abstract class HeaderComponentMixin {
     @Inject(method = "getHeight", at = @At("RETURN"), cancellable = true, remap = false)
     private void lynhansmp$addTagHeight(CallbackInfoReturnable<Integer> cir) {
         if (TooltipDebug.showVanilla()) return;
-        TooltipData data = TooltipManager.find(state.stack);
-        if (data != null && TagBadgeRenderer.hasTags(data, state.stack)) {
+        if (TagBadgeRenderer.hasRarity(state.stack)) {
             int needed = TAG_TOP_PADDING + title.getHeight() + TagBadgeRenderer.HEIGHT + TAG_BOTTOM_PADDING;
             cir.setReturnValue(Math.max(cir.getReturnValue(), needed));
         }
@@ -77,8 +71,7 @@ public abstract class HeaderComponentMixin {
     private void lynhansmp$hideHeaderDelimiterForRarity(Font font, int x, int y,
                                                          GuiGraphics graphics, CallbackInfo ci) {
         if (TooltipDebug.showVanilla() || !this.drawDelimiter) return;
-        TooltipData data = TooltipManager.find(state.stack);
-        if (data != null && TagBadgeRenderer.hasTags(data, state.stack)) {
+        if (TagBadgeRenderer.hasRarity(state.stack)) {
             this.drawDelimiter = false;
         }
     }
@@ -86,10 +79,9 @@ public abstract class HeaderComponentMixin {
     @Inject(method = "renderImage", at = @At("HEAD"), remap = false)
     private void lynhansmp$renderRarity(Font font, int x, int y, GuiGraphics graphics, CallbackInfo ci) {
         if (TooltipDebug.showVanilla()) return;
-        TooltipData data = TooltipManager.find(state.stack);
-        if (data == null || !TagBadgeRenderer.hasTags(data, state.stack)) return;
+        if (!TagBadgeRenderer.hasRarity(state.stack)) return;
         int rarityY = y + TAG_TOP_PADDING + title.getHeight();
-        TagBadgeRenderer.renderLeft(data, state.stack, graphics, x + ICON_TEXT_X, rarityY);
+        TagBadgeRenderer.renderLeft(state.stack, graphics, x + ICON_TEXT_X, rarityY);
     }
 
     @Redirect(
@@ -100,7 +92,6 @@ public abstract class HeaderComponentMixin {
             remap = false)
     private int lynhansmp$useContentWidthForDelimiter(HeaderComponent self, Font font) {
         if (TooltipDebug.showVanilla() || ObscureTooltipCenter.contentWidth() <= 0) return self.getWidth(font);
-        if (TooltipManager.find(state.stack) == null) return self.getWidth(font);
         return ObscureTooltipCenter.contentWidth();
     }
 }

@@ -20,8 +20,8 @@ public final class TooltipOverrideHandler {
     @SubscribeEvent
     public static void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
-        TooltipData data = TooltipManager.find(stack);
-        if (data == null || TooltipDebug.showVanilla()) return;
+        TooltipData data = TooltipManager.findOrDefault(stack);
+        if (TooltipDebug.showVanilla()) return;
 
         List<Component> lines = event.getToolTip();
         if (lines.isEmpty()) return;

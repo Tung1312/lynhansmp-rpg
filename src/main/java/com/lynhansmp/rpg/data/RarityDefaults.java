@@ -21,6 +21,7 @@ import org.jetbrains.annotations.Nullable;
  * rarity progression (from synced rarity definitions).
  */
 public final class RarityDefaults {
+    public static final String DEFAULT_RARITY = "common";
     private static final String UPGRADE_CAP_RARITY = "mythic";
     private static final String DEFAULT_STYLE_THEME = "arcane";
     private static volatile Map<ResourceLocation, String> defaults = Map.of();
@@ -138,7 +139,8 @@ public final class RarityDefaults {
         if (explicit != null && !explicit.isBlank()) {
             return explicit;
         }
-        return defaults.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        String rarity = defaults.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        return rarity == null || rarity.isBlank() ? DEFAULT_RARITY : rarity;
     }
 
     @Nullable

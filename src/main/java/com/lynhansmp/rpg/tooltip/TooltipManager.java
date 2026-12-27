@@ -1,5 +1,6 @@
 package com.lynhansmp.rpg.tooltip;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.lynhansmp.rpg.LynhanSmpRpg;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -32,5 +33,11 @@ public final class TooltipManager {
             if (data.matches(stack)) return data;
         }
         return null;
+    }
+
+    public static TooltipData findOrDefault(ItemStack stack) {
+        TooltipData data = find(stack);
+        if (data != null) return data;
+        return TooltipData.common(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 }
