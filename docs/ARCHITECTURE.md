@@ -116,7 +116,8 @@ Lưu ý vận hành:
 | `block/GemstoneStationBlock` + `GemstoneStationBlockEntity` | Block `EntityBlock` mở menu khi chuột phải; block entity là `Container` 5 ô (1 ô item cơ bản + 4 ô gem), lưu NBT, drop item khi phá block |
 | `menu/GemstoneStationMenu` | Menu bàn gem: ô cơ bản (80,50), 4 ô gem (x=53+i*18, y=27) kích hoạt theo rarity item cơ bản (rare 1/epic 2/legendary 3/mythic 4), chỉ nhận item tag `lynhansmp_rpg:gemstones`, shift-click logic |
 | `client/GemstoneStationScreen` | GUI 176×166 chỉ panel chính + khung ô cơ bản/ô gem active, title căn giữa màu `0xF0E0C0` |
-| `data/ModBlocks` / `ModBlockEntities` / `ModMenus` / `ModTags` | Đăng ký block, block entity type, menu type `gemstone_station`, tag item `lynhansmp_rpg:gemstones` |
+| `data/ModBlocks` / `ModBlockEntities` / `ModMenus` / `ModTags` | Đăng ký block, block entity type, menu type `gemstone_station`, tag item `lynhansmp_rpg:gemstones` (chứa 50 gem) |
+| `data/ModItems` / `ModCreativeTabs` | Đăng ký block item và các item mod gốc (`gold_coin`, `coin_bag`, `rarity_upgrader`, 10 loại gem × 5 cấp); creative tab `lynhansmp_rpg` |
 | `tooltip/ItemDefinition` | Record dữ liệu item đã parse: `item`, `rarity` default (nullable), `tooltip` (nullable), `enabled` |
 | `tooltip/ItemDefinitionParser` | Parse schema item; legacy `§`/`&`, `\n`, text component; validate `stats.mode`/`manual`/`format`/`color` |
 | `tooltip/ItemDefinitionManager` | Parse raw JSON map đã sync; giữ tất cả definition; chỉ `enabled != false` vào `RarityDefaults` + `TooltipManager`; log lỗi/duplicate |
@@ -224,8 +225,9 @@ Ví dụ item file:
 
 ### Số lượng dữ liệu / tài nguyên hiện tại
 
-- Item definition: 244 file — `irons_spellbooks` 107, `cataclysm` 51, `legendary_monsters` 39,
-  `irons_artifice` 9, `artifice_heavy_artillery` 3, `ec_ad` 33, `archaion` 2.
+- Item definition: 298 file — `irons_spellbooks` 112, `cataclysm` 51, `legendary_monsters` 39,
+  `irons_artifice` 10, `ec_ad` 33, `archaion` 2, `lynhansmp_rpg` 51 (material: `rarity_upgrader` + 50 gem).
+- Recipe: 40 file shaped 3×3 nâng cấp gem (`data/lynhansmp_rpg/recipe/<id>.json`).
 - Rarity definition: 7 file.
 - Asset Obscure: `assets/lynhansmp_rpg/tooltips/element/` gồm 17 theme × 7 rarity (panel/effect/style) +
   effect `locked_shimmer`, icon `burst`/`spin`.

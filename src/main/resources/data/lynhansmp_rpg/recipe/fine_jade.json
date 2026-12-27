@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lynhansmp_rpg:flawed_jade"
+    }
+  },
+  "result": {
+    "id": "lynhansmp_rpg:fine_jade",
+    "count": 1
+  }
+}

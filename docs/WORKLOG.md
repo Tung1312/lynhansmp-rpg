@@ -1,5 +1,27 @@
 # Worklog
 
+## 2026-12-28 — Thêm 9 loại gem mới (45 item)
+
+- Thêm Amber, Jade, Jasper, Onyx, Opal, Topaz, Aquamarine, Peridot, Sapphire; mỗi loại 5 cấp
+  `rough`/`flawed`/`fine`/`flawless`/`perfect` với rarity lần lượt common/uncommon/rare/epic/legendary.
+- Đăng ký 45 item trong `ModItems` + creative tab `lynhansmp_rpg`; thêm item model, item definition material,
+  lang `en_us`/`vi_vn`, 36 recipe shaped 3×3 nâng cấp và đưa vào tag `lynhansmp_rpg:gemstones` (tag còn 50 item).
+- `textures/item/amber/refined_amber.png` có sẵn nhưng chưa đăng ký do không khớp chuỗi 5 cấp hiện tại.
+- Cập nhật `docs/FEATURES.md` mục 1.0.1, số lượng definition (298), `docs/ARCHITECTURE.md`, `docs/AGENTS.md`.
+- `./gradlew build --console=plain --offline` thành công; chưa chạy `runClient` kiểm tra thủ công.
+
+## 2026-12-28 — Thêm 5 item ruby và công thức nâng cấp
+
+- Đăng ký 5 ruby trong `ModItems` và creative tab `lynhansmp_rpg`: `rough_ruby` (common), `flawed_ruby`
+  (uncommon), `fine_ruby` (rare), `flawless_ruby` (epic), `perfect_ruby` (legendary).
+- Thêm item model (`assets/lynhansmp_rpg/models/item/<id>.json`) trỏ texture `textures/item/ruby/<id>.png`;
+  lang `en_us`/`vi_vn`.
+- Thêm 5 item definition `data/lynhansmp_rpg/rpg/items/lynhansmp_rpg/material/<id>.json` (rarity tương ứng,
+  tooltip `type: "material"`); đưa cả 5 vào tag `lynhansmp_rpg:gemstones` để dùng trong Gemstone Station.
+- Thêm 4 recipe shaped 3×3 tại `data/lynhansmp_rpg/recipe/<id>.json`: 9 gem cấp trước → 1 gem cấp sau.
+- Cập nhật `docs/FEATURES.md` (mục 1.0.1, số lượng definition), `docs/ARCHITECTURE.md`, `docs/AGENTS.md`.
+- `./gradlew build --console=plain --offline` thành công; chưa chạy `runClient` kiểm tra thủ công.
+
 ## 2026-12-27 — Thêm block Gemstone Station
 
 - Thêm block `lynhansmp_rpg:gemstone_station` (`block/GemstoneStationBlock`, `data/ModBlocks`, block item trong

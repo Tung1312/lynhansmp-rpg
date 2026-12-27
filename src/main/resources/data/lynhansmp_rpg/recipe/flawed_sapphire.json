@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lynhansmp_rpg:rough_sapphire"
+    }
+  },
+  "result": {
+    "id": "lynhansmp_rpg:flawed_sapphire",
+    "count": 1
+  }
+}

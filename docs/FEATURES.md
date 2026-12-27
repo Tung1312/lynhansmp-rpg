@@ -11,7 +11,7 @@ mới chỉ nằm trong roadmap.
 mod điều phối và sửa đổi hành vi các mod khác qua Mixin/event hook (Unraveling learn gate, tên scroll/item,
 mana bar Iron's, Obscure header/style, HUD...), đồng thời bổ sung hệ thống RPG dùng chung (item definition,
 rarity, tooltip, HUD). Tooltip/rarity/badge là **một phần tính năng chính**, không phải toàn bộ phạm vi mod.
-Cập nhật lần cuối: 2026-12-21.
+Cập nhật lần cuối: 2026-12-28.
 
 ### Phạm vi và phương pháp
 
@@ -38,8 +38,24 @@ Cập nhật lần cuối: 2026-12-21.
 - Số ô gem kích hoạt theo rarity hiệu lực của item trong ô cơ bản (`RarityDefaults.effectiveRarity`): `rare` = 1,
   `epic` = 2, `legendary` = 3, `mythic` = 4, rarity khác = 0. Đổi/bỏ item cơ bản làm giảm số ô sẽ drop các gem ở ô
   không còn kích hoạt; phá block drop toàn bộ item trong bàn.
-- Tag `lynhansmp_rpg:gemstones` hiện rỗng (`data/lynhansmp_rpg/tags/item/gemstones.json`), chờ định nghĩa item gem
-  cụ thể.
+- Tag `lynhansmp_rpg:gemstones` (`data/lynhansmp_rpg/tags/item/gemstones.json`) chứa 50 item gem (mục 1.0.1).
+
+### 1.0.1 Gem
+
+- 10 loại gem, mỗi loại 5 cấp (`<tier>_<gem>`): Ruby, Amber, Jade, Jasper, Onyx, Opal, Topaz, Aquamarine,
+  Peridot, Sapphire. Tất cả đăng ký trong `ModItems`, có trong creative tab `lynhansmp_rpg`, item model và texture
+  trong `assets/lynhansmp_rpg/textures/item/<gem>/` (`perfect_*.png` là texture animation):
+  - `rough_*` — rarity `common`
+  - `flawed_*` — rarity `uncommon`
+  - `fine_*` — rarity `rare`
+  - `flawless_*` — rarity `epic`
+  - `perfect_*` — rarity `legendary`
+- Mỗi gem có item definition tại `data/lynhansmp_rpg/rpg/items/lynhansmp_rpg/material/<id>.json` với rarity tương
+  ứng và tooltip `type: "material"`; cả 50 item nằm trong tag `lynhansmp_rpg:gemstones` nên đặt được vào ô gem của
+  Gemstone Station.
+- 40 công thức crafting shaped 3×3 tại `data/lynhansmp_rpg/recipe/<id>.json`: 9 gem cấp trước → 1 gem cấp sau
+  (rough → flawed → fine → flawless → perfect) cho từng loại gem.
+- Texture `amber/refined_amber.png` hiện chưa được đăng ký/sử dụng.
 
 ### 1.1 Hệ thống item definition & tooltip data-driven phía server
 
@@ -51,16 +67,18 @@ Cập nhật lần cuối: 2026-12-21.
   (`armor`, `weapon`, `shield`, `accessory`, `spellbook`, `ring`, `necklace`, `scroll`, fallback `item`).
   `ItemDefinitionManager` parse tất cả file, chỉ đưa definition `enabled != false` vào `RarityDefaults` và
   `TooltipManager` (sắp xếp `priority` giảm dần, khớp theo item id); definition tắt vẫn được parse/validate và log số lượng.
-- **Số lượng dữ liệu**: tổng 244 item definition JSON (tất cả đang bật):
-  - 107 file Iron's Spellbooks tại `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json`
-    (armor 53, weapon 17, spellbook 16, ring 13, necklace 7, scroll 1).
-  - 51 file Cataclysm tại `data/lynhansmp_rpg/rpg/items/cataclysm/<category>/*.json`.
+- **Số lượng dữ liệu**: tổng 298 item definition JSON (tất cả đang bật):
+  - 112 file Iron's Spellbooks tại `data/lynhansmp_rpg/rpg/items/irons_spellbooks/<category>/*.json`
+    (armor 53, weapon 17, spellbook 16, ring 14, necklace 6, scroll 1, item 5).
+  - 51 file Cataclysm tại `data/lynhansmp_rpg/rpg/items/cataclysm/<category>/*.json`
+    (weapon 25, armor 13, accessory 7, shield 3, necklace 2, ring 1).
   - 39 file Legendary Monsters tại `data/lynhansmp_rpg/rpg/items/legendary_monsters/<category>/*.json`.
-  - 9 file Iron's Artifice tại `data/lynhansmp_rpg/rpg/items/irons_artifice/<category>/*.json`.
-  - 3 file Artifice Heavy Artillery tại `data/lynhansmp_rpg/rpg/items/artifice_heavy_artillery/firearm/*.json`.
+  - 10 file Iron's Artifice tại `data/lynhansmp_rpg/rpg/items/irons_artifice/` (firearm 7, armor 2,
+    `breaching_shell_modifier.json` 1).
   - 33 file Archie's Dinosaurs (`ec_ad`) tại `data/lynhansmp_rpg/rpg/items/ec_ad/<weapon|armor>/*.json`
     (9 weapon, 24 armor).
   - 2 file Archaion tại `data/lynhansmp_rpg/rpg/items/archaion/weapon/*.json` (2 weapon).
+  - 51 file mod gốc tại `data/lynhansmp_rpg/rpg/items/lynhansmp_rpg/material/*.json` (`rarity_upgrader` + 50 gem).
   Dependency mod được Gradle tải tự động từ Maven (Modrinth Maven; riêng AAA Particles dùng CurseMaven vì bản
   2.3.4 chưa có trên Modrinth; xem `README.md`/`docs/AGENTS.md`).
 - **Schema item definition hiện tại** (`ItemDefinitionParser`):
@@ -97,7 +115,7 @@ Cập nhật lần cuối: 2026-12-21.
 
 - **DataComponent**: `ModDataComponents.RARITY` (`lynhansmp_rpg:rarity`, kiểu `String`) gắn rarity theo từng `ItemStack`,
   cho phép modifier/nâng cấp sau này thay đổi rarity trên từng instance.
-- **Default rarity**: lấy từ field `rarity` trong các item definitions đang bật (244 file thuộc 7 namespace);
+- **Default rarity**: lấy từ field `rarity` trong các item definitions đang bật (298 file thuộc 7 namespace);
   `RarityDefaults.effectiveRarity(stack)` ưu tiên DataComponent override trên stack, fallback default item
   definition. Không còn gắn default component lúc startup.
 - **Badge renderer**: `TagBadgeRenderer` vẽ badge type từ `TooltipData.type` và badge rarity từ component thực tế của stack;
